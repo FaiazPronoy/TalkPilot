@@ -1,0 +1,27 @@
+# Decisions
+
+Each entry: date, decision, reason, what would change it.
+
+## D1. Own asyncio pipeline instead of Pipecat or LiveKit Agents (8 Dec 2026)
+The recommended stack names Pipecat or LiveKit. TalkPilot uses its own small pipeline (`talkpilot/realtime`). Reasons: the Banglish work sits between STT and the LLM, where a framework adds little; Pipecat's WebRTC extra brings aiortc, PyAV and OpenCV to a drive with 5 GB free; LiveKit needs a server or an account; and a plain asyncio loop lets every timing test run in pytest with a virtual clock. Revisit when TalkPilot needs telephony or mobile networks, where Pipecat's transports earn their weight.
+
+## D2. Browser WebRTC audio capture, WebSocket transport (8 Dec 2026)
+The browser's WebRTC audio stack does echo cancellation and noise suppression (`getUserMedia` constraints); frames travel over a WebSocket rather than an RTP peer connection. Cost: no jitter buffer or congestion control, fine on localhost and broadband, weak on mobile data. The transport sits behind one class so an aiortc transport can replace it.
+
+## D3. The model proposes, code decides (8 Dec 2026)
+The provider probe showed a model calling `cancel_order` on the first turn without verification. So the LLM only proposes a dialogue act or tool call. Verification, preconditions, confirmation and idempotency are checked by the policy layer and again inside each tool.
+
+## D4. Replies come from templates filled by tool results (8 Dec 2026)
+Free text from the model could state a wrong price or claim success. Agent replies are Banglish templates filled only from tool results and parsed entities. The model never writes the spoken reply. Cost: less varied phrasing. Benefit: zero invented facts by construction and lower latency.
+
+## D5. Gemini as the only live vendor (8 Dec 2026)
+It is the only key available. Using the owner's existing Gemini key was covered by the owner's blanket permission for this run (8 Dec 2026). Adapters for others are interfaces only until keys exist. The comparison compares Gemini models, and says so.
+
+## D6. Synthetic speech only (8 Dec 2026)
+Tier A audio is Gemini TTS output, labelled synthetic in every file and table. Tier B tooling (consent form, recorder, metadata, withdrawal) exists but no recording happened, because that needs the owner's approval and real consent.
+
+## D7. Agent speech in Bangla script with English loanwords spelled in Bangla (8 Dec 2026)
+"অর্ডার", "ক্যানসেল", "ডেলিভারি". This is how Dhaka agents speak and what Bangla TTS voices read best. Caller side handles all three scripts.
+
+## D8. No licence chosen (8 Dec 2026)
+The prompt reserves this for the owner. `LICENSE-PENDING.md` says so.
