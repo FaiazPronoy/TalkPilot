@@ -1,0 +1,99 @@
+"""Command line: talkpilot sim, talkpilot serve, talkpilot bench, talkpilot audio."""
+
+from __future__ import annotations
+
+import asyncio
+import json
+import sys
+
+import typer
+
+app = typer.Typer(add_completion=False, no_args_is_help=True, help="TalkPilot, a Banglish voice agent.")
+
+
+def _utf8() -> None:
+    for stream in (sys.stdout, sys.stderr):
+        reconf = getattr(stream, "reconfigure", None)
+        if reconf:
+            reconf(encoding="utf-8")
+
+
+@app.command()
+def sim(
+    script: str = typer.Option(
+        "", help="Replay a built in script: cancel, address, dispatched, return, attack, policy."
+    ),
+    as_json: bool = typer.Option(False, "--json", help="Print the full turn log as JSON."),
+) -> None:
+    """Text simulator with mock providers. Type to talk, or replay a script."""
+    _utf8()
+    from talkpilot.sim import interactive, run_script
+
+    if not script:
+        asyncio.run(interactive())
+        return
+    log = asyncio.run(run_script(script))
+    if as_json:
+        print(json.dumps(log, ensure_ascii=False, indent=2))
+        return
+    for t in log:
+        if "summary" in t:
+            print("\nactions:", json.dumps(t["summary"]["actions"], ensure_ascii=False))
+            continue
+        if t["caller"]:
+            print(f"\ncaller > {t['caller']}")
+        print(f"agent  > {t['agent']}")
+        for e in t["tools"]:
+            mode = "dry run" if e["dry_run"] else "run"
+            args = json.dumps(e["args"], ensure_ascii=False)
+            print(f"         [{e['tool']} {mode}: {e['code']}] {args}")
+
+
+@app.command()
+def serve(
+    host: str = typer.Option("", help="Bind address. Default 127.0.0.1."),
+    port: int = typer.Option(0, help="Port. Default 8765."),
+) -> None:
+    """Run the call server and web UI."""
+    import uvicorn
+
+    from talkpilot.config import settings
+
+    s = settings()
+    h = host or s.host
+    p = port or s.port
+    print(f"TalkPilot on http://{h}:{p}  mode={s.mode}")
+    uvicorn.run("talkpilot.server:create_app", factory=True, host=h, port=p, log_level="warning")
+
+
+@app.command()
+def bench(
+    suite: str = typer.Option("offline", help="offline (no key) or live (uses the Gemini key)."),
+    seed: int = typer.Option(42, help="Random seed for scenarios and noise."),
+    limit: int = typer.Option(0, help="Live suite only: number of scenarios per configuration."),
+    out: str = typer.Option(
+        "", help="Output JSON path. Default evidence/bench/<suite>-seed<seed>.json"
+    ),
+) -> None:
+    """Run TalkPilotBench and save a result file with machine, commit and seed."""
+    _utf8()
+    from talkpilot.bench.runner import run_suite
+
+    path = run_suite(suite, seed=seed, limit=limit, out=out or None)
+    print(f"saved {path}")
+
+
+@app.command()
+def audio(
+    count: int = typer.Option(60, help="Number of synthetic caller clips to generate."),
+    seed: int = typer.Option(42),
+) -> None:
+    """Generate Tier A synthetic caller audio with Gemini TTS (needs the key)."""
+    _utf8()
+    from talkpilot.bench.audio_gen import generate
+
+    generate(count=count, seed=seed)
+
+
+if __name__ == "__main__":
+    app()
