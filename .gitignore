@@ -1,0 +1,54 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+.coverage
+htmlcov/
+build/
+dist/
+
+# Node
+node_modules/
+web/dist/
+*.tsbuildinfo
+
+# Secrets and keys: never commit
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+.talkpilot/
+keys/
+
+# Runtime data
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.log
+
+# Local tool settings
+.claude/
+.playwright-mcp/
+
+# OS / editor
+Thumbs.db
+.DS_Store
+.vscode/
+.idea/
+
+
+
+# Generated audio and models stay local unless listed in data/audio/manifest
+data/audio/cache/
+data/consented/
+*.wav.tmp
+.cache/
+CLAUDE.md
