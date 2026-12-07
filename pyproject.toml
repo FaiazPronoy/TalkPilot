@@ -1,0 +1,62 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "talkpilot"
+version = "0.1.0"
+description = "A real-time Banglish voice agent that takes verified actions, with an open benchmark for code-switched speech."
+readme = "README.md"
+requires-python = ">=3.12,<3.14"
+# No licence chosen yet. See LICENSE-PENDING.md.
+classifiers = ["Private :: Do Not Upload"]
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.30",
+    "pydantic>=2.8",
+    "httpx>=0.27",
+    "numpy>=2.0",
+    "typer>=0.12",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3",
+    "pytest-asyncio>=0.24",
+    "hypothesis>=6.0",
+    "ruff>=0.6",
+    "mypy>=1.11",
+]
+
+[project.scripts]
+talkpilot = "talkpilot.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["talkpilot"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S", "C4", "SIM", "RUF"]
+# Bangla text is the product. Ambiguous-character checks fire on Bangla glyphs.
+ignore = ["RUF001", "RUF002", "RUF003"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S105", "S106", "S311"]
+"talkpilot/bench/**" = ["S311"]
+"talkpilot/tools/seed.py" = ["S311"]
+# Spoken Bangla replies read better unbroken.
+"talkpilot/dialogue/replies.py" = ["E501"]
+"scripts/**" = ["S311", "T201"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+packages = ["talkpilot"]
