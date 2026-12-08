@@ -30,8 +30,12 @@ def summarize_cache() -> dict[str, Any] | None:
         return None
     truth = manifest()
     rows = [json.loads(x) for x in CACHE.read_text(encoding="utf-8").splitlines() if x.strip()]
-    groups: dict[tuple[str, str], list[dict[str, Any]]] = defaultdict(list)
+    # A clip that failed and was retried later counts once, by its latest row.
+    latest: dict[tuple[str, str, str], dict[str, Any]] = {}
     for r in rows:
+        latest[(r["provider"], r["condition"], r["clip"])] = r
+    groups: dict[tuple[str, str], list[dict[str, Any]]] = defaultdict(list)
+    for r in latest.values():
         if r["clip"] in truth:
             groups[(r["provider"], r["condition"])].append(r)
     out: dict[str, Any] = {}
