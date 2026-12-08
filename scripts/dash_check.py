@@ -15,7 +15,9 @@ ROOT = Path(__file__).resolve().parent.parent
 DASHES = {"—": "em dash", "–": "en dash", "‒": "figure dash", "―": "bar"}
 FILLER = re.compile(r"\b(robust|seamless(ly)?|delve|delving|leverag(e|ing)|cutting-edge)\b", re.I)
 EMOJI = re.compile("[\U0001f300-\U0001faff☀-➿\U0001f000-\U0001f2ff]")
-TEXT = {".py", ".md", ".ts", ".tsx", ".css", ".html", ".json", ".toml", ".txt", ".bat", ".yml", ".csv"}
+TEXT = {
+    ".py", ".md", ".ts", ".tsx", ".css", ".html", ".json", ".toml", ".txt", ".bat", ".yml", ".csv"
+}
 SKIP_PARTS = {"node_modules", ".venv", "dist", ".git", "__pycache__", ".mypy_cache", ".ruff_cache"}
 # This file names the patterns it looks for.
 SELF = Path(__file__).resolve()
@@ -28,7 +30,7 @@ def files(all_files: bool) -> list[Path]:
             if p.is_file() and p.suffix in TEXT and not (set(p.parts) & SKIP_PARTS)
         ]
     out = subprocess.run(
-        ["git", "ls-files", "--cached", "--others", "--exclude-standard"],
+        ["git", "ls-files", "--cached", "--others", "--exclude-standard"],  # noqa: S607
         cwd=ROOT, capture_output=True, text=True, check=True,
     ).stdout.split("\n")
     return [ROOT / f for f in out if f and Path(f).suffix in TEXT and (ROOT / f).exists()]
