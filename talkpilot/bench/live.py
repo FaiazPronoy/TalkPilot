@@ -38,6 +38,12 @@ from talkpilot.realtime.audio import IN_RATE, add_noise, f32_to_pcm, phone_band
 from talkpilot.sim import demo_shop
 
 CONDITIONS = ("clean", "noise_10db", "phone_band")
+# A third, larger STT model. It took about 30 s per clip in our probe, so it runs on clean
+# audio only; that limit is reported with the results.
+STT_MODELS: list[tuple[str, tuple[str, ...]]] = [
+    *((m, CONDITIONS) for m in LIVE_STT),
+    ("gemini-3.5-flash", ("clean",)),
+]
 TTS_LINES = [
     "আপনার অর্ডার KT-10234 আজকে ডেলিভারির জন্য বের হয়েছে।",
     "ঠিক আছে, অর্ডারটা ক্যানসেল করার আগে একবার মিলিয়ে নিই। আপনি কি নিশ্চিত?",
@@ -77,16 +83,20 @@ def _cached() -> set[tuple[str, str, str]]:
     return {(r["provider"], r["condition"], r["clip"]) for r in rows if not r.get("error")}
 
 
-async def stt_part(key: str, models: list[str], seed: int, budget: Budget, pace: float) -> int:
+async def stt_part(
+    key: str, models: list[tuple[str, tuple[str, ...]]], seed: int, budget: Budget, pace: float
+) -> int:
     clips = load_clips()
     done = _cached()
     CACHE.parent.mkdir(parents=True, exist_ok=True)
     sent = 0
-    for model in models:
-        stt = GeminiSTT(key, model, timeout=20.0)
+    for model, conds in models:
+        stt = GeminiSTT(key, model, timeout=60.0)
         for c in clips:
             x = clip_audio(c)
             for i, cond in enumerate(CONDITIONS):
+                if cond not in conds:
+                    continue
                 if (stt.name, cond, c["id"]) in done:
                     continue
                 if not budget.ok():
@@ -293,7 +303,7 @@ async def _run(seed: int, limit: int, parts: list[str], cap: float, pace: float)
     summary: dict[str, Any] = {}
     t0 = time.perf_counter()
     if "stt" in parts:
-        summary["stt_sent"] = await stt_part(key, LIVE_STT, seed, budget, pace)
+        summary["stt_sent"] = await stt_part(key, STT_MODELS, seed, budget, pace)
         summary["speech"] = summarize_cache()
     if "llm" in parts:
         summary["llm"] = await llm_part(key, LIVE_LLM, seed, limit, budget, pace)
