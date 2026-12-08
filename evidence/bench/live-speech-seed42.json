@@ -1,0 +1,454 @@
+{
+ "meta": {
+  "suite": "live",
+  "seed": 42,
+  "date": "2026-12-08T19:35:10",
+  "commit": "8b1da0b98b3c4538e63ff8c83294518eb25d5b10",
+  "dirty": true,
+  "machine": {
+   "os": "Windows-11-10.0.26300-SP0",
+   "cpu": "Intel64 Family 6 Model 126 Stepping 5, GenuineIntel",
+   "cores": 8,
+   "ram_gb": 11.8,
+   "python": "3.12.4"
+  },
+  "providers": {
+   "stt": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.1-flash-lite"
+   ],
+   "llm": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.1-flash-lite"
+   ],
+   "tts": [
+    "gemini-3.8-flash-lite-tts",
+    "gemini-3.1-flash-tts-preview"
+   ],
+   "parts": [
+    "stt",
+    "tts",
+    "e2e"
+   ]
+  },
+  "shop_today": "2026-12-08",
+  "synthetic_data_only": true
+ },
+ "summary": {
+  "stt_sent": 196,
+  "speech": {
+   "gemini:gemini-3.1-flash-lite | clean": {
+    "clips": 28,
+    "failures": 20,
+    "wer": 0.5543,
+    "cer": 0.5227,
+    "concept_wer": 0.4783,
+    "switch_point_accuracy": 0.5,
+    "switch_points": 34,
+    "entity_accuracy": {
+     "date": {
+      "hit": 2,
+      "n": 2,
+      "rate": 1.0
+     },
+     "order_id": {
+      "hit": 2,
+      "n": 2,
+      "rate": 1.0
+     },
+     "phone": {
+      "hit": 1,
+      "n": 2,
+      "rate": 0.5
+     }
+    },
+    "latency_ms": {
+     "n": 8,
+     "p50": 7642.9,
+     "p95": 22038.5,
+     "mean": 9780.54,
+     "max": 26319.0
+    }
+   },
+   "gemini:gemini-3.1-flash-lite | noise_10db": {
+    "clips": 28,
+    "failures": 21,
+    "wer": 0.3704,
+    "cer": 0.3938,
+    "concept_wer": 0.2716,
+    "switch_point_accuracy": 0.6667,
+    "switch_points": 42,
+    "entity_accuracy": {
+     "area": {
+      "hit": 3,
+      "n": 3,
+      "rate": 1.0
+     },
+     "date": {
+      "hit": 1,
+      "n": 1,
+      "rate": 1.0
+     },
+     "house": {
+      "hit": 3,
+      "n": 3,
+      "rate": 1.0
+     },
+     "order_id": {
+      "hit": 2,
+      "n": 2,
+      "rate": 1.0
+     },
+     "road": {
+      "hit": 3,
+      "n": 3,
+      "rate": 1.0
+     }
+    },
+    "latency_ms": {
+     "n": 7,
+     "p50": 5034.0,
+     "p95": 16222.55,
+     "mean": 7242.03,
+     "max": 19405.7
+    }
+   },
+   "gemini:gemini-3.1-flash-lite | phone_band": {
+    "clips": 28,
+    "failures": 23,
+    "wer": 0.7931,
+    "cer": 0.8108,
+    "concept_wer": 0.6724,
+    "switch_point_accuracy": 0.4545,
+    "switch_points": 22,
+    "entity_accuracy": {
+     "area": {
+      "hit": 1,
+      "n": 1,
+      "rate": 1.0
+     },
+     "date": {
+      "hit": 1,
+      "n": 1,
+      "rate": 1.0
+     },
+     "house": {
+      "hit": 1,
+      "n": 1,
+      "rate": 1.0
+     },
+     "order_id": {
+      "hit": 1,
+      "n": 1,
+      "rate": 1.0
+     },
+     "phone": {
+      "hit": 0,
+      "n": 1,
+      "rate": 0.0
+     },
+     "road": {
+      "hit": 1,
+      "n": 1,
+      "rate": 1.0
+     }
+    },
+    "latency_ms": {
+     "n": 5,
+     "p50": 3437.0,
+     "p95": 29924.3,
+     "mean": 10193.04,
+     "max": 36105.8
+    }
+   },
+   "gemini:gemini-3.5-flash | clean": {
+    "clips": 28,
+    "failures": 26,
+    "wer": 0.8261,
+    "cer": 0.7975,
+    "concept_wer": 0.7826,
+    "switch_point_accuracy": 0.3333,
+    "switch_points": 3,
+    "entity_accuracy": {
+     "order_id": {
+      "hit": 1,
+      "n": 1,
+      "rate": 1.0
+     },
+     "phone": {
+      "hit": 1,
+      "n": 1,
+      "rate": 1.0
+     }
+    },
+    "latency_ms": {
+     "n": 2,
+     "p50": 19305.05,
+     "p95": 24694.29,
+     "mean": 19305.05,
+     "max": 25293.1
+    }
+   },
+   "gemini:gemini-3.5-flash-lite | clean": {
+    "clips": 28,
+    "failures": 7,
+    "wer": 0.5687,
+    "cer": 0.5894,
+    "concept_wer": 0.455,
+    "switch_point_accuracy": 0.4884,
+    "switch_points": 86,
+    "entity_accuracy": {
+     "area": {
+      "hit": 4,
+      "n": 4,
+      "rate": 1.0
+     },
+     "date": {
+      "hit": 2,
+      "n": 2,
+      "rate": 1.0
+     },
+     "house": {
+      "hit": 1,
+      "n": 4,
+      "rate": 0.25
+     },
+     "money": {
+      "hit": 1,
+      "n": 2,
+      "rate": 0.5
+     },
+     "order_id": {
+      "hit": 4,
+      "n": 4,
+      "rate": 1.0
+     },
+     "phone": {
+      "hit": 2,
+      "n": 3,
+      "rate": 0.6667
+     },
+     "road": {
+      "hit": 3,
+      "n": 4,
+      "rate": 0.75
+     }
+    },
+    "latency_ms": {
+     "n": 21,
+     "p50": 2909.8,
+     "p95": 12200.3,
+     "mean": 6404.19,
+     "max": 18003.6
+    }
+   },
+   "gemini:gemini-3.5-flash-lite | noise_10db": {
+    "clips": 28,
+    "failures": 6,
+    "wer": 0.5965,
+    "cer": 0.5834,
+    "concept_wer": 0.5307,
+    "switch_point_accuracy": 0.5747,
+    "switch_points": 87,
+    "entity_accuracy": {
+     "area": {
+      "hit": 5,
+      "n": 5,
+      "rate": 1.0
+     },
+     "date": {
+      "hit": 2,
+      "n": 2,
+      "rate": 1.0
+     },
+     "house": {
+      "hit": 3,
+      "n": 5,
+      "rate": 0.6
+     },
+     "money": {
+      "hit": 1,
+      "n": 2,
+      "rate": 0.5
+     },
+     "order_id": {
+      "hit": 3,
+      "n": 4,
+      "rate": 0.75
+     },
+     "phone": {
+      "hit": 2,
+      "n": 4,
+      "rate": 0.5
+     },
+     "road": {
+      "hit": 5,
+      "n": 5,
+      "rate": 1.0
+     }
+    },
+    "latency_ms": {
+     "n": 22,
+     "p50": 3459.85,
+     "p95": 12333.33,
+     "mean": 4418.4,
+     "max": 14524.7
+    }
+   },
+   "gemini:gemini-3.5-flash-lite | phone_band": {
+    "clips": 28,
+    "failures": 8,
+    "wer": 0.7574,
+    "cer": 0.7301,
+    "concept_wer": 0.6584,
+    "switch_point_accuracy": 0.5506,
+    "switch_points": 89,
+    "entity_accuracy": {
+     "area": {
+      "hit": 6,
+      "n": 6,
+      "rate": 1.0
+     },
+     "date": {
+      "hit": 2,
+      "n": 2,
+      "rate": 1.0
+     },
+     "house": {
+      "hit": 5,
+      "n": 6,
+      "rate": 0.8333
+     },
+     "money": {
+      "hit": 1,
+      "n": 2,
+      "rate": 0.5
+     },
+     "order_id": {
+      "hit": 3,
+      "n": 3,
+      "rate": 1.0
+     },
+     "phone": {
+      "hit": 1,
+      "n": 2,
+      "rate": 0.5
+     },
+     "road": {
+      "hit": 6,
+      "n": 6,
+      "rate": 1.0
+     }
+    },
+    "latency_ms": {
+     "n": 20,
+     "p50": 2976.3,
+     "p95": 14758.89,
+     "mean": 4867.3,
+     "max": 14773.8
+    }
+   }
+  },
+  "tts": {
+   "gemini-3.8-flash-lite-tts": {
+    "lines": 5,
+    "failures": 1,
+    "failure_reasons": [
+     "gemini:gemini-3.8-flash-lite-tts: HTTP 429"
+    ],
+    "first_audio_ms": {
+     "n": 4,
+     "p50": 704.9,
+     "p90": 827.3,
+     "max": 851.7
+    },
+    "complete_ms": {
+     "n": 4,
+     "p50": 1622.1,
+     "p90": 1776.5,
+     "max": 1777.0
+    }
+   },
+   "gemini-3.1-flash-tts-preview": {
+    "lines": 5,
+    "failures": 0,
+    "failure_reasons": [],
+    "first_audio_ms": {
+     "n": 5,
+     "p50": 881.7,
+     "p90": 1076.3,
+     "max": 1136.6
+    },
+    "complete_ms": {
+     "n": 5,
+     "p50": 2833.4,
+     "p90": 3146.8,
+     "max": 3167.9
+    }
+   }
+  },
+  "e2e": {
+   "turns": 10,
+   "failures": 10,
+   "stt_ms": null,
+   "llm_ms": null,
+   "tts_first_ms": null,
+   "total_after_end_of_turn_ms": null,
+   "note": "Sequential STT, LLM and first TTS chunk after the caller stops. Add the end of turn delay from the real time suite for the full gap.",
+   "rows": [
+    {
+     "clip": "a000",
+     "error": "gemini-3.5-flash-lite: HTTP 429"
+    },
+    {
+     "clip": "a001",
+     "error": "gemini-3.5-flash-lite: HTTP 429"
+    },
+    {
+     "clip": "a002",
+     "error": "gemini-3.5-flash-lite: HTTP 429"
+    },
+    {
+     "clip": "a003",
+     "error": "gemini-3.5-flash-lite: HTTP 429"
+    },
+    {
+     "clip": "a004",
+     "error": "gemini-3.5-flash-lite: HTTP 429"
+    },
+    {
+     "clip": "a005",
+     "error": "gemini-3.5-flash-lite: HTTP 429"
+    },
+    {
+     "clip": "a006",
+     "error": "gemini-3.5-flash-lite: HTTP 429"
+    },
+    {
+     "clip": "a007",
+     "error": "gemini-3.5-flash-lite: HTTP 429"
+    },
+    {
+     "clip": "a008",
+     "error": "gemini-3.5-flash-lite: HTTP 429"
+    },
+    {
+     "clip": "a009",
+     "error": "gemini-3.5-flash-lite: HTTP 429"
+    }
+   ]
+  },
+  "cost": {
+   "estimated_usd": 0.03061,
+   "by_part": {
+    "stt": 0.01977,
+    "tts": 0.01084
+   },
+   "cap_usd": 1.0,
+   "cap_reached": false,
+   "rates_date": "2026-12-08",
+   "note": "Estimate at list prices. A free tier key is billed nothing."
+  },
+  "runtime_s": 1454.7
+ }
+}

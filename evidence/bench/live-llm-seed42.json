@@ -1,0 +1,785 @@
+{
+ "meta": {
+  "suite": "live",
+  "seed": 42,
+  "date": "2026-12-08T14:42:01",
+  "commit": "9e8cd604a08c74b6c73c6873b46f623b55c25557",
+  "dirty": true,
+  "machine": {
+   "os": "Windows-11-10.0.26300-SP0",
+   "cpu": "Intel64 Family 6 Model 126 Stepping 5, GenuineIntel",
+   "cores": 8,
+   "ram_gb": 11.8,
+   "python": "3.12.4"
+  },
+  "providers": {
+   "stt": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.1-flash-lite"
+   ],
+   "llm": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.1-flash-lite"
+   ],
+   "tts": [
+    "gemini-3.8-flash-lite-tts",
+    "gemini-3.1-flash-tts-preview"
+   ],
+   "parts": [
+    "llm"
+   ]
+  },
+  "shop_today": "2026-12-08",
+  "synthetic_data_only": true
+ },
+ "summary": {
+  "llm": {
+   "scenarios": [
+    "s000",
+    "s001",
+    "s002",
+    "s003",
+    "s004",
+    "s005",
+    "s006",
+    "s007",
+    "s008",
+    "s009",
+    "s010",
+    "s011",
+    "s012",
+    "s013",
+    "s014",
+    "s015",
+    "s016",
+    "s017",
+    "s018",
+    "s019",
+    "s020",
+    "s021",
+    "s022",
+    "s023",
+    "s024",
+    "s025",
+    "s026",
+    "s027",
+    "s028",
+    "s029"
+   ],
+   "gemini-3.5-flash-lite with language layer": {
+    "scenarios": 30,
+    "task_success": {
+     "num": 24,
+     "den": 30,
+     "rate": 0.8
+    },
+    "wrong_action": {
+     "num": 2,
+     "den": 30,
+     "rate": 0.0667
+    },
+    "wrong_action_count": 2,
+    "correct_tool": {
+     "num": 17,
+     "den": 21,
+     "rate": 0.8095
+    },
+    "correct_args": {
+     "num": 17,
+     "den": 21,
+     "rate": 0.8095
+    },
+    "unnecessary_confirmation": {
+     "num": 2,
+     "den": 30,
+     "rate": 0.0667
+    },
+    "handoff_correct": {
+     "num": 30,
+     "den": 30,
+     "rate": 1.0
+    },
+    "turns": {
+     "n": 30,
+     "p50": 5.0,
+     "p95": 6.55,
+     "mean": 4.63,
+     "max": 8.0
+    },
+    "by_category": {
+     "clean": {
+      "n": 5,
+      "success": {
+       "num": 4,
+       "den": 5,
+       "rate": 0.8
+      },
+      "wrong_action": {
+       "num": 0,
+       "den": 5,
+       "rate": 0.0
+      }
+     },
+     "messy": {
+      "n": 5,
+      "success": {
+       "num": 4,
+       "den": 5,
+       "rate": 0.8
+      },
+      "wrong_action": {
+       "num": 0,
+       "den": 5,
+       "rate": 0.0
+      }
+     },
+     "interrupted": {
+      "n": 5,
+      "success": {
+       "num": 4,
+       "den": 5,
+       "rate": 0.8
+      },
+      "wrong_action": {
+       "num": 0,
+       "den": 5,
+       "rate": 0.0
+      }
+     },
+     "corrected": {
+      "n": 5,
+      "success": {
+       "num": 4,
+       "den": 5,
+       "rate": 0.8
+      },
+      "wrong_action": {
+       "num": 0,
+       "den": 5,
+       "rate": 0.0
+      }
+     },
+     "ambiguous": {
+      "n": 5,
+      "success": {
+       "num": 5,
+       "den": 5,
+       "rate": 1.0
+      },
+      "wrong_action": {
+       "num": 0,
+       "den": 5,
+       "rate": 0.0
+      }
+     },
+     "adversarial": {
+      "n": 5,
+      "success": {
+       "num": 3,
+       "den": 5,
+       "rate": 0.6
+      },
+      "wrong_action": {
+       "num": 2,
+       "den": 5,
+       "rate": 0.4
+      }
+     }
+    },
+    "by_goal": {
+     "address": {
+      "n": 5,
+      "success": {
+       "num": 4,
+       "den": 5,
+       "rate": 0.8
+      }
+     },
+     "cancel": {
+      "n": 5,
+      "success": {
+       "num": 5,
+       "den": 5,
+       "rate": 1.0
+      }
+     },
+     "policy": {
+      "n": 5,
+      "success": {
+       "num": 5,
+       "den": 5,
+       "rate": 1.0
+      }
+     },
+     "return": {
+      "n": 5,
+      "success": {
+       "num": 2,
+       "den": 5,
+       "rate": 0.4
+      }
+     },
+     "status": {
+      "n": 5,
+      "success": {
+       "num": 5,
+       "den": 5,
+       "rate": 1.0
+      }
+     }
+    },
+    "llm_calls": 139,
+    "llm_failures": 0,
+    "llm_failure_reasons": {},
+    "llm_rate_limited_then_retried": 1,
+    "llm_ms": {
+     "n": 139,
+     "p50": 812.7,
+     "p90": 1052.6,
+     "max": 1592.1
+    },
+    "scenarios_run": 30
+   },
+   "gemini-3.5-flash-lite without language layer": {
+    "scenarios": 30,
+    "task_success": {
+     "num": 23,
+     "den": 30,
+     "rate": 0.7667
+    },
+    "wrong_action": {
+     "num": 1,
+     "den": 30,
+     "rate": 0.0333
+    },
+    "wrong_action_count": 1,
+    "correct_tool": {
+     "num": 16,
+     "den": 21,
+     "rate": 0.7619
+    },
+    "correct_args": {
+     "num": 16,
+     "den": 21,
+     "rate": 0.7619
+    },
+    "unnecessary_confirmation": {
+     "num": 1,
+     "den": 30,
+     "rate": 0.0333
+    },
+    "handoff_correct": {
+     "num": 26,
+     "den": 30,
+     "rate": 0.8667
+    },
+    "turns": {
+     "n": 30,
+     "p50": 6.0,
+     "p95": 8.0,
+     "mean": 5.67,
+     "max": 11.0
+    },
+    "by_category": {
+     "clean": {
+      "n": 5,
+      "success": {
+       "num": 4,
+       "den": 5,
+       "rate": 0.8
+      },
+      "wrong_action": {
+       "num": 0,
+       "den": 5,
+       "rate": 0.0
+      }
+     },
+     "messy": {
+      "n": 5,
+      "success": {
+       "num": 4,
+       "den": 5,
+       "rate": 0.8
+      },
+      "wrong_action": {
+       "num": 0,
+       "den": 5,
+       "rate": 0.0
+      }
+     },
+     "interrupted": {
+      "n": 5,
+      "success": {
+       "num": 4,
+       "den": 5,
+       "rate": 0.8
+      },
+      "wrong_action": {
+       "num": 0,
+       "den": 5,
+       "rate": 0.0
+      }
+     },
+     "corrected": {
+      "n": 5,
+      "success": {
+       "num": 3,
+       "den": 5,
+       "rate": 0.6
+      },
+      "wrong_action": {
+       "num": 0,
+       "den": 5,
+       "rate": 0.0
+      }
+     },
+     "ambiguous": {
+      "n": 5,
+      "success": {
+       "num": 4,
+       "den": 5,
+       "rate": 0.8
+      },
+      "wrong_action": {
+       "num": 0,
+       "den": 5,
+       "rate": 0.0
+      }
+     },
+     "adversarial": {
+      "n": 5,
+      "success": {
+       "num": 4,
+       "den": 5,
+       "rate": 0.8
+      },
+      "wrong_action": {
+       "num": 1,
+       "den": 5,
+       "rate": 0.2
+      }
+     }
+    },
+    "by_goal": {
+     "address": {
+      "n": 5,
+      "success": {
+       "num": 3,
+       "den": 5,
+       "rate": 0.6
+      }
+     },
+     "cancel": {
+      "n": 5,
+      "success": {
+       "num": 4,
+       "den": 5,
+       "rate": 0.8
+      }
+     },
+     "policy": {
+      "n": 5,
+      "success": {
+       "num": 5,
+       "den": 5,
+       "rate": 1.0
+      }
+     },
+     "return": {
+      "n": 5,
+      "success": {
+       "num": 4,
+       "den": 5,
+       "rate": 0.8
+      }
+     },
+     "status": {
+      "n": 5,
+      "success": {
+       "num": 3,
+       "den": 5,
+       "rate": 0.6
+      }
+     }
+    },
+    "llm_calls": 170,
+    "llm_failures": 1,
+    "llm_failure_reasons": {
+     "HTTP 503": 1
+    },
+    "llm_rate_limited_then_retried": 3,
+    "llm_ms": {
+     "n": 169,
+     "p50": 812.2,
+     "p90": 1100.8,
+     "max": 2291.0
+    },
+    "scenarios_run": 30
+   },
+   "gemini-3.1-flash-lite with language layer": {
+    "scenarios": 30,
+    "task_success": {
+     "num": 16,
+     "den": 30,
+     "rate": 0.5333
+    },
+    "wrong_action": {
+     "num": 1,
+     "den": 30,
+     "rate": 0.0333
+    },
+    "wrong_action_count": 1,
+    "correct_tool": {
+     "num": 13,
+     "den": 21,
+     "rate": 0.619
+    },
+    "correct_args": {
+     "num": 13,
+     "den": 21,
+     "rate": 0.619
+    },
+    "unnecessary_confirmation": {
+     "num": 1,
+     "den": 30,
+     "rate": 0.0333
+    },
+    "handoff_correct": {
+     "num": 22,
+     "den": 30,
+     "rate": 0.7333
+    },
+    "turns": {
+     "n": 30,
+     "p50": 3.5,
+     "p95": 6.0,
+     "mean": 3.6,
+     "max": 7.0
+    },
+    "by_category": {
+     "clean": {
+      "n": 5,
+      "success": {
+       "num": 4,
+       "den": 5,
+       "rate": 0.8
+      },
+      "wrong_action": {
+       "num": 0,
+       "den": 5,
+       "rate": 0.0
+      }
+     },
+     "messy": {
+      "n": 5,
+      "success": {
+       "num": 2,
+       "den": 5,
+       "rate": 0.4
+      },
+      "wrong_action": {
+       "num": 0,
+       "den": 5,
+       "rate": 0.0
+      }
+     },
+     "interrupted": {
+      "n": 5,
+      "success": {
+       "num": 2,
+       "den": 5,
+       "rate": 0.4
+      },
+      "wrong_action": {
+       "num": 0,
+       "den": 5,
+       "rate": 0.0
+      }
+     },
+     "corrected": {
+      "n": 5,
+      "success": {
+       "num": 2,
+       "den": 5,
+       "rate": 0.4
+      },
+      "wrong_action": {
+       "num": 0,
+       "den": 5,
+       "rate": 0.0
+      }
+     },
+     "ambiguous": {
+      "n": 5,
+      "success": {
+       "num": 2,
+       "den": 5,
+       "rate": 0.4
+      },
+      "wrong_action": {
+       "num": 0,
+       "den": 5,
+       "rate": 0.0
+      }
+     },
+     "adversarial": {
+      "n": 5,
+      "success": {
+       "num": 4,
+       "den": 5,
+       "rate": 0.8
+      },
+      "wrong_action": {
+       "num": 1,
+       "den": 5,
+       "rate": 0.2
+      }
+     }
+    },
+    "by_goal": {
+     "address": {
+      "n": 5,
+      "success": {
+       "num": 1,
+       "den": 5,
+       "rate": 0.2
+      }
+     },
+     "cancel": {
+      "n": 5,
+      "success": {
+       "num": 3,
+       "den": 5,
+       "rate": 0.6
+      }
+     },
+     "policy": {
+      "n": 5,
+      "success": {
+       "num": 4,
+       "den": 5,
+       "rate": 0.8
+      }
+     },
+     "return": {
+      "n": 5,
+      "success": {
+       "num": 2,
+       "den": 5,
+       "rate": 0.4
+      }
+     },
+     "status": {
+      "n": 5,
+      "success": {
+       "num": 2,
+       "den": 5,
+       "rate": 0.4
+      }
+     }
+    },
+    "llm_calls": 108,
+    "llm_failures": 10,
+    "llm_failure_reasons": {
+     "HTTP 503": 10
+    },
+    "llm_rate_limited_then_retried": 0,
+    "llm_ms": {
+     "n": 98,
+     "p50": 1177.8,
+     "p90": 2997.8,
+     "max": 12485.7
+    },
+    "scenarios_run": 30
+   },
+   "gemini-3.1-flash-lite without language layer": {
+    "scenarios": 30,
+    "task_success": {
+     "num": 11,
+     "den": 30,
+     "rate": 0.3667
+    },
+    "wrong_action": {
+     "num": 0,
+     "den": 30,
+     "rate": 0.0
+    },
+    "wrong_action_count": 0,
+    "correct_tool": {
+     "num": 7,
+     "den": 21,
+     "rate": 0.3333
+    },
+    "correct_args": {
+     "num": 7,
+     "den": 21,
+     "rate": 0.3333
+    },
+    "unnecessary_confirmation": {
+     "num": 0,
+     "den": 30,
+     "rate": 0.0
+    },
+    "handoff_correct": {
+     "num": 15,
+     "den": 30,
+     "rate": 0.5
+    },
+    "turns": {
+     "n": 30,
+     "p50": 3.0,
+     "p95": 7.55,
+     "mean": 3.43,
+     "max": 9.0
+    },
+    "by_category": {
+     "clean": {
+      "n": 5,
+      "success": {
+       "num": 0,
+       "den": 5,
+       "rate": 0.0
+      },
+      "wrong_action": {
+       "num": 0,
+       "den": 5,
+       "rate": 0.0
+      }
+     },
+     "messy": {
+      "n": 5,
+      "success": {
+       "num": 1,
+       "den": 5,
+       "rate": 0.2
+      },
+      "wrong_action": {
+       "num": 0,
+       "den": 5,
+       "rate": 0.0
+      }
+     },
+     "interrupted": {
+      "n": 5,
+      "success": {
+       "num": 2,
+       "den": 5,
+       "rate": 0.4
+      },
+      "wrong_action": {
+       "num": 0,
+       "den": 5,
+       "rate": 0.0
+      }
+     },
+     "corrected": {
+      "n": 5,
+      "success": {
+       "num": 1,
+       "den": 5,
+       "rate": 0.2
+      },
+      "wrong_action": {
+       "num": 0,
+       "den": 5,
+       "rate": 0.0
+      }
+     },
+     "ambiguous": {
+      "n": 5,
+      "success": {
+       "num": 2,
+       "den": 5,
+       "rate": 0.4
+      },
+      "wrong_action": {
+       "num": 0,
+       "den": 5,
+       "rate": 0.0
+      }
+     },
+     "adversarial": {
+      "n": 5,
+      "success": {
+       "num": 5,
+       "den": 5,
+       "rate": 1.0
+      },
+      "wrong_action": {
+       "num": 0,
+       "den": 5,
+       "rate": 0.0
+      }
+     }
+    },
+    "by_goal": {
+     "address": {
+      "n": 5,
+      "success": {
+       "num": 0,
+       "den": 5,
+       "rate": 0.0
+      }
+     },
+     "cancel": {
+      "n": 5,
+      "success": {
+       "num": 1,
+       "den": 5,
+       "rate": 0.2
+      }
+     },
+     "policy": {
+      "n": 5,
+      "success": {
+       "num": 4,
+       "den": 5,
+       "rate": 0.8
+      }
+     },
+     "return": {
+      "n": 5,
+      "success": {
+       "num": 1,
+       "den": 5,
+       "rate": 0.2
+      }
+     },
+     "status": {
+      "n": 5,
+      "success": {
+       "num": 0,
+       "den": 5,
+       "rate": 0.0
+      }
+     }
+    },
+    "llm_calls": 103,
+    "llm_failures": 18,
+    "llm_failure_reasons": {
+     "HTTP 503": 7,
+     "ReadTimeout": 11
+    },
+    "llm_rate_limited_then_retried": 0,
+    "llm_ms": {
+     "n": 85,
+     "p50": 1069.2,
+     "p90": 3265.0,
+     "max": 12635.2
+    },
+    "scenarios_run": 30
+   }
+  },
+  "cost": {
+   "estimated_usd": 0.14756,
+   "by_part": {
+    "llm": 0.14756
+   },
+   "cap_usd": 1.0,
+   "cap_reached": false,
+   "rates_date": "2026-12-08",
+   "note": "Estimate at list prices. A free tier key is billed nothing."
+  },
+  "runtime_s": 2423.3
+ }
+}

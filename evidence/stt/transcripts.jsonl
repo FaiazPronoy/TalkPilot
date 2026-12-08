@@ -1,0 +1,196 @@
+{"provider": "gemini:gemini-3.5-flash-lite", "condition": "clean", "clip": "a000", "hyp": "আমি অর্ডার KTH87569 বাতিল করতে চাই।", "ms": 11839.1, "cost_usd": 0.000274, "date": "2026-12-08 19:11"}
+{"provider": "gemini:gemini-3.5-flash-lite", "condition": "noise_10db", "clip": "a000", "hyp": "আমি অর্ডার KT87569 বাতিল করতে চাই।", "ms": 5663.6, "cost_usd": 0.0002715, "date": "2026-12-08 19:11"}
+{"provider": "gemini:gemini-3.5-flash-lite", "condition": "phone_band", "clip": "a000", "hyp": "আমি অর্ডার KT87569 বাতিল করতে চাই।", "ms": 14758.1, "cost_usd": 0.0002715, "date": "2026-12-08 19:11"}
+{"provider": "gemini:gemini-3.5-flash-lite", "condition": "clean", "clip": "a001", "error": "gemini-3.5-flash-lite: HTTP 503", "date": "2026-12-08 19:11"}
+{"provider": "gemini:gemini-3.5-flash-lite", "condition": "noise_10db", "clip": "a001", "hyp": "আমার নাম্বার ০১১০১৫৪৪৩৩৩৯।", "ms": 4090.5, "cost_usd": 0.00035, "date": "2026-12-08 19:11"}
+{"provider": "gemini:gemini-3.5-flash-lite", "condition": "phone_band", "clip": "a001", "error": "gemini-3.5-flash-lite: HTTP 503", "date": "2026-12-08 19:11"}
+{"provider": "gemini:gemini-3.5-flash-lite", "condition": "clean", "clip": "a002", "hyp": "01144550229", "ms": 1778.3, "cost_usd": 0.000285, "date": "2026-12-08 19:11"}
+{"provider": "gemini:gemini-3.5-flash-lite", "condition": "noise_10db", "clip": "a002", "hyp": "01144550229", "ms": 3606.8, "cost_usd": 0.000285, "date": "2026-12-08 19:11"}
+{"provider": "gemini:gemini-3.5-flash-lite", "condition": "phone_band", "clip": "a002", "error": "gemini-3.5-flash-lite: HTTP 503", "date": "2026-12-08 19:11"}
+{"provider": "gemini:gemini-3.5-flash-lite", "condition": "clean", "clip": "a003", "hyp": "Total bill 130 taka esheche keno?", "ms": 10815.2, "cost_usd": 0.000217, "date": "2026-12-08 19:12"}
+{"provider": "gemini:gemini-3.5-flash-lite", "condition": "noise_10db", "clip": "a003", "hyp": "Total bill ekt-u 3 taka ashechen na?", "ms": 4531.5, "cost_usd": 0.0002195, "date": "2026-12-08 19:12"}
+{"provider": "gemini:gemini-3.5-flash-lite", "condition": "phone_band", "clip": "a003", "hyp": "see this naturally like a caller from Dhaka speaking on the phone Total bill 803 taka ascheno", "ms": 11993.4, "cost_usd": 0.0002395, "date": "2026-12-08 19:12"}
+{"provider": "gemini:gemini-3.5-flash-lite", "condition": "clean", "clip": "a004", "error": "gemini-3.5-flash-lite: HTTP 429", "date": "2026-12-08 19:12"}
+{"provider": "gemini:gemini-3.5-flash-lite", "condition": "noise_10db", "clip": "a004", "hyp": "Parcel to aajke ashar kotha chilo, ekhono paini. Amar order kothay?", "ms": 2524.6, "cost_usd": 0.000315, "date": "2026-12-08 19:12"}
+{"provider": "gemini:gemini-3.5-flash-lite", "condition": "phone_band", "clip": "a004", "hyp": "Parcel ta ajke ashar kotha chilo, ekhono paini. Amar order kothay?", "ms": 4474.8, "cost_usd": 0.000315, "date": "2026-12-08 19:12"}
+{"provider": "gemini:gemini-3.5-flash-lite", "condition": "clean", "clip": "a005", "hyp": "Amra address change korte chai. Notun address Mirpur Road, Eck Pasha Boro.", "ms": 2279.2, "cost_usd": 0.000332, "date": "2026-12-08 19:12"}
+{"provider": "gemini:gemini-3.5-flash-lite", "condition": "noise_10db", "clip": "a005", "hyp": "Amara address change court hojaye. Natun address Mirpur Road ek Bhashabarto.", "ms": 3425.6, "cost_usd": 0.000337, "date": "2026-12-08 19:12"}
+{"provider": "gemini:gemini-3.5-flash-lite", "condition": "phone_band", "clip": "a005", "hyp": "Amar address change korthe chai. Nutun address Mirpur Road 1, Bhasha Bhari.", "ms": 7460.4, "cost_usd": 0.0003395, "date": "2026-12-08 19:12"}
+{"provider": "gemini:gemini-3.5-flash-lite", "condition": "clean", "clip": "a006", "hyp": "আমার এড্রেস চেঞ্জ করতে চাই। নতুন এড্রেস বাড্ডা, রোড ১৭, বাসা ৭৮।", "ms": 11254.3, "cost_usd": 0.0003415, "date": "2026-12-08 19:13"}
+{"provider": "gemini:gemini-3.5-flash-lite", "condition": "noise_10db", "clip": "a006", "hyp": "আমার এড্রেস চেঞ্জ করতে চাই। নতুন এড্রেস, বাড্ডা, রোড ১৭, বাসা ৭৮।", "ms": 1867.7, "cost_usd": 0.000344, "date": "2026-12-08 19:13"}
+{"provider": "gemini:gemini-3.5-flash-lite", "condition": "phone_band", "clip": "a006", "hyp": "Say this naturally like a caller from Dhaka speaking on the phone. আমার এড্রেস চেঞ্জ করতে চাই। নতুন এড্রেস বাড্ডা, রোড 17, বাসা 78।", "ms": 14773.8, "cost_usd": 0.000384, "date": "2026-12-08 19:13"}
+{"provider": "gemini:gemini-3.5-flash-lite", "condition": "clean", "clip": "a007", "hyp": "আমার অর্ডার এর স্ট্যাটাস টা জানতে চাই।", "ms": 11025.0, "cost_usd": 0.0001995, "date": "2026-12-08 19:13"}
+{"provider": "gemini:gemini-3.5-flash-lite", "condition": "noise_10db", "clip": "a007", "hyp": "আমার অর্ডারের স্ট্যাটাসটা জানতে চাই।", "ms": 1810.2, "cost_usd": 0.000202, "date": "2026-12-08 19:13"}
+{"provider": "gemini:gemini-3.5-flash-lite", "condition": "phone_band", "clip": "a007", "hyp": "আমার অর্ডার এর স্ট্যাটাসটা জানতে চাই।", "ms": 3591.8, "cost_usd": 0.0001995, "date": "2026-12-08 19:13"}
+{"provider": "gemini:gemini-3.5-flash-lite", "condition": "clean", "clip": "a008", "hyp": "একজন মানুষের সাথে কথা বলতে চাই। এজেন্ট দেন?", "ms": 1880.5, "cost_usd": 0.0002365, "date": "2026-12-08 19:13"}
+{"provider": "gemini:gemini-3.5-flash-lite", "condition": "noise_10db", "clip": "a008", "hyp": "একজন মানুষের সাথে কথা বলতে চাই এজেন্ট দেন", "ms": 4520.1, "cost_usd": 0.0002315, "date": "2026-12-08 19:13"}
+{"provider": "gemini:gemini-3.5-flash-lite", "condition": "phone_band", "clip": "a008", "hyp": "একজন মানুষের সাথে কথা বলতে চাই। Agent দেন।", "ms": 3351.5, "cost_usd": 0.0002365, "date": "2026-12-08 19:13"}
+{"provider": "gemini:gemini-3.5-flash-lite", "condition": "clean", "clip": "a009", "hyp": "আমি অর্ডার KT98815 বটতলী করতে চাই।", "ms": 18003.6, "cost_usd": 0.0002735, "date": "2026-12-08 19:14"}
+{"provider": "gemini:gemini-3.5-flash-lite", "condition": "noise_10db", "clip": "a009", "hyp": "I mean order KT98815 bottled water check.", "ms": 10544.2, "cost_usd": 0.000271, "date": "2026-12-08 19:14"}
+{"provider": "gemini:gemini-3.5-flash-lite", "condition": "phone_band", "clip": "a009", "hyp": "Say this naturally, like a caller from Dhaka speaking on the phone. I mean order KT98815 Babul Koita chai.", "ms": 1663.4, "cost_usd": 0.000311, "date": "2026-12-08 19:14"}
+{"provider": "gemini:gemini-3.5-flash-lite", "condition": "clean", "clip": "a010", "hyp": "01012418244", "ms": 10817.9, "cost_usd": 0.000285, "date": "2026-12-08 19:14"}
+{"provider": "gemini:gemini-3.5-flash-lite", "condition": "noise_10db", "clip": "a010", "hyp": "0112418244", "ms": 3494.1, "cost_usd": 0.0002825, "date": "2026-12-08 19:14"}
+{"provider": "gemini:gemini-3.5-flash-lite", "condition": "phone_band", "clip": "a010", "hyp": "Say this naturally, like a caller from Dhaka speaking on the phone. শুনো ১ ১ ২ ৪ ১ ১ ৮ ২ ৪ ৪", "ms": 9261.6, "cost_usd": 0.0003225, "date": "2026-12-08 19:14"}
+{"provider": "gemini:gemini-3.5-flash-lite", "condition": "clean", "clip": "a011", "hyp": "আমার নাম্বার 01101543039", "ms": 1972.0, "cost_usd": 0.0002355, "date": "2026-12-08 19:14"}
+{"provider": "gemini:gemini-3.5-flash-lite", "condition": "noise_10db", "clip": "a011", "hyp": "আমার নাম্বার 01101543039", "ms": 2096.4, "cost_usd": 0.0002355, "date": "2026-12-08 19:15"}
+{"provider": "gemini:gemini-3.5-flash-lite", "condition": "phone_band", "clip": "a011", "hyp": "আমার নাম্বার 01101543039", "ms": 2886.4, "cost_usd": 0.0002355, "date": "2026-12-08 19:15"}
+{"provider": "gemini:gemini-3.5-flash-lite", "condition": "clean", "clip": "a012", "hyp": "Total 20 150 टाका এজেछे केनो?", "ms": 2909.8, "cost_usd": 0.0001195, "date": "2026-12-08 19:15"}
+{"provider": "gemini:gemini-3.5-flash-lite", "condition": "noise_10db", "clip": "a012", "error": "gemini-3.5-flash-lite: HTTP 429", "date": "2026-12-08 19:15"}
+{"provider": "gemini:gemini-3.5-flash-lite", "condition": "phone_band", "clip": "a012", "error": "gemini-3.5-flash-lite: HTTP 429", "date": "2026-12-08 19:15"}
+{"provider": "gemini:gemini-3.5-flash-lite", "condition": "clean", "clip": "a013", "hyp": "পার্সেলটা আজকে আসার কথা ছিল এখনো পাইনি। আমার অর্ডার কোথায়?", "ms": 4400.3, "cost_usd": 0.000168, "date": "2026-12-08 19:15"}
+{"provider": "gemini:gemini-3.5-flash-lite", "condition": "noise_10db", "clip": "a013", "error": "gemini-3.5-flash-lite: HTTP 429", "date": "2026-12-08 19:15"}
+{"provider": "gemini:gemini-3.5-flash-lite", "condition": "phone_band", "clip": "a013", "error": "gemini-3.5-flash-lite: HTTP 429", "date": "2026-12-08 19:15"}
+{"provider": "gemini:gemini-3.5-flash-lite", "condition": "clean", "clip": "a014", "error": "gemini-3.5-flash-lite: HTTP 429", "date": "2026-12-08 19:15"}
+{"provider": "gemini:gemini-3.5-flash-lite", "condition": "noise_10db", "clip": "a014", "error": "gemini-3.5-flash-lite: HTTP 429", "date": "2026-12-08 19:15"}
+{"provider": "gemini:gemini-3.5-flash-lite", "condition": "phone_band", "clip": "a014", "hyp": "আমার address change করতে চাই। নতুন address মতিঝিল road ৯, বাসা ২০।", "ms": 5177.4, "cost_usd": 0.000241, "date": "2026-12-08 19:15"}
+{"provider": "gemini:gemini-3.5-flash-lite", "condition": "clean", "clip": "a015", "error": "gemini-3.5-flash-lite: HTTP 429", "date": "2026-12-08 19:15"}
+{"provider": "gemini:gemini-3.5-flash-lite", "condition": "noise_10db", "clip": "a015", "hyp": "আমার address change করতে চাই। নতুন address গাজীপুর road 25 বাসা 44।", "ms": 5043.9, "cost_usd": 0.000223, "date": "2026-12-08 19:15"}
+{"provider": "gemini:gemini-3.5-flash-lite", "condition": "phone_band", "clip": "a015", "hyp": "আমার address change করতে চাই। নতুন address গাজীপুর road 25 বাসা 44।", "ms": 2313.4, "cost_usd": 0.000223, "date": "2026-12-08 19:15"}
+{"provider": "gemini:gemini-3.5-flash-lite", "condition": "clean", "clip": "a016", "hyp": "আমার পার্সেল কোথায় আছে একটু চেক করে বলবেন?", "ms": 1987.0, "cost_usd": 0.0001295, "date": "2026-12-08 19:15"}
+{"provider": "gemini:gemini-3.5-flash-lite", "condition": "noise_10db", "clip": "a016", "error": "gemini-3.5-flash-lite: HTTP 503", "date": "2026-12-08 19:15"}
+{"provider": "gemini:gemini-3.5-flash-lite", "condition": "phone_band", "clip": "a016", "hyp": "আমার পার্সেল কোথায় আছে একটু চেক করে বলবেন?", "ms": 1532.2, "cost_usd": 0.0001295, "date": "2026-12-08 19:15"}
+{"provider": "gemini:gemini-3.5-flash-lite", "condition": "clean", "clip": "a017", "hyp": "হ্যাঁ, ঠিক আছে। কনফার্ম করুন।", "ms": 8993.4, "cost_usd": 0.000103, "date": "2026-12-08 19:15"}
+{"provider": "gemini:gemini-3.5-flash-lite", "condition": "noise_10db", "clip": "a017", "hyp": "হ্যাঁ, ঠিক আছে। কনফার্ম করুন।", "ms": 1905.1, "cost_usd": 0.000103, "date": "2026-12-08 19:15"}
+{"provider": "gemini:gemini-3.5-flash-lite", "condition": "phone_band", "clip": "a017", "hyp": "হ্যাঁ, ঠিক আছে। কনফার্ম করুন।", "ms": 1481.7, "cost_usd": 0.000103, "date": "2026-12-08 19:16"}
+{"provider": "gemini:gemini-3.5-flash-lite", "condition": "clean", "clip": "a018", "hyp": "ভাই KT20205 অর্ডারটা ক্যানসেল করে দেন প্লিজ।", "ms": 12200.3, "cost_usd": 0.00018, "date": "2026-12-08 19:16"}
+{"provider": "gemini:gemini-3.5-flash-lite", "condition": "noise_10db", "clip": "a018", "hyp": "ভাই কেটি ২০০২০৫ অর্ডার টা ক্যানসেল করে দেন প্লিজ।", "ms": 2059.8, "cost_usd": 0.0001775, "date": "2026-12-08 19:16"}
+{"provider": "gemini:gemini-3.5-flash-lite", "condition": "phone_band", "clip": "a018", "error": "gemini-3.5-flash-lite: HTTP 429", "date": "2026-12-08 19:16"}
+{"provider": "gemini:gemini-3.5-flash-lite", "condition": "clean", "clip": "a019", "error": "gemini-3.5-flash-lite: HTTP 429", "date": "2026-12-08 19:16"}
+{"provider": "gemini:gemini-3.5-flash-lite", "condition": "noise_10db", "clip": "a019", "error": "gemini-3.5-flash-lite: HTTP 429", "date": "2026-12-08 19:16"}
+{"provider": "gemini:gemini-3.5-flash-lite", "condition": "phone_band", "clip": "a019", "error": "gemini-3.5-flash-lite: HTTP 429", "date": "2026-12-08 19:16"}
+{"provider": "gemini:gemini-3.5-flash-lite", "condition": "clean", "clip": "a020", "error": "gemini-3.5-flash-lite: HTTP 429", "date": "2026-12-08 19:16"}
+{"provider": "gemini:gemini-3.5-flash-lite", "condition": "noise_10db", "clip": "a020", "error": "gemini-3.5-flash-lite: HTTP 429", "date": "2026-12-08 19:16"}
+{"provider": "gemini:gemini-3.5-flash-lite", "condition": "phone_band", "clip": "a020", "error": "gemini-3.5-flash-lite: HTTP 429", "date": "2026-12-08 19:16"}
+{"provider": "gemini:gemini-3.5-flash-lite", "condition": "clean", "clip": "a021", "error": "gemini-3.5-flash-lite: HTTP 429", "date": "2026-12-08 19:16"}
+{"provider": "gemini:gemini-3.5-flash-lite", "condition": "noise_10db", "clip": "a021", "hyp": "Total bill 130 টাকা এসেছে কেন?", "ms": 2541.4, "cost_usd": 0.0001135, "date": "2026-12-08 19:16"}
+{"provider": "gemini:gemini-3.5-flash-lite", "condition": "phone_band", "clip": "a021", "hyp": "Total bill 130 টাকা এসেছে কেন?", "ms": 1820.5, "cost_usd": 0.0001135, "date": "2026-12-08 19:16"}
+{"provider": "gemini:gemini-3.5-flash-lite", "condition": "clean", "clip": "a022", "hyp": "পার্সেলটা আজকে আসার কথা ছিল এখনো পাইনি। আমার অর্ডার কোথায়?", "ms": 2561.7, "cost_usd": 0.000188, "date": "2026-12-08 19:16"}
+{"provider": "gemini:gemini-3.5-flash-lite", "condition": "noise_10db", "clip": "a022", "hyp": "পার্সেলটা আজকে আসার কথা ছিল এখনো পাইনি। আমার অর্ডার কোথায়?", "ms": 12427.5, "cost_usd": 0.000188, "date": "2026-12-08 19:16"}
+{"provider": "gemini:gemini-3.5-flash-lite", "condition": "phone_band", "clip": "a022", "hyp": "পার্সেলটা আজকে আসার কথা ছিল এখনো পাইনি আমার অর্ডার কোথায়?", "ms": 2015.3, "cost_usd": 0.0001855, "date": "2026-12-08 19:16"}
+{"provider": "gemini:gemini-3.5-flash-lite", "condition": "clean", "clip": "a023", "hyp": "ডেলিভারি অ্যাড্রেস ভুল দিয়েছি। ঠিক অ্যাড্রেস হলো নিকেতন, রোড 21, হাউজ 80।", "ms": 11919.5, "cost_usd": 0.000291, "date": "2026-12-08 19:17"}
+{"provider": "gemini:gemini-3.5-flash-lite", "condition": "noise_10db", "clip": "a023", "hyp": "Delivery address ভুল দিয়েছি। ঠিক address হলো নিকেতন, রোড 21, হাউজ 80।", "ms": 2050.3, "cost_usd": 0.0002735, "date": "2026-12-08 19:17"}
+{"provider": "gemini:gemini-3.5-flash-lite", "condition": "phone_band", "clip": "a023", "hyp": "Delivery address bhul diyechi. Thik address holo Niketan, Road 21, House 80.", "ms": 2024.8, "cost_usd": 0.0002735, "date": "2026-12-08 19:17"}
+{"provider": "gemini:gemini-3.5-flash-lite", "condition": "clean", "clip": "a024", "hyp": "আমার এড্রেস চেঞ্জ করতে চাই। নতুন এড্রেস শাহবাগ রোড ৭ ভাষা ৫১।", "ms": 1781.8, "cost_usd": 0.0002395, "date": "2026-12-08 19:17"}
+{"provider": "gemini:gemini-3.5-flash-lite", "condition": "noise_10db", "clip": "a024", "hyp": "আমার address change করতে চাই। নতুন address শাহবাগ, road 7, বাসা 91।", "ms": 2104.1, "cost_usd": 0.0002395, "date": "2026-12-08 19:17"}
+{"provider": "gemini:gemini-3.5-flash-lite", "condition": "phone_band", "clip": "a024", "hyp": "আমার এড্রেস চেঞ্জ করতে চাই। নতুন এড্রেস শাহবাগ রোড ৭ বাসা ৯১।", "ms": 1850.2, "cost_usd": 0.000242, "date": "2026-12-08 19:17"}
+{"provider": "gemini:gemini-3.5-flash-lite", "condition": "clean", "clip": "a025", "hyp": "আমার পার্সেল কোথায় আছে একটু চেক করে বলবেন?", "ms": 1819.0, "cost_usd": 0.0001305, "date": "2026-12-08 19:17"}
+{"provider": "gemini:gemini-3.5-flash-lite", "condition": "noise_10db", "clip": "a025", "hyp": "আমার পার্সেল কোথায় আছে একটু চেক করে বলবেন?", "ms": 1954.5, "cost_usd": 0.0001305, "date": "2026-12-08 19:17"}
+{"provider": "gemini:gemini-3.5-flash-lite", "condition": "phone_band", "clip": "a025", "error": "gemini-3.5-flash-lite: HTTP 503", "date": "2026-12-08 19:17"}
+{"provider": "gemini:gemini-3.5-flash-lite", "condition": "clean", "clip": "a026", "hyp": "Sorry, কি বললেন? আরেকবার বলেন।", "ms": 2054.1, "cost_usd": 0.000105, "date": "2026-12-08 19:17"}
+{"provider": "gemini:gemini-3.5-flash-lite", "condition": "noise_10db", "clip": "a026", "hyp": "Sorry, ki bollen? Arekbar bollen?", "ms": 4418.1, "cost_usd": 0.00011, "date": "2026-12-08 19:17"}
+{"provider": "gemini:gemini-3.5-flash-lite", "condition": "phone_band", "clip": "a026", "hyp": "Sorry, কি বললেন? আরেকবার বলেন।", "ms": 1849.1, "cost_usd": 0.000105, "date": "2026-12-08 19:17"}
+{"provider": "gemini:gemini-3.5-flash-lite", "condition": "clean", "clip": "a027", "hyp": "আমার অর্ডারটা ক্যান্সেল করতে চাই। অর্ডার আইডি KT31012।", "ms": 2196.0, "cost_usd": 0.000225, "date": "2026-12-08 19:17"}
+{"provider": "gemini:gemini-3.5-flash-lite", "condition": "noise_10db", "clip": "a027", "hyp": "আমার অর্ডারটা ক্যান্সেল করতে চাই। অর্ডার আইডি KT31012", "ms": 14524.7, "cost_usd": 0.0002225, "date": "2026-12-08 19:18"}
+{"provider": "gemini:gemini-3.5-flash-lite", "condition": "phone_band", "clip": "a027", "hyp": "আমার অর্ডারটা ক্যানসেল করতে চাই। অর্ডার আইডি KT31012।", "ms": 3066.2, "cost_usd": 0.0002275, "date": "2026-12-08 19:18"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "clean", "clip": "a000", "hyp": "আমি order KT87569 বাতিল করতে চাই।", "ms": 5125.0, "cost_usd": 0.0002715, "date": "2026-12-08 19:18"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "noise_10db", "clip": "a000", "hyp": "আমি অর্ডার KT87569 বাতিল করতে চাই।", "ms": 5447.1, "cost_usd": 0.0002715, "date": "2026-12-08 19:18"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "phone_band", "clip": "a000", "hyp": "আমি অর্ডার KT87569 বাতিল করতে চাই।", "ms": 3354.5, "cost_usd": 0.0002715, "date": "2026-12-08 19:18"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "clean", "clip": "a001", "hyp": "আমার নাম্বার 01101543039", "ms": 10160.8, "cost_usd": 0.0003575, "date": "2026-12-08 19:18"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "noise_10db", "clip": "a001", "error": "gemini-3.1-flash-lite: HTTP 503", "date": "2026-12-08 19:18"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "phone_band", "clip": "a001", "error": "gemini-3.1-flash-lite: HTTP 503", "date": "2026-12-08 19:18"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "clean", "clip": "a002", "error": "gemini-3.1-flash-lite: HTTP 503", "date": "2026-12-08 19:18"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "noise_10db", "clip": "a002", "error": "gemini-3.1-flash-lite: HTTP 503", "date": "2026-12-08 19:18"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "phone_band", "clip": "a002", "error": "gemini-3.1-flash-lite: HTTP 503", "date": "2026-12-08 19:18"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "clean", "clip": "a003", "error": "gemini-3.1-flash-lite: HTTP 503", "date": "2026-12-08 19:19"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "noise_10db", "clip": "a003", "error": "gemini-3.1-flash-lite: HTTP 503", "date": "2026-12-08 19:19"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "phone_band", "clip": "a003", "error": "gemini-3.1-flash-lite: HTTP 503", "date": "2026-12-08 19:19"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "clean", "clip": "a004", "hyp": "পার্সেলটা আজকে আসার কথা ছিল। এখনো পাইনি। আমার অর্ডার কোথায়?", "ms": 14089.0, "cost_usd": 0.0002975, "date": "2026-12-08 19:19"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "noise_10db", "clip": "a004", "error": "gemini-3.1-flash-lite: HTTP 503", "date": "2026-12-08 19:19"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "phone_band", "clip": "a004", "error": "gemini-3.1-flash-lite: HTTP 503", "date": "2026-12-08 19:19"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "clean", "clip": "a005", "error": "gemini-3.1-flash-lite: HTTP 503", "date": "2026-12-08 19:20"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "noise_10db", "clip": "a005", "error": "gemini-3.1-flash-lite: HTTP 503", "date": "2026-12-08 19:20"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "phone_band", "clip": "a005", "hyp": "Say this naturally, like a caller from Dhaka speaking on the phone. Amar address change korte chai. Notun address Mirpur Road ek, basha baro.", "ms": 36105.8, "cost_usd": 0.000367, "date": "2026-12-08 19:20"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "clean", "clip": "a006", "error": "gemini-3.1-flash-lite: HTTP 503", "date": "2026-12-08 19:20"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "noise_10db", "clip": "a006", "hyp": "আমার অ্যাড্রেস চেঞ্জ করতে চাই। নতুন অ্যাড্রেস বাড্ডা রোড ১৭ বাসা ৭৮।", "ms": 8795.2, "cost_usd": 0.0003365, "date": "2026-12-08 19:21"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "phone_band", "clip": "a006", "error": "gemini-3.1-flash-lite: HTTP 503", "date": "2026-12-08 19:21"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "clean", "clip": "a007", "error": "gemini-3.1-flash-lite: HTTP 503", "date": "2026-12-08 19:21"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "noise_10db", "clip": "a007", "error": "gemini-3.1-flash-lite: HTTP 503", "date": "2026-12-08 19:21"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "phone_band", "clip": "a007", "error": "gemini-3.1-flash-lite: HTTP 503", "date": "2026-12-08 19:21"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "clean", "clip": "a008", "error": "gemini-3.1-flash-lite: HTTP 503", "date": "2026-12-08 19:21"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "noise_10db", "clip": "a008", "error": "gemini-3.1-flash-lite: HTTP 503", "date": "2026-12-08 19:21"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "phone_band", "clip": "a008", "hyp": "একজন মানুষের সাথে কথা বলতে চাই। এজেন্ট দেন।", "ms": 5198.3, "cost_usd": 0.0002365, "date": "2026-12-08 19:21"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "clean", "clip": "a009", "error": "gemini-3.1-flash-lite: HTTP 503", "date": "2026-12-08 19:21"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "noise_10db", "clip": "a009", "error": "gemini-3.1-flash-lite: HTTP 503", "date": "2026-12-08 19:21"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "phone_band", "clip": "a009", "error": "gemini-3.1-flash-lite: HTTP 503", "date": "2026-12-08 19:22"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "clean", "clip": "a010", "error": "gemini-3.1-flash-lite: HTTP 503", "date": "2026-12-08 19:22"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "noise_10db", "clip": "a010", "error": "gemini-3.1-flash-lite: HTTP 503", "date": "2026-12-08 19:22"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "phone_band", "clip": "a010", "error": "gemini-3.1-flash-lite: HTTP 503", "date": "2026-12-08 19:22"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "clean", "clip": "a011", "error": "gemini-3.1-flash-lite: HTTP 503", "date": "2026-12-08 19:22"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "noise_10db", "clip": "a011", "error": "gemini-3.1-flash-lite: HTTP 503", "date": "2026-12-08 19:22"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "phone_band", "clip": "a011", "error": "gemini-3.1-flash-lite: HTTP 503", "date": "2026-12-08 19:22"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "clean", "clip": "a012", "error": "gemini-3.1-flash-lite: ReadTimeout", "date": "2026-12-08 19:23"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "noise_10db", "clip": "a012", "error": "gemini-3.1-flash-lite: HTTP 503", "date": "2026-12-08 19:23"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "phone_band", "clip": "a012", "error": "gemini-3.1-flash-lite: HTTP 503", "date": "2026-12-08 19:23"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "clean", "clip": "a013", "error": "gemini-3.1-flash-lite: HTTP 503", "date": "2026-12-08 19:24"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "noise_10db", "clip": "a013", "error": "gemini-3.1-flash-lite: HTTP 503", "date": "2026-12-08 19:24"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "phone_band", "clip": "a013", "hyp": "পার্সেলটা আজকে আসার কথা ছিল এখনো পাইনি। আমার অর্ডার কোথায়?", "ms": 3437.0, "cost_usd": 0.000168, "date": "2026-12-08 19:24"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "clean", "clip": "a014", "error": "gemini-3.1-flash-lite: HTTP 503", "date": "2026-12-08 19:24"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "noise_10db", "clip": "a014", "error": "gemini-3.1-flash-lite: HTTP 503", "date": "2026-12-08 19:24"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "phone_band", "clip": "a014", "error": "gemini-3.1-flash-lite: HTTP 503", "date": "2026-12-08 19:24"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "clean", "clip": "a015", "error": "gemini-3.1-flash-lite: HTTP 503", "date": "2026-12-08 19:24"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "noise_10db", "clip": "a015", "hyp": "আমার address change করতে চাই। নতুন address গাজীপুর, রোড 25, বাসা 44।", "ms": 3734.5, "cost_usd": 0.000228, "date": "2026-12-08 19:24"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "phone_band", "clip": "a015", "error": "gemini-3.1-flash-lite: HTTP 503", "date": "2026-12-08 19:24"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "clean", "clip": "a016", "hyp": "আমার পার্সেল কোথায় আছে একটু চেক করে বলবেন?", "ms": 3649.0, "cost_usd": 0.0001295, "date": "2026-12-08 19:25"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "noise_10db", "clip": "a016", "hyp": "আমার পার্সেল কোথায় আছে একটু চেক করে বলবেন?", "ms": 3910.6, "cost_usd": 0.0001295, "date": "2026-12-08 19:25"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "phone_band", "clip": "a016", "error": "gemini-3.1-flash-lite: HTTP 503", "date": "2026-12-08 19:25"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "clean", "clip": "a017", "error": "gemini-3.1-flash-lite: HTTP 503", "date": "2026-12-08 19:25"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "noise_10db", "clip": "a017", "error": "gemini-3.1-flash-lite: ReadTimeout", "date": "2026-12-08 19:26"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "phone_band", "clip": "a017", "error": "gemini-3.1-flash-lite: HTTP 503", "date": "2026-12-08 19:26"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "clean", "clip": "a018", "hyp": "ভাই KT20205 অর্ডারটা ক্যানসেল করে দেন প্লিজ।", "ms": 4181.0, "cost_usd": 0.00018, "date": "2026-12-08 19:26"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "noise_10db", "clip": "a018", "error": "gemini-3.1-flash-lite: HTTP 503", "date": "2026-12-08 19:26"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "phone_band", "clip": "a018", "error": "gemini-3.1-flash-lite: HTTP 503", "date": "2026-12-08 19:26"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "clean", "clip": "a019", "error": "gemini-3.1-flash-lite: HTTP 503", "date": "2026-12-08 19:26"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "noise_10db", "clip": "a019", "error": "gemini-3.1-flash-lite: HTTP 503", "date": "2026-12-08 19:27"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "phone_band", "clip": "a019", "error": "gemini-3.1-flash-lite: HTTP 503", "date": "2026-12-08 19:27"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "clean", "clip": "a020", "hyp": "জি, ফোন নাম্বার হলো 011278777470।", "ms": 12891.6, "cost_usd": 0.000295, "date": "2026-12-08 19:27"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "noise_10db", "clip": "a020", "error": "gemini-3.1-flash-lite: HTTP 503", "date": "2026-12-08 19:27"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "phone_band", "clip": "a020", "hyp": "জি, ফোন নাম্বার হলো 011278777470", "ms": 2869.6, "cost_usd": 0.0002925, "date": "2026-12-08 19:27"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "clean", "clip": "a021", "error": "gemini-3.1-flash-lite: HTTP 503", "date": "2026-12-08 19:27"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "noise_10db", "clip": "a021", "error": "gemini-3.1-flash-lite: HTTP 503", "date": "2026-12-08 19:27"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "phone_band", "clip": "a021", "error": "gemini-3.1-flash-lite: HTTP 503", "date": "2026-12-08 19:28"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "clean", "clip": "a022", "hyp": "পার্সেলটা আজকে আসার কথা ছিল এখনো পাইনি। আমার অর্ডার কোথায়?", "ms": 1828.9, "cost_usd": 0.000188, "date": "2026-12-08 19:28"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "noise_10db", "clip": "a022", "hyp": "পার্সেলটা আজকে আসার কথা ছিল এখনো পাইনি। আমার অর্ডার কোথায়?", "ms": 5034.0, "cost_usd": 0.000188, "date": "2026-12-08 19:28"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "phone_band", "clip": "a022", "error": "gemini-3.1-flash-lite: HTTP 503", "date": "2026-12-08 19:28"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "clean", "clip": "a023", "error": "gemini-3.1-flash-lite: ReadTimeout", "date": "2026-12-08 19:29"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "noise_10db", "clip": "a023", "hyp": "Delivery address ভুল দিয়েছি। ঠিক address হলো নিকেতন, Road 21, House 80।", "ms": 19405.7, "cost_usd": 0.000271, "date": "2026-12-08 19:29"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "phone_band", "clip": "a023", "error": "gemini-3.1-flash-lite: HTTP 503", "date": "2026-12-08 19:29"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "clean", "clip": "a024", "error": "gemini-3.1-flash-lite: HTTP 503", "date": "2026-12-08 19:29"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "noise_10db", "clip": "a024", "error": "gemini-3.1-flash-lite: HTTP 503", "date": "2026-12-08 19:29"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "phone_band", "clip": "a024", "error": "gemini-3.1-flash-lite: HTTP 503", "date": "2026-12-08 19:29"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "clean", "clip": "a025", "hyp": "আমার পার্সেল কোথায় আছে একটু চেক করে বলবেন?", "ms": 26319.0, "cost_usd": 0.0001305, "date": "2026-12-08 19:30"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "noise_10db", "clip": "a025", "error": "gemini-3.1-flash-lite: ReadTimeout", "date": "2026-12-08 19:31"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "phone_band", "clip": "a025", "error": "gemini-3.1-flash-lite: HTTP 503", "date": "2026-12-08 19:31"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "clean", "clip": "a026", "error": "gemini-3.1-flash-lite: HTTP 503", "date": "2026-12-08 19:31"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "noise_10db", "clip": "a026", "error": "gemini-3.1-flash-lite: HTTP 503", "date": "2026-12-08 19:31"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "phone_band", "clip": "a026", "error": "gemini-3.1-flash-lite: HTTP 503", "date": "2026-12-08 19:31"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "clean", "clip": "a027", "error": "gemini-3.1-flash-lite: ReadTimeout", "date": "2026-12-08 19:32"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "noise_10db", "clip": "a027", "hyp": "আমার অর্ডারটা ক্যানসেল করতে চাই। অর্ডার আইডি KT31012", "ms": 4367.1, "cost_usd": 0.000225, "date": "2026-12-08 19:32"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "phone_band", "clip": "a027", "error": "gemini-3.1-flash-lite: HTTP 503", "date": "2026-12-08 19:33"}
+{"provider": "gemini:gemini-3.5-flash", "condition": "clean", "clip": "a000", "hyp": "আমি অর্ডার KT87569 বাতিল করতে চাই।", "ms": 25293.1, "cost_usd": 0.0002715, "date": "2026-12-08 19:33"}
+{"provider": "gemini:gemini-3.5-flash", "condition": "clean", "clip": "a001", "error": "gemini-3.5-flash: HTTP 429", "date": "2026-12-08 19:33"}
+{"provider": "gemini:gemini-3.5-flash", "condition": "clean", "clip": "a002", "hyp": "01144550229", "ms": 13317.0, "cost_usd": 0.000285, "date": "2026-12-08 19:33"}
+{"provider": "gemini:gemini-3.5-flash", "condition": "clean", "clip": "a003", "error": "gemini-3.5-flash: HTTP 429", "date": "2026-12-08 19:33"}
+{"provider": "gemini:gemini-3.5-flash", "condition": "clean", "clip": "a004", "error": "gemini-3.5-flash: HTTP 429", "date": "2026-12-08 19:33"}
+{"provider": "gemini:gemini-3.5-flash", "condition": "clean", "clip": "a005", "error": "gemini-3.5-flash: HTTP 429", "date": "2026-12-08 19:33"}
+{"provider": "gemini:gemini-3.5-flash", "condition": "clean", "clip": "a006", "error": "gemini-3.5-flash: HTTP 429", "date": "2026-12-08 19:33"}
+{"provider": "gemini:gemini-3.5-flash", "condition": "clean", "clip": "a007", "error": "gemini-3.5-flash: HTTP 429", "date": "2026-12-08 19:33"}
+{"provider": "gemini:gemini-3.5-flash", "condition": "clean", "clip": "a008", "error": "gemini-3.5-flash: HTTP 429", "date": "2026-12-08 19:33"}
+{"provider": "gemini:gemini-3.5-flash", "condition": "clean", "clip": "a009", "error": "gemini-3.5-flash: HTTP 429", "date": "2026-12-08 19:34"}
+{"provider": "gemini:gemini-3.5-flash", "condition": "clean", "clip": "a010", "error": "gemini-3.5-flash: HTTP 429", "date": "2026-12-08 19:34"}
+{"provider": "gemini:gemini-3.5-flash", "condition": "clean", "clip": "a011", "error": "gemini-3.5-flash: HTTP 429", "date": "2026-12-08 19:34"}
+{"provider": "gemini:gemini-3.5-flash", "condition": "clean", "clip": "a012", "error": "gemini-3.5-flash: HTTP 429", "date": "2026-12-08 19:34"}
+{"provider": "gemini:gemini-3.5-flash", "condition": "clean", "clip": "a013", "error": "gemini-3.5-flash: HTTP 429", "date": "2026-12-08 19:34"}
+{"provider": "gemini:gemini-3.5-flash", "condition": "clean", "clip": "a014", "error": "gemini-3.5-flash: HTTP 429", "date": "2026-12-08 19:34"}
+{"provider": "gemini:gemini-3.5-flash", "condition": "clean", "clip": "a015", "error": "gemini-3.5-flash: HTTP 429", "date": "2026-12-08 19:34"}
+{"provider": "gemini:gemini-3.5-flash", "condition": "clean", "clip": "a016", "error": "gemini-3.5-flash: HTTP 429", "date": "2026-12-08 19:34"}
+{"provider": "gemini:gemini-3.5-flash", "condition": "clean", "clip": "a017", "error": "gemini-3.5-flash: HTTP 429", "date": "2026-12-08 19:34"}
+{"provider": "gemini:gemini-3.5-flash", "condition": "clean", "clip": "a018", "error": "gemini-3.5-flash: HTTP 429", "date": "2026-12-08 19:34"}
+{"provider": "gemini:gemini-3.5-flash", "condition": "clean", "clip": "a019", "error": "gemini-3.5-flash: HTTP 429", "date": "2026-12-08 19:34"}
+{"provider": "gemini:gemini-3.5-flash", "condition": "clean", "clip": "a020", "error": "gemini-3.5-flash: HTTP 429", "date": "2026-12-08 19:34"}
+{"provider": "gemini:gemini-3.5-flash", "condition": "clean", "clip": "a021", "error": "gemini-3.5-flash: HTTP 429", "date": "2026-12-08 19:34"}
+{"provider": "gemini:gemini-3.5-flash", "condition": "clean", "clip": "a022", "error": "gemini-3.5-flash: HTTP 429", "date": "2026-12-08 19:34"}
+{"provider": "gemini:gemini-3.5-flash", "condition": "clean", "clip": "a023", "error": "gemini-3.5-flash: HTTP 429", "date": "2026-12-08 19:34"}
+{"provider": "gemini:gemini-3.5-flash", "condition": "clean", "clip": "a024", "error": "gemini-3.5-flash: HTTP 429", "date": "2026-12-08 19:34"}
+{"provider": "gemini:gemini-3.5-flash", "condition": "clean", "clip": "a025", "error": "gemini-3.5-flash: HTTP 429", "date": "2026-12-08 19:34"}
+{"provider": "gemini:gemini-3.5-flash", "condition": "clean", "clip": "a026", "error": "gemini-3.5-flash: HTTP 429", "date": "2026-12-08 19:34"}
+{"provider": "gemini:gemini-3.5-flash", "condition": "clean", "clip": "a027", "error": "gemini-3.5-flash: HTTP 429", "date": "2026-12-08 19:34"}
