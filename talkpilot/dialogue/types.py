@@ -40,6 +40,7 @@ class PendingAction:
     readback: str
     preview: dict[str, Any]
     reasks: int = 0
+    heard: bool = True  # False when the caller cut the read back short
 
 
 @dataclass(slots=True)

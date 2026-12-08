@@ -312,3 +312,42 @@ def normalize_naive(
         scripts={"latin"},
         layer="naive",
     )
+
+
+_TRAILING = {
+    fold(w)
+    for w in [
+        "ar",
+        "and",
+        "mane",
+        "tarpor",
+        "o",
+        "je",
+        "ki",
+        "ba",
+        "or",
+        "আর",
+        "মানে",
+        "এবং",
+        "তারপর",
+        "যে",
+        "বা",
+    ]
+}
+_NEEDS_NUMBER = {
+    fold(w) for w in ["road", "basha", "house", "number", "রোড", "বাসা", "নাম্বার", "নম্বর", "kt"]
+}
+
+
+def looks_unfinished(text: str) -> bool:
+    """Cheap end of turn hint: the words so far look like the caller has more to say."""
+    tokens = tokenize(text)
+    if not tokens:
+        return False
+    if tokens[-1] in _TRAILING or tokens[-1] in _NEEDS_NUMBER:
+        return True
+    nu = normalize(text)
+    return any(
+        e.kind in ("partial_phone", "partial_order_id") and e.end == len(tokens)
+        for e in nu.entities
+    )

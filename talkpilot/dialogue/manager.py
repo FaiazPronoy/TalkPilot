@@ -144,6 +144,20 @@ class DialogueManager:
         turn.ms.update(timings)
         return turn
 
+    def handoff_now(self, prefix: str, reason: str) -> AgentTurn:
+        """Used by the session when providers fail or limits trip outside a turn."""
+        self._events = []
+        return self._handoff(prefix, reason=reason)
+
+    def mark_interrupted(self, heard_text: str) -> None:
+        """Record what the caller actually heard of the last reply."""
+        st = self.state
+        full = st.last_agent_text
+        if st.history and st.history[-1][0] == "agent":
+            st.history[-1] = ("agent", heard_text + " [interrupted]")
+        if st.pending is not None and len(heard_text) < 0.9 * len(full):
+            st.pending.heard = False
+
     def summary(self) -> dict[str, Any]:
         """Handoff summary: intent, verification, actions, confirmed values, what remains."""
         st = self.state
@@ -195,6 +209,11 @@ class DialogueManager:
         if st.pending is not None:
             pend = st.pending
             if p.kind == "confirm" and p.yes:
+                if not pend.heard:
+                    # The caller interrupted the read back: a yes to half a sentence is not consent.
+                    pend.heard = True
+                    st.confirmations_asked += 1
+                    return self._say(pend.readback, "confirm", label)
                 return self._execute(pend, label)
             if p.kind == "confirm" and not p.yes:
                 st.pending = None
