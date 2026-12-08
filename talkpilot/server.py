@@ -213,8 +213,10 @@ def create_app() -> FastAPI:
     if WEB_DIST.exists():
         app.mount("/assets", StaticFiles(directory=WEB_DIST / "assets"), name="assets")
 
-        @app.get("/{path:path}")
-        async def spa(path: str) -> FileResponse:
+        @app.get("/{path:path}", response_model=None)
+        async def spa(path: str) -> FileResponse | JSONResponse:
+            if path.startswith(("api/", "ws/")):
+                return JSONResponse({"error": "not found"}, status_code=404)
             f = (WEB_DIST / path).resolve()
             if path and f.is_file() and f.is_relative_to(WEB_DIST.resolve()):
                 return FileResponse(f)
