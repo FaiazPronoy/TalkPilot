@@ -190,6 +190,7 @@ async def llm_part(
                     "scenarios_run": len(results),
                 }
             )
+            s["results"] = results
             out[name] = s
     return out
 

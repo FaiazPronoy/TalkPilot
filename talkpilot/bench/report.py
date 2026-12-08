@@ -97,13 +97,35 @@ def write_markdown(path: Path) -> Path:
                 f"{ms(v['latency_ms'])} |"
             )
         lines.append("")
-    for key in ("llm", "tts", "e2e", "cost"):
-        if key in s and isinstance(s[key], dict) and key != "cost":
+    llm = s.get("llm")
+    if isinstance(llm, dict):
+        lines += [
+            "## Live understanding (Gemini) on the same scenarios",
+            "",
+            f"Scenarios: {len(llm.get('scenarios', []))}, stratified across categories.",
+            "",
+            "| Configuration | Task success | Wrong action | Correct tool | Handoff correct | "
+            "LLM failures | LLM p50 ms |",
+            "|---|---|---|---|---|---|---|",
+        ]
+        for name, t in llm.items():
+            if name == "scenarios" or not isinstance(t, dict) or "task_success" not in t:
+                continue
+            lat = t.get("llm_ms") or {}
+            lines.append(
+                f"| {name} | {pct(t['task_success'])} | {pct(t['wrong_action'])} | "
+                f"{pct(t['correct_tool'])} | {pct(t['handoff_correct'])} | "
+                f"{t.get('llm_failures', 0)}/{t.get('llm_calls', 0)} | {lat.get('p50', 'n/a')} |"
+            )
+        lines.append("")
+    for key in ("tts", "e2e", "cost"):
+        if isinstance(s.get(key), dict):
+            body = {k: v for k, v in s[key].items() if k != "rows"}
             lines += [
                 f"## {key.upper()}",
                 "",
                 "```",
-                json.dumps(s[key], ensure_ascii=False, indent=1),
+                json.dumps(body, ensure_ascii=False, indent=1),
                 "```",
                 "",
             ]
