@@ -192,6 +192,7 @@ def create_app() -> FastAPI:
                     if injecting is None or injecting.done():
                         injecting = asyncio.create_task(inject(clips[data["clip"]]))
                 elif kind == "end":
+                    await emit({"type": "ended", "phase": "ended", "summary": dm.summary()})
                     break
         except WebSocketDisconnect:
             pass
@@ -220,6 +221,6 @@ def create_app() -> FastAPI:
             f = (WEB_DIST / path).resolve()
             if path and f.is_file() and f.is_relative_to(WEB_DIST.resolve()):
                 return FileResponse(f)
-            return FileResponse(WEB_DIST / "index.html")
+            return FileResponse(WEB_DIST / "index.html", headers={"Cache-Control": "no-cache"})
 
     return app
