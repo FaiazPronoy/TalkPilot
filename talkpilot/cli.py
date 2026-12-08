@@ -74,12 +74,23 @@ def bench(
     out: str = typer.Option(
         "", help="Output JSON path. Default evidence/bench/<suite>-seed<seed>.json"
     ),
+    parts: str = typer.Option("stt,llm,tts,e2e", help="Live suite only: parts to run."),
+    cap: float = typer.Option(1.0, help="Live suite only: stop at this estimated spend (USD)."),
+    pace: float = typer.Option(1.0, help="Live suite only: seconds between provider calls."),
 ) -> None:
     """Run TalkPilotBench and save a result file with machine, commit and seed."""
     _utf8()
     from talkpilot.bench.runner import run_suite
 
-    path = run_suite(suite, seed=seed, limit=limit, out=out or None)
+    path = run_suite(
+        suite,
+        seed=seed,
+        limit=limit,
+        out=out or None,
+        parts=[p.strip() for p in parts.split(",") if p.strip()],
+        cap=cap,
+        pace=pace,
+    )
     print(f"saved {path}")
 
 

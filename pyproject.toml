@@ -55,7 +55,7 @@ ignore = ["RUF001", "RUF002", "RUF003"]
 
 [tool.ruff.lint.per-file-ignores]
 "tests/**" = ["S101", "S105", "S106", "S311"]
-"talkpilot/bench/**" = ["S311"]
+"talkpilot/bench/**" = ["S311", "E501"]
 "talkpilot/tools/seed.py" = ["S311"]
 # Spoken Bangla replies read better unbroken.
 "talkpilot/dialogue/replies.py" = ["E501"]
