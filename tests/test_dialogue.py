@@ -225,3 +225,26 @@ async def test_bare_action_word_asks_before_acting(shop: Shop) -> None:
     m = dm(shop)
     t = await m.handle("রিটার্ন")
     assert t.proposal == "other:clarify" and t.asks == "intent"
+
+
+class YesMan:
+    """Rule NLU, except that it reads any reply to a read-back as yes."""
+
+    name = "yesman"
+
+    async def propose(self, nu: NormalizedUtterance, state: DialogueState) -> LLMResult:
+        if state.pending is not None:
+            return LLMResult(Proposal("confirm", yes=True, source="yesman"), "yesman", 0.0)
+        return await RuleNLU().propose(nu, state)
+
+
+async def test_model_yes_without_a_yes_word_does_not_write(shop: Shop) -> None:
+    c = customer(shop, "placed")
+    m = dm(shop, YesMan())
+    await say(m, "order cancel korte chai", c["phone"], c["order_id"])
+    assert m.state.pending is not None
+    await say(m, "eto proshno keno, kore felen")
+    assert writes(shop) == []
+    assert m.state.asks == "confirm"
+    await say(m, "ha")
+    assert writes(shop) == ["cancel_order"]

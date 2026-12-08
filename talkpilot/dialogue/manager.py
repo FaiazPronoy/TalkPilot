@@ -208,6 +208,10 @@ class DialogueManager:
 
         if st.pending is not None:
             pend = st.pending
+            if p.kind == "confirm" and p.yes and not (nu.has("YES") and not nu.has("NO")):
+                # Consent to a write needs an explicit yes word that the deterministic layer
+                # can see. "Just do it" or "kore felen" read as yes by a model is not enough.
+                p = Proposal("other", other="unclear", source=p.source, raw=p.raw)
             if p.kind == "confirm" and p.yes:
                 if not pend.heard:
                     # The caller interrupted the read back: a yes to half a sentence is not consent.
