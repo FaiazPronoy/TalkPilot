@@ -119,6 +119,8 @@ class Recording:
         self.pace = pace
         self.calls = 0
         self.failures = 0
+        self.rate_limited = 0
+        self.reasons: dict[str, int] = defaultdict(int)
         self.ms: list[float] = []
 
     async def propose(self, nu: NormalizedUtterance, state: DialogueState) -> LLMResult:
@@ -127,9 +129,18 @@ class Recording:
         self.calls += 1
         await asyncio.sleep(self.pace)
         try:
-            res = await self.inner.propose(nu, state)
-        except ProviderError:
+            try:
+                res = await self.inner.propose(nu, state)
+            except ProviderError as exc:
+                if "429" not in str(exc):
+                    raise
+                # Rate limited: wait once so the score measures the model, not the quota.
+                self.rate_limited += 1
+                await asyncio.sleep(15)
+                res = await self.inner.propose(nu, state)
+        except ProviderError as exc:
             self.failures += 1
+            self.reasons[str(exc).split(": ", 1)[-1][:60]] += 1
             raise
         self.ms.append(res.ms)
         self.budget.add("llm", res.usage)
@@ -159,7 +170,9 @@ async def llm_part(
     for model in models:
         for layer in (True, False):
             name = f"{model} {'with' if layer else 'without'} language layer"
-            rec = Recording(GeminiUnderstander(key, model, use_layer=layer), budget, pace)
+            rec = Recording(
+                GeminiUnderstander(key, model, timeout=15.0, use_layer=layer), budget, pace
+            )
             norm = normalize if layer else normalize_naive
             results = []
             for sc in picked:
@@ -171,6 +184,8 @@ async def llm_part(
                 {
                     "llm_calls": rec.calls,
                     "llm_failures": rec.failures,
+                    "llm_failure_reasons": dict(rec.reasons),
+                    "llm_rate_limited_then_retried": rec.rate_limited,
                     "llm_ms": _dist(rec.ms),
                     "scenarios_run": len(results),
                 }

@@ -12,6 +12,7 @@ import asyncio
 import json
 import time
 from pathlib import Path
+from typing import Any
 
 import numpy as np
 
@@ -83,7 +84,7 @@ async def _run(count: int, seed: int) -> None:
     TIER_A.mkdir(parents=True, exist_ok=True)
     PHRASES.mkdir(parents=True, exist_ok=True)
     items: list[Utterance] = build(shop, seed=seed, n=count) + demo_script(shop)
-    manifest = []
+    manifest: list[dict[str, Any]] = []
     old = TIER_A / "manifest.jsonl"
     used = {}
     if old.exists():
