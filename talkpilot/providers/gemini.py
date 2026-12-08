@@ -222,7 +222,11 @@ SYSTEM = (
     "matches what the caller wants in this turn. Copy order IDs, phone numbers and addresses "
     "from the caller's words; never invent them. You do not talk to the caller and you cannot "
     "verify anyone: code does that. If the caller answers a yes or no question, use "
-    "answer_confirmation. If the caller asks to repeat, use other with kind repeat."
+    "answer_confirmation. If the caller asks to repeat, use other with kind repeat. When the "
+    "caller states a goal (where is my order, cancel, return, change the address, a policy "
+    "question, a human), call that function even if the order ID or verification is missing: "
+    "code asks for what is missing and confirms before any change. Use other with kind unclear "
+    "only when no goal or detail can be found."
 )
 
 
