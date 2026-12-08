@@ -106,5 +106,37 @@ def audio(
     generate(count=count, seed=seed)
 
 
+tierb = typer.Typer(no_args_is_help=True, help="Tier B consented recordings (tooling only).")
+app.add_typer(tierb, name="tierb")
+
+
+@tierb.command("add")
+def tierb_add(
+    speaker_id: str,
+    prompts: str = typer.Option(..., help="Text file: one prompt per line, same order as files."),
+    files: list[str] = typer.Argument(..., help="WAV files recorded by the speaker."),  # noqa: B008
+) -> None:
+    """Ingest a consenting speaker's clips. Refuses without consent and owner approval."""
+    _utf8()
+    from pathlib import Path
+
+    from talkpilot.bench.tierb import ConsentError, add_clips
+
+    texts = [t for t in Path(prompts).read_text(encoding="utf-8").splitlines() if t.strip()]
+    try:
+        n = add_clips(speaker_id, [Path(f) for f in files], texts)
+    except ConsentError as exc:
+        raise SystemExit(f"refused: {exc}") from exc
+    print(f"added {n} clips for {speaker_id}")
+
+
+@tierb.command("withdraw")
+def tierb_withdraw(speaker_id: str) -> None:
+    """Delete a speaker's recordings and metadata at their request."""
+    from talkpilot.bench.tierb import withdraw
+
+    print(f"removed {withdraw(speaker_id)} clips for {speaker_id}")
+
+
 if __name__ == "__main__":
     app()
