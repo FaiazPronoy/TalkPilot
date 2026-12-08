@@ -25,3 +25,18 @@ Tier A audio is Gemini TTS output, labelled synthetic in every file and table. T
 
 ## D8. No licence chosen (8 Dec 2026)
 The prompt reserves this for the owner. `LICENSE-PENDING.md` says so.
+
+## D9. Synthetic phone numbers use the 011 prefix (8 Dec 2026)
+011 was Citycell's prefix; the operator shut down in 2016, so generated numbers cannot ring a real subscriber. The parsers accept every 01[1-9] prefix.
+
+## D10. Speculative STT at 300 ms of silence (8 Dec 2026)
+Transcription starts before the 700 ms end of turn and is kept if the caller stays quiet. Cost: some wasted STT calls when the caller resumes. Revisit if STT is billed per request and calls get expensive.
+
+## D11. A bare action word asks before acting (8 Dec 2026)
+An interrupted fragment such as "রিটার্ন" could be a policy question or a request. The agent asks which, instead of starting a write flow.
+
+## D12. Consent to a write needs a yes word the parser sees (8 Dec 2026)
+The live benchmark showed Gemini reading "kore felen" (just do it) as yes. The policy now ignores a model's yes unless the deterministic layer finds an explicit yes and no "no". Cost: a caller who only says "do it" is asked again.
+
+## D13. Per call spend gate inside every provider chain (8 Dec 2026)
+Paid links are skipped once a call reaches its cap (default 0.05 USD, and never above what is left of the 1 USD daily cap). The call falls through to the offline links or a handoff. Costs are estimates at list prices, labelled as such.
