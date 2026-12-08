@@ -34,6 +34,11 @@ talkpilot = "talkpilot.cli:app"
 [tool.hatch.build.targets.wheel]
 packages = ["talkpilot"]
 
+[[tool.mypy.overrides]]
+# numpy ufuncs return Any; the signal code casts at its edges.
+module = ["talkpilot.realtime.audio", "talkpilot.realtime.driver"]
+warn_return_any = false
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 asyncio_mode = "auto"
