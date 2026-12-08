@@ -66,6 +66,13 @@ class NormalizedUtterance:
     scripts: set[str] = field(default_factory=set)
     layer: str = "full"
 
+    def last(self, kind: str) -> ent.Entity | None:
+        """The last value of a kind: "0171... na na sorry, 0181..." means the second."""
+        for e in reversed(self.entities):
+            if e.kind == kind:
+                return e
+        return None
+
     def first(self, kind: str) -> ent.Entity | None:
         for e in self.entities:
             if e.kind == kind:
@@ -203,7 +210,7 @@ def normalize(
                 negated = True
     entities: list[ent.Entity] = []
     entities += ent.parse_phones(tokens)
-    entities += ent.parse_order_ids(tokens, allow_bare=expect == "order_id")
+    entities += ent.parse_order_ids(tokens, allow_bare=expect in ("order_id", "verify_more"))
     entities += ent.parse_money(tokens)
     entities += ent.parse_dates(tokens, today)
     addr = ent.parse_address(tokens)
@@ -288,7 +295,7 @@ def normalize_naive(
     m = _NAIVE_ORDER.search(text)
     if m:
         entities.append(ent.Entity("order_id", f"KT-{m.group(1)}", m.group(0), 0, 0))
-    elif expect == "order_id":
+    elif expect in ("order_id", "verify_more"):
         m2 = re.search(r"(?<!\d)(\d{5})(?!\d)", text)
         if m2:
             entities.append(ent.Entity("order_id", f"KT-{m2.group(1)}", m2.group(0), 0, 0))

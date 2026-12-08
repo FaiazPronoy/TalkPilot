@@ -182,19 +182,19 @@ class DialogueManager:
 
     def _absorb(self, nu: NormalizedUtterance, p: Proposal) -> None:
         st = self.state
-        phone = nu.first("phone")
+        phone = nu.last("phone")
         if phone:
             st.phone = str(phone.value)
         elif isinstance(p.args.get("phone"), str) and p.source != "rule":
             st.phone = p.args["phone"]
-        oid = nu.first("order_id")
+        oid = nu.last("order_id")
         if oid:
             st.order_id = str(oid.value)
         elif isinstance(p.args.get("order_id"), str) and p.source != "rule":
             st.order_id = p.args["order_id"]
         if p.args.get("name"):
             st.name = str(p.args["name"])
-        addr = nu.first("address")
+        addr = nu.last("address")
         if addr:
             st.address = dict(addr.value)
         elif isinstance(p.args.get("address"), dict):
@@ -271,6 +271,8 @@ class DialogueManager:
         if other == "thanks_bye":
             st.phase = "ended"
             return self._say(R.BYE, "none", label)
+        if other == "clarify":
+            return self._say(R.CLARIFY, "intent", label)
         if other == "greeting":
             return self._say(R.ASK_INTENT, "intent", label)
         if other == "out_of_scope":

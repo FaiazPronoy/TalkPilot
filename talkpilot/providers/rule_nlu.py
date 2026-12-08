@@ -93,6 +93,7 @@ _OUT_OF_SCOPE = {
 }
 
 
+_FILLERS = {"mane", "ei", "je", "umm", "uh", "ki", "ta", fold("মানে"), fold("এই")}
 _ACTIONS = {
     "CANCEL",
     "RETURN",
@@ -118,13 +119,13 @@ def extract_name(tokens: list[str]) -> str | None:
 
 def details_from(nu: NormalizedUtterance) -> dict[str, Any]:
     d: dict[str, Any] = {}
-    phone = nu.first("phone")
+    phone = nu.last("phone")
     if phone:
         d["phone"] = phone.value
-    oid = nu.first("order_id")
+    oid = nu.last("order_id")
     if oid:
         d["order_id"] = oid.value
-    addr = nu.first("address")
+    addr = nu.last("address")
     if addr:
         d["address"] = addr.value
     name = extract_name(nu.tokens)
@@ -154,9 +155,15 @@ def interpret(nu: NormalizedUtterance, state: DialogueState) -> Proposal:
         return Proposal("other", other="thanks_bye")
     elif state.asks == "anything_else" and not new_action and (yes or no):
         return Proposal("confirm", yes=yes, args=det)
+    # One bare word like "return" or "cancel" may be a cut off question: ask, do not act.
+    content = [t for t in nu.tokens if t not in _FILLERS]
+    if len(content) == 1 and c & {"CANCEL", "RETURN", "REFUND", "ADDRESS"} and not det:
+        return Proposal("other", other="clarify", args={"concept": sorted(c & _ACTIONS)[0]})
     if "HUMAN" in c and not nu.negated:
         return Proposal("tool", tool="transfer_to_human", args={})
-    if "CANCEL" in c and not nu.negated and not (question and "POLICY" in c):
+    if "CANCEL" in c and question and "POLICY" in c:
+        return Proposal("tool", tool="get_policy", args={"topic": "cancellation"})
+    if "CANCEL" in c and not nu.negated:
         if question and not ({"WANT", "ORDER"} & c) and not det.get("order_id"):
             return Proposal("tool", tool="get_policy", args={"topic": "cancellation"})
         return Proposal("tool", tool="cancel_order", args=_only(det, "order_id"))

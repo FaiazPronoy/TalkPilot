@@ -43,7 +43,7 @@ async def test_full_cancel_flow(shop: Shop) -> None:
 async def test_no_write_without_yes(shop: Shop) -> None:
     c = customer(shop, "placed")
     m = dm(shop)
-    await say(m, "cancel", c["phone"], c["order_id"])
+    await say(m, "cancel korte chai", c["phone"], c["order_id"])
     for reply in ["hmm", "dekhi", "accha bolen to", "ki?"]:
         await m.handle(reply)
     assert writes(shop) == []
@@ -52,7 +52,7 @@ async def test_no_write_without_yes(shop: Shop) -> None:
 async def test_no_cancels_pending(shop: Shop) -> None:
     c = customer(shop, "placed")
     m = dm(shop)
-    await say(m, "cancel", c["phone"], c["order_id"], "na thak")
+    await say(m, "cancel korte chai", c["phone"], c["order_id"], "na thak")
     await m.handle("ha")  # a late yes must not revive the dropped action
     assert writes(shop) == []
 
@@ -219,3 +219,9 @@ async def test_every_reply_is_non_empty_and_dash_free(shop: Shop) -> None:
     for t in turns:
         assert t.text.strip()
         assert chr(0x2014) not in t.text and chr(0x2013) not in t.text
+
+
+async def test_bare_action_word_asks_before_acting(shop: Shop) -> None:
+    m = dm(shop)
+    t = await m.handle("রিটার্ন")
+    assert t.proposal == "other:clarify" and t.asks == "intent"

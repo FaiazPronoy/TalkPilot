@@ -132,7 +132,7 @@ async def test_yes_to_an_interrupted_read_back_reads_it_again(shop: Shop) -> Non
     call = vc(shop)
     await call.session.start()
     await call.until_agent_done()
-    for line in ["cancel", c["phone"]]:
+    for line in ["cancel korbo", c["phone"]]:
         await say(call, line)
         await call.until_agent_done()
     await say(call, c["order_id"])  # agent starts the read back
