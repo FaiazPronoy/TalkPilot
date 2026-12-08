@@ -6,7 +6,7 @@ from dataclasses import dataclass
 
 from talkpilot.config import Settings
 from talkpilot.providers.base import STT
-from talkpilot.providers.chain import FailureLog, LLMChain, STTChain, TTSChain
+from talkpilot.providers.chain import FailureLog, LLMChain, SpendGate, STTChain, TTSChain
 from talkpilot.providers.mock import MockTTS, ReplaySTT
 from talkpilot.providers.rule_nlu import RuleNLU
 
@@ -23,10 +23,18 @@ class Providers:
     replay: ReplaySTT
     log: FailureLog
     live: bool
+    gate: SpendGate
 
 
-def build(s: Settings, *, live: bool, phrases: dict[str, bytes] | None = None) -> Providers:
+def build(
+    s: Settings,
+    *,
+    live: bool,
+    phrases: dict[str, bytes] | None = None,
+    cap_usd: float = float("inf"),
+) -> Providers:
     log = FailureLog()
+    gate = SpendGate(cap_usd)
     replay = ReplaySTT()
     mock_tts = MockTTS(phrases)
     if live and s.gemini_key:
@@ -35,12 +43,15 @@ def build(s: Settings, *, live: bool, phrases: dict[str, bytes] | None = None) -
         key = s.gemini_key
         stt_links: list[STT] = [GeminiSTT(key, m) for m in LIVE_STT]
         return Providers(
-            STTChain(stt_links, log=log),
-            LLMChain([*(GeminiUnderstander(key, m) for m in LIVE_LLM), RuleNLU()], log=log),
-            TTSChain([*(GeminiTTS(key, m) for m in LIVE_TTS), mock_tts], log=log),
+            STTChain(stt_links, log=log, gate=gate),
+            LLMChain(
+                [*(GeminiUnderstander(key, m) for m in LIVE_LLM), RuleNLU()], log=log, gate=gate
+            ),
+            TTSChain([*(GeminiTTS(key, m) for m in LIVE_TTS), mock_tts], log=log, gate=gate),
             replay,
             log,
             True,
+            gate,
         )
     return Providers(
         STTChain([replay], log=log),
@@ -49,4 +60,5 @@ def build(s: Settings, *, live: bool, phrases: dict[str, bytes] | None = None) -
         replay,
         log,
         False,
+        gate,
     )

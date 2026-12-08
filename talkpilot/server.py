@@ -128,7 +128,12 @@ def create_app() -> FastAPI:
             return
         want_live = bool(first.get("live")) and s.gemini_key is not None and spend.can_spend(0.0)
         store_tx = bool(first.get("store_transcript"))
-        prov = build(s, live=want_live, phrases=phrases)
+        prov = build(
+            s,
+            live=want_live,
+            phrases=phrases,
+            cap_usd=min(limits.spend_per_call_usd, limits.spend_per_day_usd - spend.day_total),
+        )
         call_id = uuid.uuid4().hex[:12]
         dm = DialogueManager(
             shop, prov.llm, call_id=call_id, today=s.today, limits=limits, store_transcript=store_tx
@@ -201,8 +206,7 @@ def create_app() -> FastAPI:
                 t.cancel()
             if injecting:
                 injecting.cancel()
-            cost = sum(t.cost_usd for t in session.traces)
-            spend.add(cost)
+            spend.add(prov.gate.spent_usd)
             store.save(
                 call_id,
                 session.started,

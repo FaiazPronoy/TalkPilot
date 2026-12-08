@@ -56,6 +56,7 @@ class CallSession:
         self.realtime_playback = realtime_playback
         self.state = "idle"
         self.traces: list[TurnTrace] = []
+        self._cost_seen = 0.0
         self.barge_ins: list[dict[str, Any]] = []
         self.started = time.time()
         self._pending = b""
@@ -235,6 +236,12 @@ class CallSession:
                 turn = await task
             await self._deliver(turn, trace, t_eot)
 
+    def _cost_since_last(self) -> float:
+        gate = getattr(self.stt, "gate", None)
+        spent = float(getattr(gate, "spent_usd", 0.0))
+        delta, self._cost_seen = spent - self._cost_seen, spent
+        return round(delta, 6)
+
     async def _deliver(self, turn: AgentTurn, trace: TurnTrace, t_eot: float) -> None:
         trace.llm_ms = float(turn.ms.get("llm_ms", 0.0))
         trace.tool_ms = round(sum(e.ms for e in turn.tool_events), 2)
@@ -271,6 +278,7 @@ class CallSession:
         if first_byte is not None:
             trace.tts_first_byte_ms = round((first_byte[1]) * 1000, 1)
             trace.total_ms = round((first_byte[0] - t_eot) * 1000, 1)
+        trace.cost_usd = self._cost_since_last()
         self.traces.append(trace)
         await self.emit({"type": "latency", **trace.as_dict()})
         if turn.flags.get("handoff_summary"):

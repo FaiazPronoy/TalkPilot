@@ -21,7 +21,27 @@ from talkpilot.providers.base import (
     ProviderError,
     Transcript,
     Understander,
+    Usage,
 )
+
+
+@dataclass
+class SpendGate:
+    """Per call spend cap. Paid links are skipped once the call has spent its cap, so the
+    call falls through to the offline links (rule NLU, cached phrases) or a handoff."""
+
+    cap_usd: float = float("inf")
+    spent_usd: float = 0.0
+
+    def blocked(self, name: str) -> bool:
+        return name.startswith("gemini") and self.spent_usd >= self.cap_usd
+
+    def add(self, usage: Usage | None) -> None:
+        if usage is not None:
+            self.spent_usd += usage.cost_usd
+
+
+CAP_MSG = "spend cap reached"
 
 
 @dataclass
@@ -34,24 +54,36 @@ class FailureLog:
 
 class STTChain:
     def __init__(
-        self, links: Sequence[STT], timeout_s: float = 8.0, log: FailureLog | None = None
+        self,
+        links: Sequence[STT],
+        timeout_s: float = 8.0,
+        log: FailureLog | None = None,
+        gate: SpendGate | None = None,
     ) -> None:
         self.links = list(links)
         self.timeout_s = timeout_s
         self.log = log or FailureLog()
+        self.gate = gate or SpendGate()
         self.name = "+".join(link.name for link in self.links)
 
     async def transcribe(
         self, pcm: bytes, sample_rate: int, *, hint: str | None = None
     ) -> Transcript:
         for link in self.links:
+            if self.gate.blocked(link.name):
+                self.log.add("stt", link.name, CAP_MSG)
+                continue
             try:
-                return await asyncio.wait_for(
+                t = await asyncio.wait_for(
                     link.transcribe(pcm, sample_rate, hint=hint), self.timeout_s
                 )
+                self.gate.add(t.usage)
+                return t
             except (ProviderError, TimeoutError) as exc:
                 self.log.add("stt", link.name, str(exc) or "timeout")
-        raise ProviderError("all STT providers failed")
+        raise ProviderError(
+            CAP_MSG if self.gate.spent_usd >= self.gate.cap_usd else "all STT providers failed"
+        )
 
     def consume(self) -> None:
         """A turn used its transcript: replay links move to the next clip."""
@@ -63,17 +95,27 @@ class STTChain:
 
 class LLMChain:
     def __init__(
-        self, links: Sequence[Understander], timeout_s: float = 6.0, log: FailureLog | None = None
+        self,
+        links: Sequence[Understander],
+        timeout_s: float = 6.0,
+        log: FailureLog | None = None,
+        gate: SpendGate | None = None,
     ) -> None:
         self.links = list(links)
         self.timeout_s = timeout_s
         self.log = log or FailureLog()
+        self.gate = gate or SpendGate()
         self.name = "+".join(link.name for link in self.links)
 
     async def propose(self, nu: NormalizedUtterance, state: DialogueState) -> LLMResult:
         for link in self.links:
+            if self.gate.blocked(link.name):
+                self.log.add("llm", link.name, CAP_MSG)
+                continue
             try:
-                return await asyncio.wait_for(link.propose(nu, state), self.timeout_s)
+                res = await asyncio.wait_for(link.propose(nu, state), self.timeout_s)
+                self.gate.add(res.usage)
+                return res
             except (ProviderError, TimeoutError) as exc:
                 self.log.add("llm", link.name, str(exc) or "timeout")
         raise ProviderError("all LLM providers failed")
@@ -88,16 +130,21 @@ class TTSChain:
         links: Sequence[TTS],
         first_chunk_timeout_s: float = 4.0,
         log: FailureLog | None = None,
+        gate: SpendGate | None = None,
     ) -> None:
         self.links = list(links)
         self.timeout_s = first_chunk_timeout_s
         self.log = log or FailureLog()
+        self.gate = gate or SpendGate()
         self.name = "+".join(link.name for link in self.links)
         self.sample_rate = self.links[-1].sample_rate
         self.last_provider = ""
 
     async def stream(self, text: str) -> AsyncIterator[AudioChunk]:
         for link in self.links:
+            if self.gate.blocked(link.name):
+                self.log.add("tts", link.name, CAP_MSG)
+                continue
             it = link.stream(text).__aiter__()
             try:
                 first = await asyncio.wait_for(it.__anext__(), self.timeout_s)
@@ -114,5 +161,7 @@ class TTSChain:
             except ProviderError as exc:
                 self.log.add("tts", link.name, f"mid stream: {exc}")
                 yield AudioChunk(b"", link.sample_rate, text, final=True)
+            finally:
+                self.gate.add(getattr(link, "last_usage", None))
             return
         raise ProviderError("all TTS providers failed")
