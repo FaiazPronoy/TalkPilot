@@ -91,27 +91,45 @@ async def _run(count: int, seed: int) -> None:
             if line.strip():
                 m = json.loads(line)
                 used[m["id"]] = m.get("tts_model", "")
+
+    def save() -> None:
+        lines = [json.dumps(m, ensure_ascii=False) for m in manifest]
+        (TIER_A / "manifest.jsonl").write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+    stopped = ""
     for u in items:
         path = TIER_A / f"{u.id}.wav"
         model = used.get(u.id, "")
         if not path.exists():
+            if stopped:
+                continue
             t0 = time.perf_counter()
-            x, model = await _synth(key, u.text, u.voice, style=True)
+            try:
+                x, model = await _synth(key, u.text, u.voice, style=True)
+            except ProviderError as exc:
+                stopped = str(exc)
+                print(f"stopping: {exc}; the manifest lists the clips made so far")
+                continue
             write_wav(path, x, IN_RATE)
             print(f"{u.id} {x.size / IN_RATE:.1f}s by {model} in {time.perf_counter() - t0:.1f}s")
             await asyncio.sleep(PACE_S)
         d = u.as_dict()
-        d.update({"file": path.name, "tts_model": model or MODELS[0], "seed": seed})
+        d.update({"file": path.name, "tts_model": model or "unknown", "seed": seed})
         manifest.append(d)
-    (TIER_A / "manifest.jsonl").write_text(
-        "\n".join(json.dumps(m, ensure_ascii=False) for m in manifest) + "\n", encoding="utf-8"
-    )
+        save()
+    save()
     pman = []
     for i, text in enumerate(phrase_texts()):
         path = PHRASES / f"p{i:02d}.wav"
         model = MODELS[0]
         if not path.exists():
-            x, model = await _synth(key, text, "Kore", style=False)
+            if stopped:
+                continue
+            try:
+                x, model = await _synth(key, text, "Kore", style=False)
+            except ProviderError as exc:
+                stopped = str(exc)
+                continue
             write_wav(path, x, IN_RATE)
             print(f"phrase {i} {x.size / IN_RATE:.1f}s by {model}")
             await asyncio.sleep(PACE_S)
