@@ -64,8 +64,16 @@ class _Client:
             raise ProviderError(f"{self.model}: {type(exc).__name__}") from exc
         if r.status_code != 200:
             raise ProviderError(f"{self.model}: HTTP {r.status_code}")
-        data: dict[str, Any] = r.json()
+        try:
+            data = r.json()
+        except ValueError as exc:
+            raise ProviderError(f"{self.model}: response is not JSON") from exc
+        if not isinstance(data, dict):
+            raise ProviderError(f"{self.model}: unexpected response")
         return data
+
+    async def aclose(self) -> None:
+        await self.http.aclose()
 
 
 STT_PROMPT = (
@@ -82,6 +90,9 @@ class GeminiSTT:
     ) -> None:
         self.c = _Client(key, model, timeout)
         self.name = f"gemini:{model}"
+
+    async def aclose(self) -> None:
+        await self.c.aclose()
 
     async def transcribe(
         self, pcm: bytes, sample_rate: int, *, hint: str | None = None
@@ -105,7 +116,7 @@ class GeminiSTT:
         try:
             parts = data["candidates"][0]["content"].get("parts", [])
             text = "".join(p.get("text", "") for p in parts).strip()
-        except (KeyError, IndexError) as exc:
+        except (KeyError, IndexError, TypeError, AttributeError) as exc:
             raise ProviderError(f"{self.name}: empty response") from exc
         ti, ai, out = _usage(data.get("usageMetadata", {}))
         usage = Usage(
@@ -243,6 +254,9 @@ class GeminiUnderstander:
         self.name = f"gemini:{model}"
         self.use_layer = use_layer
 
+    async def aclose(self) -> None:
+        await self.c.aclose()
+
     def _context(self, nu: NormalizedUtterance, st: DialogueState) -> str:
         lines = [f"Agent is waiting for: {st.asks}.", f"Caller verified: {st.verified}."]
         if st.pending:
@@ -272,7 +286,7 @@ class GeminiUnderstander:
         try:
             parts = data["candidates"][0]["content"]["parts"]
             call = next(p["functionCall"] for p in parts if "functionCall" in p)
-        except (KeyError, IndexError, StopIteration) as exc:
+        except (KeyError, IndexError, StopIteration, TypeError, AttributeError) as exc:
             raise ProviderError(f"{self.name}: no function call") from exc
         ti, ai, out = _usage(data.get("usageMetadata", {}))
         usage = Usage(
@@ -362,6 +376,9 @@ class GeminiTTS:
         self.http = httpx.AsyncClient(timeout=timeout)
         self.last_usage: Usage | None = None
 
+    async def aclose(self) -> None:
+        await self.http.aclose()
+
     async def stream(self, text: str) -> AsyncIterator[AudioChunk]:
         body = {
             "contents": [{"parts": [{"text": text}]}],
@@ -381,7 +398,11 @@ class GeminiTTS:
                 async for line in r.aiter_lines():
                     if not line.startswith("data:"):
                         continue
-                    j = json.loads(line[5:])
+                    try:
+                        j = json.loads(line[5:])
+                        parts = j.get("candidates", [{}])[0].get("content", {}).get("parts", [])
+                    except (ValueError, IndexError, TypeError, AttributeError) as exc:
+                        raise ProviderError(f"{self.name}: unreadable stream") from exc
                     meta = j.get("usageMetadata")
                     if meta:
                         ti, _, out = _usage(meta)
@@ -393,12 +414,17 @@ class GeminiTTS:
                             characters=len(text),
                             cost_usd=tts_cost(self.model, ti, out),
                         )
-                    for p in j.get("candidates", [{}])[0].get("content", {}).get("parts", []):
-                        inline = p.get("inlineData")
+                    for p in parts:
+                        inline = p.get("inlineData") if isinstance(p, dict) else None
                         if inline:
-                            pcm = base64.b64decode(inline["data"])
+                            try:
+                                pcm = base64.b64decode(inline["data"])
+                            except (KeyError, TypeError, ValueError) as exc:
+                                raise ProviderError(f"{self.name}: bad audio") from exc
                             if pcm[:4] == b"RIFF":
                                 pcm = pcm[44:]
+                            if len(pcm) % 2:  # 16 bit samples: an odd byte breaks playback
+                                pcm = pcm[:-1]
                             got = True
                             yield AudioChunk(pcm, OUT_RATE, text)
         except httpx.HTTPError as exc:

@@ -54,3 +54,36 @@ def test_text_call_over_websocket(client: TestClient) -> None:
 
 def test_bench_file_path_traversal_refused(client: TestClient) -> None:
     assert client.get("/api/bench/..%2F..%2Fpyproject").status_code == 404
+
+
+def test_reset_refuses_other_sites(client: TestClient) -> None:
+    evil = client.post("/api/reset", headers={"Origin": "https://evil.example"})
+    assert evil.status_code == 403
+    assert client.post("/api/reset", headers={"Origin": "http://testserver"}).json()["ok"]
+    assert client.post("/api/reset").json()["ok"]  # no Origin: curl, tests, the benchmark
+
+
+def test_call_socket_refuses_other_sites(client: TestClient) -> None:
+    from starlette.websockets import WebSocketDisconnect
+
+    with (
+        pytest.raises(WebSocketDisconnect) as refused,
+        client.websocket_connect("/ws/call", headers={"Origin": "https://evil.example"}),
+    ):
+        pass
+    assert refused.value.code == 1008
+    with client.websocket_connect("/ws/call", headers={"Origin": "http://testserver"}) as ws:
+        ws.send_json({"type": "start", "live": False})
+        assert drain(ws, "hello")[-1]["type"] == "hello"
+        ws.send_json({"type": "end"})
+
+
+def test_same_origin_rules() -> None:
+    from talkpilot.server import same_origin
+
+    assert same_origin(None, "127.0.0.1:8765")
+    assert same_origin("http://127.0.0.1:8765", "127.0.0.1:8765")
+    assert same_origin("http://localhost:5178", "localhost:5178")  # Vite dev proxy
+    assert not same_origin("http://127.0.0.1:9999", "127.0.0.1:8765")
+    assert not same_origin("null", "127.0.0.1:8765")  # sandboxed or file:// pages
+    assert not same_origin("https://evil.example", None)

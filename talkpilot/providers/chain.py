@@ -8,6 +8,7 @@ chain ends in a ProviderError that the session turns into a spoken request to re
 from __future__ import annotations
 
 import asyncio
+import contextlib
 from collections.abc import AsyncIterator, Sequence
 from dataclasses import dataclass, field
 
@@ -23,6 +24,15 @@ from talkpilot.providers.base import (
     Understander,
     Usage,
 )
+
+
+async def close_links(links: Sequence[object]) -> None:
+    """Close the HTTP clients of paid links. A call must not leave sockets open."""
+    for link in links:
+        fn = getattr(link, "aclose", None)
+        if fn is not None:
+            with contextlib.suppress(Exception):
+                await fn()
 
 
 @dataclass
@@ -85,6 +95,9 @@ class STTChain:
             CAP_MSG if self.gate.spent_usd >= self.gate.cap_usd else "all STT providers failed"
         )
 
+    async def aclose(self) -> None:
+        await close_links(self.links)
+
     def consume(self) -> None:
         """A turn used its transcript: replay links move to the next clip."""
         for link in self.links:
@@ -106,6 +119,9 @@ class LLMChain:
         self.log = log or FailureLog()
         self.gate = gate or SpendGate()
         self.name = "+".join(link.name for link in self.links)
+
+    async def aclose(self) -> None:
+        await close_links(self.links)
 
     async def propose(self, nu: NormalizedUtterance, state: DialogueState) -> LLMResult:
         for link in self.links:
@@ -139,6 +155,9 @@ class TTSChain:
         self.name = "+".join(link.name for link in self.links)
         self.sample_rate = self.links[-1].sample_rate
         self.last_provider = ""
+
+    async def aclose(self) -> None:
+        await close_links(self.links)
 
     async def stream(self, text: str) -> AsyncIterator[AudioChunk]:
         for link in self.links:

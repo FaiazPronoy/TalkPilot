@@ -25,6 +25,11 @@ class Providers:
     live: bool
     gate: SpendGate
 
+    async def aclose(self) -> None:
+        await self.stt.aclose()
+        await self.llm.aclose()
+        await self.tts.aclose()
+
 
 def build(
     s: Settings,

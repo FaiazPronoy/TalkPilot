@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import asyncio
 import contextlib
+import logging
 import struct
 import time
 from collections.abc import Awaitable, Callable
@@ -24,10 +25,20 @@ from talkpilot.providers.base import STT, TTS, ProviderError
 from talkpilot.realtime.audio import F32, FRAME, FRAME_MS, IN_RATE, f32_to_pcm, pcm_to_f32
 from talkpilot.realtime.vad import TurnConfig, TurnDetector, TurnEvent
 
+log = logging.getLogger("talkpilot.session")
 Emit = Callable[[dict[str, Any]], Awaitable[None]]
 EmitAudio = Callable[[bytes], Awaitable[None]]
 PREROLL_FRAMES = 10  # keep 200 ms before speech start so the first syllable is not lost
 FILLER_AFTER_S = 0.8
+
+
+def _log_failure(task: asyncio.Task[Any]) -> None:
+    """Retrieve a background task's error so it is logged, not silently dropped."""
+    if task.cancelled():
+        return
+    exc = task.exception()
+    if exc is not None and not isinstance(exc, ProviderError):
+        log.error("call task failed", exc_info=exc)
 
 
 def audio_header(reply_id: int, seq: int) -> bytes:
@@ -138,6 +149,7 @@ class CallSession:
             self._spec_frames = len(self._buf)
             audio = self._audio()
             self._spec_task = asyncio.create_task(self._transcribe(audio))
+            self._spec_task.add_done_callback(_log_failure)
         elif ev.kind == "resume":
             if self._spec_task:
                 self._spec_task.cancel()
@@ -150,6 +162,7 @@ class CallSession:
             self._spec_frames = 0
             t_eot = time.perf_counter()
             self._turn_task = asyncio.create_task(self._audio_turn(audio_frames, spec, ev, t_eot))
+            self._turn_task.add_done_callback(_log_failure)
 
     def _incomplete_verdict(self) -> bool | None:
         task = self._spec_task
