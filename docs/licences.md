@@ -11,8 +11,9 @@ TalkPilot itself has no licence yet (see `LICENSE-PENDING.md`).
 | pytest, pytest-asyncio, hypothesis, ruff, mypy | development only | MIT, Apache 2.0, MPL 2.0 (hypothesis) |
 | React, React DOM, Vite, @vitejs/plugin-react, TypeScript | web console | MIT, Apache 2.0 (TypeScript) |
 | lucide-react | icons | ISC |
-| Hind Siliguri (via @fontsource) | Bangla and Latin UI font | SIL Open Font License 1.1 |
-| IBM Plex Mono (via @fontsource) | numbers and IDs | SIL Open Font License 1.1 |
+| Atkinson Hyperlegible (via @fontsource) | Latin UI font | SIL Open Font License 1.1 |
+| Tiro Bangla (via @fontsource) | Bangla text | SIL Open Font License 1.1 |
+| Martian Mono (via @fontsource) | numbers, IDs and timings | SIL Open Font License 1.1 |
 | Gemini API (STT, routing, TTS) | live mode and Tier A audio | Google Gemini API Terms of Service and Additional Terms; usage on the owner's key |
 | Gemini TTS prebuilt voices (Kore, Puck, Charon, Leda) | Tier A synthetic caller audio | Generated output under the Gemini API terms; no real person's voice was cloned |
 

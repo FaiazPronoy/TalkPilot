@@ -18,7 +18,7 @@ It verifies the caller, looks up orders, changes addresses, cancels orders, star
 
 | | |
 |---|---|
-| ![Phone: the call controls, AI disclosure and test customers](docs/img/call-phone.jpg) | |
+| ![Phone: the test customers and the synthetic caller clips](docs/img/call-phone.jpg) | |
 
 ---
 
@@ -149,11 +149,12 @@ All optional, in `.env`.
 | `TALKPILOT_HOST` | `127.0.0.1` | server address |
 | `TALKPILOT_DB` | `.talkpilot/shop.db` | the synthetic shop database |
 | `TALKPILOT_TODAY` | the bench date | the date "kal" and "porshu" count from |
+| `TALKPILOT_ALLOWED_HOSTS` | empty | extra host names, comma separated, a browser may use to reach the console; loopback and `TALKPILOT_HOST` are always allowed |
 
 ## Tests
 
 ```powershell
-.venv\Scripts\python.exe -m pytest -q          # 153 tests
+.venv\Scripts\python.exe -m pytest -q          # 155 tests
 .venv\Scripts\python.exe scripts\dash_check.py
 cd web; npm run build                            # type check and build
 ```

@@ -2,6 +2,8 @@
 
 On 9 Dec 2026 the owner approved merging `build/v1` into `main` (a fast-forward, so the history is the same). Not pushed; the repository has no remote.
 
+On 9 Dec the review fixes (D14) and the redesign landed; the redesign is on branch `redesign`, not merged. On 10 Dec, also on `redesign`: only order IDs the caller said verify a caller or unlock a write (D15), browser requests must name a known host (DNS rebinding), and the unused `TALKPILOT_STORE_TRANSCRIPTS` setting was removed.
+
 ## Incomplete or blocked
 
 1. **The live router was not re-measured after the consent fix.** The live run measured a 6.7%
@@ -90,7 +92,7 @@ RUN-TalkPilot.bat                                   (Windows, first run sets eve
 | Ablation shows the layer's true value | Done (offline and live) |
 | Wrong action rate reported honestly | Done |
 | UI checked with desktop and phone screenshots | Done |
-| Tests, ruff, mypy, web build, dash check | Done (135 tests) |
+| Tests, ruff, mypy, web build, dash check | Done (155 tests on 10 Dec 2026) |
 | No unconsented voice data | Done |
 | Nothing pushed, deployed or published | Done |
 

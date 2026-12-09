@@ -32,7 +32,7 @@ Two views: Call (line controls, test customers, conversation, tools called, late
 - Colour combination must not overlap the owner's other projects (cream/clay, manila/cobalt, plum/lime, green/mango, mint on black, cool grey with yellow or red, navy/cyan, Linear lavender, crimson on black) or the new Proman look.
 
 ## Evidence on Hand
-Synthetic customers and orders, synthetic caller clips, TalkPilotBench results in `bench/` and `docs/`. No real shop, caller, or user count: never invent them.
+Synthetic customers and orders, synthetic caller clips, TalkPilotBench results in `evidence/bench/` and `docs/`. No real shop, caller, or user count: never invent them.
 
 ## Product Principles
 - Show what was heard, what was understood and what was done, in that order.

@@ -92,7 +92,7 @@ Measured with the virtual call driver on the 28 synthetic clips, on audio time.
 |---|---|
 | End of turn delay | p50 700 ms, p95 700 ms |
 | False cut-offs with a 500 ms pause inside a turn | 0/28 |
-| Pipeline time to first audio, mock providers | p50 17 ms, p95 26 ms |
+| Pipeline time to first audio, mock providers | p50 20 ms, p95 71 ms (wall clock, so it moves with machine load) |
 | Barge-in stop (detection window plus server) | p50 300 ms, p95 300 ms, 0 missed |
 | False interruptions: cough, knock, echo leak, background TV | 0/20 each |
 
