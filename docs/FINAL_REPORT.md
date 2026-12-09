@@ -1,6 +1,6 @@
 # Final report, 8 Dec 2026
 
-Branch `build/v1`, not merged and not pushed. The repository has no remote.
+On 9 Dec 2026 the owner approved merging `build/v1` into `main` (a fast-forward, so the history is the same). Not pushed; the repository has no remote.
 
 ## Incomplete or blocked
 
@@ -96,7 +96,7 @@ Run-TalkPilot.bat                                   (Windows, first run sets eve
 
 ## Decisions for the owner
 
-1. Merge `build/v1` into `main`, and whether to push.
+1. Whether to push (merged into `main` on 9 Dec 2026).
 2. A licence (`LICENSE-PENDING.md`).
 3. Whether to run Tier B with real speakers (consent form ready).
 4. Gemini quota or budget for the live rerun, the missing audio clips and live end to end.
