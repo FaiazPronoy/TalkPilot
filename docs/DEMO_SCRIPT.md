@@ -1,6 +1,6 @@
 # Demo script (3 minutes)
 
-Setup: `Run-TalkPilot.bat`, browser at http://127.0.0.1:8765, window about 1440 px wide.
+Setup: `RUN-TalkPilot.bat`, browser at http://127.0.0.1:8765, window about 1440 px wide.
 
 **0:00 to 0:20. The problem.** "Bangladeshi shops sell on Facebook and answer the phone
 themselves. Callers mix Bangla, English and romanized Bangla in one sentence. TalkPilot is a

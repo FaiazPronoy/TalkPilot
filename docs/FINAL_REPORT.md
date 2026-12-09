@@ -54,7 +54,7 @@ On 9 Dec 2026 the owner approved merging `build/v1` into `main` (a fast-forward,
 ## Commands
 
 ```
-Run-TalkPilot.bat                                   (Windows, first run sets everything up)
+RUN-TalkPilot.bat                                   (Windows, first run sets everything up)
 .venv\Scripts\talkpilot serve                       http://127.0.0.1:8765
 .venv\Scripts\talkpilot sim
 .venv\Scripts\talkpilot bench --suite offline --seed 42
