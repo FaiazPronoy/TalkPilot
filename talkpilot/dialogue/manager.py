@@ -194,8 +194,10 @@ class DialogueManager:
             st.order_id = str(oid.value)
             self._spoken_orders.add(st.order_id)
         elif isinstance(p.args.get("order_id"), str) and p.source != "rule":
+            # The model may name an order, but that does not prove the caller said it: it
+            # can copy an ID from the agent's earlier replies. Only an ID the parser found
+            # in the caller's own words unlocks writes.
             st.order_id = p.args["order_id"]
-            self._spoken_orders.add(st.order_id)
         if p.args.get("name"):
             st.name = str(p.args["name"])
         addr = nu.last("address")
@@ -323,11 +325,11 @@ class DialogueManager:
         st = self.state
         if not st.phone:
             return self._say(R.ASK_PHONE, "phone", label)
-        if not (st.order_id or st.name):
+        # Only an order ID the caller said counts as proof of identity, not one a model named.
+        said_oid = st.order_id if st.order_id in self._spoken_orders else None
+        if not (said_oid or st.name):
             return self._say(R.ASK_ORDER_FOR_VERIFY, "verify_more", label)
-        res = self.shop.verify_customer(
-            self.ctx, st.phone, st.order_id, None if st.order_id else st.name
-        )
+        res = self.shop.verify_customer(self.ctx, st.phone, said_oid, None if said_oid else st.name)
         self._log(res, {"phone": st.phone, "order_id": st.order_id, "name": st.name})
         if res.code == "locked" or (not res.ok and res.data.get("attempts_left", 1) <= 0):
             return self._handoff(R.verify_failed(0), reason="verification_failed")

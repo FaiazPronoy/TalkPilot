@@ -55,6 +55,36 @@ def test_prove_order_refuses_someone_elses_order(shop: Shop) -> None:
     assert shop.prove_order(CallContext("n3"), c["order_id"]).code == "not_verified"
 
 
+class IdCopier:
+    """Rule NLU, but it adds the caller's order ID to every proposal, as a model copying
+    the ID from the agent's earlier replies would."""
+
+    name = "gemini:copier"
+
+    def __init__(self, order_id: str) -> None:
+        self.order_id = order_id
+
+    async def propose(self, nu: Any, state: Any) -> Any:
+        res = await RuleNLU().propose(nu, state)
+        res.proposal.args = {**res.proposal.args, "order_id": self.order_id}
+        res.proposal.source = self.name
+        return res
+
+
+async def test_an_order_id_from_the_model_does_not_unlock_writes(shop: Shop) -> None:
+    c = customer(shop, "placed")
+    m = DialogueManager(shop, IdCopier(c["order_id"]), call_id="n6", today=TODAY)
+    m.opening()
+    await m.handle("order cancel korte chai")
+    await m.handle(c["phone"])
+    turn = await m.handle(f"amar nam {c['name'].split()[0]}")
+    assert turn.asks == "order_id"
+    assert m.state.pending is None
+    assert "verify_order" not in [e.tool for e in turn.tool_events]
+    turn = await m.handle(c["order_id"])
+    assert turn.asks == "confirm"
+
+
 async def test_dialogue_asks_for_the_order_id_before_a_write(shop: Shop) -> None:
     c = customer(shop, "placed")
     m = DialogueManager(shop, RuleNLU(), call_id="n4", today=TODAY)
@@ -262,3 +292,13 @@ def _drain(ws: Any, until: str, limit: int = 400) -> list[dict[str, Any]]:
             if ev["type"] == until:
                 return seen
     raise AssertionError(f"no {until}")
+
+
+async def test_an_order_id_from_the_model_does_not_verify_the_caller(shop: Shop) -> None:
+    c = customer(shop, "placed")
+    m = DialogueManager(shop, IdCopier(c["order_id"]), call_id="n7", today=TODAY)
+    m.opening()
+    await m.handle("order cancel korte chai")
+    turn = await m.handle(c["phone"])
+    assert turn.asks == "verify_more"
+    assert m.ctx.customer_id is None

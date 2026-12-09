@@ -43,3 +43,6 @@ Paid links are skipped once a call reaches its cap (default 0.05 USD, and never 
 
 ## D14. Writes need the order ID, and failed checks count per phone (9 Dec 2026)
 A phone number and a first name are easy for someone else to know. They still let a caller hear order status, but a cancel, address change or return now needs the caller to say that order's ID during the call (`verify_order`). Wrong verification answers are counted per phone number for 30 minutes across calls, so calling again does not reset the three attempts. Cost: a caller who verified by name is asked for the order ID once before a write, and someone who knows a customer's number can lock that number for 30 minutes; the agent then hands the caller to a person.
+
+## D15. Only order IDs the caller said count as proof (10 Dec 2026)
+An order ID that only appears in the model's function arguments can be copied from the agent's own earlier replies, so it neither verifies the caller nor unlocks a write. Verification by order ID and the write check (D14) use only IDs the parser found in the caller's words. Cost: if the parser misses an ID the model understood, the caller is asked for it again.
