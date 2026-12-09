@@ -1,0 +1,23 @@
+---
+version: 1
+slug: "web-src-app-tsx"
+primary_target: "web/src/App.tsx"
+related_targets: ["web/src/CallView.tsx"]
+---
+
+Scope: whole web console (Call, TalkPilotBench). Mode: operate.
+Audience: shop staff reviewing calls and reviewers testing the agent. Task: run a call (mic, typed or clips), follow what was heard, understood and done, judge latency.
+
+## Direction contract
+
+THESIS: A call is woven from two threads, the caller and the agent, and every action is a check where they cross. Refuses the hosted voice-agent default of dark slate chat bubbles with a green live dot and metric cards.
+
+OWN-WORLD: Undyed cotton ground (#EEEEE8 light, #14161F dark), indigo (#2C3577) as the shell band and the agent's thread, madder (#A6343C) for the caller's thread, the live line and the call button, turmeric (#D49A1B) only for tool calls. A narrow woven check strip under the top band is the one textile surface. Hind Siliguri for Bangla and Latin UI, IBM Plex Mono for ids, phones and milliseconds.
+
+STORY: The tester starts a call, sees each caller line marked with the madder thread and each agent line with indigo, sees a turmeric check appear when a tool runs, and reads the latency of every stage on one fixed scale. The AI disclosure stays visible.
+
+FIRST VIEWPORT: Desktop 1180px+: indigo top band (TalkPilot, Call and TalkPilotBench tabs, key and synthetic data status) over three columns: Line (disclosure, 56px call button, text call, switches, test customers), Conversation (turns with thread marks and inline tool checks, caller input), Instruments (tools, latency waterfall, summary). Phone: call control pinned at top, conversation fills the screen, instruments below.
+
+FORM: Gamcha check, position 4 of 7 on the grounded list; seed:ef03b80a4d37aa56. Raises: one fixed millisecond ramp for every latency bar (Star atlas); live call owns the phone screen (Vertical feed); times right-aligned in one column (j-card); one eleven-step neutral ramp (Exposure record).
+
+FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance

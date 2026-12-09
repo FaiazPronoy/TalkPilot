@@ -4,7 +4,7 @@ import { api, type Config, type Demo } from "./api";
 import { Spinner } from "./App";
 import { CallClient, MicDenied, type AgentState, type ServerEvent } from "./call";
 
-type Turn = { key: number; role: "agent" | "caller" | "system"; text: string; cut?: boolean; meta?: string };
+type Turn = { key: number; role: "agent" | "caller" | "system" | "tool"; text: string; cut?: boolean; meta?: string; failed?: boolean };
 type ToolEv = { tool: string; args: Record<string, unknown>; ok: boolean; code: string; dry_run: boolean; ms: number; turn: number };
 type Trace = {
   turn: number; eot_delay_ms: number; stt_ms: number; llm_ms: number; tool_ms: number;
@@ -81,9 +81,17 @@ export function CallView({ config, configError }: { config: Config | null; confi
       case "level":
         if (!micRef.current) setLevel(Number(ev.db));
         break;
-      case "tool":
-        setTools((xs) => [...xs, ev as unknown as ToolEv]);
+      case "tool": {
+        const t = ev as unknown as ToolEv;
+        setTools((xs) => [...xs, t]);
+        push({
+          role: "tool",
+          text: `${t.tool} ${t.dry_run ? "dry run, waiting for a yes" : t.ok ? "done" : t.code}`,
+          meta: `${Math.round(t.ms)} ms`,
+          failed: !t.ok && !t.dry_run,
+        });
         break;
+      }
       case "latency":
         setTraces((xs) => [...xs, ev as unknown as Trace]);
         break;
@@ -188,7 +196,8 @@ export function CallView({ config, configError }: { config: Config | null; confi
 
   const active = phase === "active";
   const meterPct = Math.max(0, Math.min(100, ((level + 70) / 60) * 100));
-  const maxTotal = Math.max(1, ...traces.map((t) => t.eot_delay_ms + t.total_ms));
+  // One fixed scale for every turn: 2 s, or the next half second above the slowest turn.
+  const maxTotal = Math.max(2000, Math.ceil(Math.max(0, ...traces.map((t) => t.eot_delay_ms + t.total_ms)) / 500) * 500);
 
   if (configError) {
     return (
@@ -357,9 +366,23 @@ export function CallView({ config, configError }: { config: Config | null; confi
             </div>
           ) : (
             turns.map((t) => (
-              <div key={t.key} className={`turn ${t.role}`}>
-                {t.role !== "system" && <div className="who">{t.role === "agent" ? "TalkPilot (AI)" : "Caller"}{t.meta && <span className="mono">{t.meta}</span>}</div>}
-                <div className={`say ${t.cut ? "cut" : ""}`}>{t.text}</div>
+              <div key={t.key} className={`turn ${t.role}${t.failed ? " failed" : ""}`}>
+                {(t.role === "agent" || t.role === "caller") && (
+                  <div className="who">
+                    <span className="thread" aria-hidden="true" />
+                    {t.role === "agent" ? "TalkPilot (AI)" : "Caller"}
+                    {t.meta && <span className="mono">{t.meta}</span>}
+                  </div>
+                )}
+                {t.role === "tool" ? (
+                  <div className="say">
+                    <span className="check-sq" aria-hidden="true" />
+                    <span>{t.text}</span>
+                    <span className="subtle">{t.meta}</span>
+                  </div>
+                ) : (
+                  <div className={`say ${t.cut ? "cut" : ""}`}>{t.text}</div>
+                )}
               </div>
             ))
           )}
@@ -426,9 +449,18 @@ export function CallView({ config, configError }: { config: Config | null; confi
                           <i key={s.key} style={{ width: `${(Number(t[s.key]) / maxTotal) * 100}%`, background: s.color }} />
                         ))}
                       </div>
-                      <span className="mono" style={{ textAlign: "right" }}>{Math.round(t.eot_delay_ms + t.total_ms)} ms</span>
+                      <span className="mono">{Math.round(t.eot_delay_ms + t.total_ms)} ms</span>
                     </div>
                   ))}
+                  <div className="wf-scale" aria-hidden="true">
+                    <span />
+                    <div>
+                      <span>0</span>
+                      <span>{maxTotal / 2} ms</span>
+                      <span>{maxTotal} ms</span>
+                    </div>
+                    <span />
+                  </div>
                 </div>
                 <div className="legend">
                   {SEGMENTS.map((s) => <span key={s.key}><i style={{ background: s.color }} />{s.label}</span>)}

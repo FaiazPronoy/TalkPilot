@@ -52,3 +52,8 @@ data/consented/
 *.wav.tmp
 .cache/
 CLAUDE.md
+
+# Impeccable decision pages and local state
+.impeccable/mocks/
+.impeccable/questions/
+.impeccable/*.txt
