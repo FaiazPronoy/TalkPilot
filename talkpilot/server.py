@@ -43,7 +43,22 @@ def load_clips() -> list[dict[str, Any]]:
     ]
 
 
-def same_origin(origin: str | None, host: str | None) -> bool:
+LOOPBACK = frozenset({"127.0.0.1", "localhost", "::1"})
+
+
+def host_name(host: str | None) -> str:
+    """The name part of a Host header: "127.0.0.1:8765" -> "127.0.0.1", "[::1]:80" -> "::1"."""
+    if not host:
+        return ""
+    try:
+        return (urlsplit("//" + host).hostname or "").lower()
+    except ValueError:
+        return ""
+
+
+def same_origin(
+    origin: str | None, host: str | None, allowed_hosts: frozenset[str] = LOOPBACK
+) -> bool:
     """True unless a browser page from another site made the request.
 
     Browsers always send Origin on WebSocket handshakes and on POST requests, and a page
@@ -51,10 +66,17 @@ def same_origin(origin: str | None, host: str | None) -> bool:
     calls (spending the Gemini quota) or wipe the demo shop through 127.0.0.1. Clients
     that are not browsers (tests, the benchmark, curl) send no Origin and are allowed.
     The Vite dev proxy forwards the browser's Host, so the dev server passes too.
+
+    A page can still match Origin and Host by DNS rebinding (its own domain resolving to
+    127.0.0.1), so a browser request must also name an allowed host: loopback by default,
+    plus TALKPILOT_HOST and TALKPILOT_ALLOWED_HOSTS.
     """
     if origin is None:
         return True
     if not host:
+        return False
+    name = host_name(host)
+    if not (name in allowed_hosts or name.endswith(".localhost")):
         return False
     parts = urlsplit(origin)
     return parts.scheme in ("http", "https") and parts.netloc.lower() == host.lower()
@@ -63,6 +85,7 @@ def same_origin(origin: str | None, host: str | None) -> bool:
 def create_app() -> FastAPI:
     s = settings()
     limits = Limits()
+    allowed_hosts = LOOPBACK | {h.lower() for h in s.allowed_hosts}
     app = FastAPI(title="TalkPilot", docs_url=None, redoc_url=None)
     Path(s.db_path).parent.mkdir(parents=True, exist_ok=True)
     conn = connect(s.db_path)
@@ -99,7 +122,9 @@ def create_app() -> FastAPI:
 
     @app.post("/api/reset", response_model=None)
     async def reset(request: Request) -> dict[str, Any] | JSONResponse:
-        if not same_origin(request.headers.get("origin"), request.headers.get("host")):
+        if not same_origin(
+            request.headers.get("origin"), request.headers.get("host"), allowed_hosts
+        ):
             return JSONResponse({"error": "cross_origin"}, status_code=403)
         for table in (
             "items",
@@ -138,7 +163,7 @@ def create_app() -> FastAPI:
 
     @app.websocket("/ws/call")
     async def call(ws: WebSocket) -> None:
-        if not same_origin(ws.headers.get("origin"), ws.headers.get("host")):
+        if not same_origin(ws.headers.get("origin"), ws.headers.get("host"), allowed_hosts):
             await ws.close(code=1008)  # policy violation, before accepting
             return
         await ws.accept()

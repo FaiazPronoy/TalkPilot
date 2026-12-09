@@ -31,9 +31,10 @@ class Settings:
     mode: str  # "mock" or "live"
     today: date
     db_path: str
-    store_transcripts: bool
     host: str
     port: int
+    # Extra Host names a browser may use to reach the console (besides loopback).
+    allowed_hosts: tuple[str, ...] = ()
 
     @property
     def has_live(self) -> bool:
@@ -44,7 +45,6 @@ class Settings:
             "mode": self.mode,
             "live_available": bool(self.gemini_key),
             "today": self.today.isoformat(),
-            "store_transcripts": self.store_transcripts,
         }
 
 
@@ -54,12 +54,20 @@ def settings() -> Settings:
     mode = os.environ.get("TALKPILOT_MODE", "live" if key else "mock")
     today_s = os.environ.get("TALKPILOT_TODAY")
     today = date.fromisoformat(today_s) if today_s else BENCH_TODAY
+    host = os.environ.get("TALKPILOT_HOST", "127.0.0.1")
     return Settings(
         gemini_key=key,
         mode=mode,
         today=today,
         db_path=os.environ.get("TALKPILOT_DB", str(ROOT / ".talkpilot" / "shop.db")),
-        store_transcripts=os.environ.get("TALKPILOT_STORE_TRANSCRIPTS", "0") == "1",
-        host=os.environ.get("TALKPILOT_HOST", "127.0.0.1"),
+        host=host,
         port=int(os.environ.get("TALKPILOT_PORT", "8765")),
+        allowed_hosts=tuple(
+            h
+            for h in (
+                host,
+                *(x.strip() for x in os.environ.get("TALKPILOT_ALLOWED_HOSTS", "").split(",")),
+            )
+            if h and h not in ("0.0.0.0", "::")  # noqa: S104 - wildcards are not names
+        ),
     )

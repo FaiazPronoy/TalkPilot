@@ -59,7 +59,10 @@ def test_bench_file_path_traversal_refused(client: TestClient) -> None:
 def test_reset_refuses_other_sites(client: TestClient) -> None:
     evil = client.post("/api/reset", headers={"Origin": "https://evil.example"})
     assert evil.status_code == 403
-    assert client.post("/api/reset", headers={"Origin": "http://testserver"}).json()["ok"]
+    rebind = {"Origin": "http://evil.example:8765", "Host": "evil.example:8765"}
+    assert client.post("/api/reset", headers=rebind).status_code == 403  # DNS rebinding
+    local = {"Origin": "http://127.0.0.1:8765", "Host": "127.0.0.1:8765"}
+    assert client.post("/api/reset", headers=local).json()["ok"]
     assert client.post("/api/reset").json()["ok"]  # no Origin: curl, tests, the benchmark
 
 
@@ -72,7 +75,8 @@ def test_call_socket_refuses_other_sites(client: TestClient) -> None:
     ):
         pass
     assert refused.value.code == 1008
-    with client.websocket_connect("/ws/call", headers={"Origin": "http://testserver"}) as ws:
+    local = {"Origin": "http://127.0.0.1:8765", "Host": "127.0.0.1:8765"}
+    with client.websocket_connect("/ws/call", headers=local) as ws:
         ws.send_json({"type": "start", "live": False})
         assert drain(ws, "hello")[-1]["type"] == "hello"
         ws.send_json({"type": "end"})
@@ -87,3 +91,9 @@ def test_same_origin_rules() -> None:
     assert not same_origin("http://127.0.0.1:9999", "127.0.0.1:8765")
     assert not same_origin("null", "127.0.0.1:8765")  # sandboxed or file:// pages
     assert not same_origin("https://evil.example", None)
+    # DNS rebinding: the attacker's own name resolves to 127.0.0.1, so Origin matches Host.
+    assert not same_origin("http://evil.example:8765", "evil.example:8765")
+    assert same_origin("http://[::1]:8765", "[::1]:8765")
+    assert same_origin("http://talkpilot.localhost:8765", "talkpilot.localhost:8765")
+    lan = frozenset({"127.0.0.1", "localhost", "::1", "192.168.0.5"})
+    assert same_origin("http://192.168.0.5:8765", "192.168.0.5:8765", lan)
