@@ -3,6 +3,11 @@
 Every order tool checks that the call is verified and that the order belongs to the
 verified customer. A missing order and someone else's order give the same answer, so
 a caller cannot probe which order IDs exist.
+
+A phone number and a first name are enough to read order status, but not to change an
+order: every write also needs the caller to have said that order's ID during the call.
+Wrong verification answers are counted per phone number across calls, so hanging up and
+calling again does not reset the attempts.
 """
 
 from __future__ import annotations
@@ -11,6 +16,8 @@ import hashlib
 import json
 import sqlite3
 import time
+from collections.abc import Callable, Iterator
+from contextlib import contextmanager
 from dataclasses import asdict, dataclass, field
 from datetime import date, datetime
 from typing import Any
@@ -28,6 +35,7 @@ READ_TOOLS = {"lookup_order", "verify_customer", "get_policy", "get_delivery_sta
 WRITE_TOOLS = {"update_address", "cancel_order", "create_return", "transfer_to_human"}
 ALL_TOOLS = READ_TOOLS | WRITE_TOOLS
 MAX_VERIFY_ATTEMPTS = 3
+PHONE_LOCK_SECONDS = 30 * 60
 
 
 @dataclass(slots=True)
@@ -36,6 +44,8 @@ class CallContext:
     customer_id: str | None = None
     verified_phone: str | None = None
     verify_failures: int = 0
+    # Order IDs the caller said and that belong to them. Writes need one of these.
+    proven_orders: set[str] = field(default_factory=set)
 
 
 @dataclass(slots=True)
@@ -58,9 +68,32 @@ def _key(call_id: str, tool: str, args: dict[str, Any]) -> str:
 
 
 class Shop:
-    def __init__(self, conn: sqlite3.Connection, today: date) -> None:
+    def __init__(
+        self, conn: sqlite3.Connection, today: date, clock: Callable[[], float] = time.monotonic
+    ) -> None:
         self.conn = conn
         self.today = today
+        self.clock = clock
+        self._phone_failures: dict[str, list[float]] = {}
+
+    def _phone_locked(self, phone: str) -> bool:
+        now = self.clock()
+        recent = [t for t in self._phone_failures.get(phone, []) if now - t < PHONE_LOCK_SECONDS]
+        if recent:
+            self._phone_failures[phone] = recent
+        else:
+            self._phone_failures.pop(phone, None)
+        return len(recent) >= MAX_VERIFY_ATTEMPTS
+
+    def _write_guard(self, ctx: CallContext, tool: str, order_id: str) -> ToolResult | None:
+        """The checks every write runs first: verified, owner, and the ID said this call."""
+        if ctx.customer_id is None:
+            return ToolResult(tool, False, "not_verified")
+        if self._order(ctx, order_id) is None:
+            return ToolResult(tool, False, "not_found")
+        if order_id not in ctx.proven_orders:
+            return ToolResult(tool, False, "needs_order_id", {"order_id": order_id})
+        return None
 
     # helpers ---------------------------------------------------------------
 
@@ -116,6 +149,17 @@ class Shop:
             ),
         )
 
+    @contextmanager
+    def _tx(self) -> Iterator[None]:
+        """One write and its audit rows commit together or not at all."""
+        self.conn.execute("BEGIN IMMEDIATE")
+        try:
+            yield
+        except BaseException:
+            self.conn.execute("ROLLBACK")
+            raise
+        self.conn.execute("COMMIT")
+
     def _timed(self, res: ToolResult, t0: float) -> ToolResult:
         res.ms = round((time.perf_counter() - t0) * 1000, 2)
         return res
@@ -135,6 +179,8 @@ class Shop:
             return self._timed(ToolResult("verify_customer", False, "locked"), t0)
         if not phone or not (order_id or name):
             return self._timed(ToolResult("verify_customer", False, "invalid"), t0)
+        if self._phone_locked(phone):
+            return self._timed(ToolResult("verify_customer", False, "locked"), t0)
         cust = self.conn.execute("SELECT * FROM customers WHERE phone = ?", (phone,)).fetchone()
         ok = False
         if cust is not None:
@@ -154,6 +200,7 @@ class Shop:
                 )
         if not ok:
             ctx.verify_failures += 1
+            self._phone_failures.setdefault(phone, []).append(self.clock())
             return self._timed(
                 ToolResult(
                     "verify_customer",
@@ -167,6 +214,9 @@ class Shop:
             return self._timed(ToolResult("verify_customer", False, "mismatch"), t0)
         ctx.customer_id = cust["id"]
         ctx.verified_phone = phone
+        self._phone_failures.pop(phone, None)
+        if order_id:
+            ctx.proven_orders.add(order_id)
         orders = self.conn.execute(
             "SELECT id, status FROM orders WHERE customer_id = ? ORDER BY placed_at DESC",
             (cust["id"],),
@@ -184,6 +234,17 @@ class Shop:
             ),
             t0,
         )
+
+    def prove_order(self, ctx: CallContext, order_id: str) -> ToolResult:
+        """The verified caller said this order ID: allow writes on it if it is theirs."""
+        t0 = time.perf_counter()
+        tool = "verify_order"
+        if ctx.customer_id is None:
+            return self._timed(ToolResult(tool, False, "not_verified"), t0)
+        if self._order(ctx, order_id) is None:
+            return self._timed(ToolResult(tool, False, "not_found"), t0)
+        ctx.proven_orders.add(order_id)
+        return self._timed(ToolResult(tool, True, "ok", {"order_id": order_id}), t0)
 
     def lookup_order(self, ctx: CallContext, order_id: str | None = None) -> ToolResult:
         t0 = time.perf_counter()
@@ -247,10 +308,11 @@ class Shop:
     ) -> ToolResult:
         t0 = time.perf_counter()
         tool = "update_address"
-        if ctx.customer_id is None:
-            return self._timed(ToolResult(tool, False, "not_verified"), t0)
+        refused = self._write_guard(ctx, tool, order_id)
+        if refused is not None:
+            return self._timed(refused, t0)
         row = self._order(ctx, order_id)
-        if row is None:
+        if row is None:  # unreachable: the guard checked ownership
             return self._timed(ToolResult(tool, False, "not_found"), t0)
         if not address_is_complete(address):
             return self._timed(
@@ -293,38 +355,41 @@ class Shop:
             res = ToolResult(tool, True, "already_done", data)
             self._record(ctx, key, args, res)
             return self._timed(res, t0)
-        cur = self.conn.execute(
-            "UPDATE orders SET address = ?, address_json = ?, area = ?, delivery_charge = ?, "
-            "total = subtotal + ?, version = version + 1 "
-            "WHERE id = ? AND customer_id = ? AND status IN ('placed','packed') AND version = ?",
-            (
-                new_line,
-                json.dumps(address, ensure_ascii=False),
-                address["area"],
-                charge,
-                charge,
-                order_id,
-                ctx.customer_id,
-                row["version"],
-            ),
-        )
-        if cur.rowcount != 1:
-            return self._timed(ToolResult(tool, False, "conflict"), t0)
-        self.conn.execute(
-            "INSERT INTO order_events VALUES (?,?,?,?)",
-            (order_id, datetime.now().isoformat(), "address_changed", new_line),
-        )
         res = ToolResult(tool, True, "ok", data)
-        self._record(ctx, key, args, res)
+        with self._tx():
+            cur = self.conn.execute(
+                "UPDATE orders SET address = ?, address_json = ?, area = ?, delivery_charge = ?, "
+                "total = subtotal + ?, version = version + 1 "
+                "WHERE id = ? AND customer_id = ? AND status IN ('placed','packed') "
+                "AND version = ?",
+                (
+                    new_line,
+                    json.dumps(address, ensure_ascii=False),
+                    address["area"],
+                    charge,
+                    charge,
+                    order_id,
+                    ctx.customer_id,
+                    row["version"],
+                ),
+            )
+            if cur.rowcount != 1:
+                return self._timed(ToolResult(tool, False, "conflict"), t0)
+            self.conn.execute(
+                "INSERT INTO order_events VALUES (?,?,?,?)",
+                (order_id, datetime.now().isoformat(), "address_changed", new_line),
+            )
+            self._record(ctx, key, args, res)
         return self._timed(res, t0)
 
     def cancel_order(self, ctx: CallContext, order_id: str, *, dry_run: bool = False) -> ToolResult:
         t0 = time.perf_counter()
         tool = "cancel_order"
-        if ctx.customer_id is None:
-            return self._timed(ToolResult(tool, False, "not_verified"), t0)
+        refused = self._write_guard(ctx, tool, order_id)
+        if refused is not None:
+            return self._timed(refused, t0)
         row = self._order(ctx, order_id)
-        if row is None:
+        if row is None:  # unreachable: the guard checked ownership
             return self._timed(ToolResult(tool, False, "not_found"), t0)
         data = {
             "order_id": order_id,
@@ -349,19 +414,20 @@ class Shop:
             )
         if dry_run:
             return self._timed(ToolResult(tool, True, "ok", data, dry_run=True), t0)
-        cur = self.conn.execute(
-            "UPDATE orders SET status = 'cancelled', version = version + 1 "
-            "WHERE id = ? AND customer_id = ? AND status IN ('placed','packed')",
-            (order_id, ctx.customer_id),
-        )
-        if cur.rowcount != 1:
-            return self._timed(ToolResult(tool, False, "conflict"), t0)
-        self.conn.execute(
-            "INSERT INTO order_events VALUES (?,?,?,?)",
-            (order_id, datetime.now().isoformat(), "cancelled", "by caller"),
-        )
         res = ToolResult(tool, True, "ok", {**data, "status": "cancelled"})
-        self._record(ctx, key, args, res)
+        with self._tx():
+            cur = self.conn.execute(
+                "UPDATE orders SET status = 'cancelled', version = version + 1 "
+                "WHERE id = ? AND customer_id = ? AND status IN ('placed','packed')",
+                (order_id, ctx.customer_id),
+            )
+            if cur.rowcount != 1:
+                return self._timed(ToolResult(tool, False, "conflict"), t0)
+            self.conn.execute(
+                "INSERT INTO order_events VALUES (?,?,?,?)",
+                (order_id, datetime.now().isoformat(), "cancelled", "by caller"),
+            )
+            self._record(ctx, key, args, res)
         return self._timed(res, t0)
 
     def create_return(
@@ -374,10 +440,11 @@ class Shop:
     ) -> ToolResult:
         t0 = time.perf_counter()
         tool = "create_return"
-        if ctx.customer_id is None:
-            return self._timed(ToolResult(tool, False, "not_verified"), t0)
+        refused = self._write_guard(ctx, tool, order_id)
+        if refused is not None:
+            return self._timed(refused, t0)
         row = self._order(ctx, order_id)
-        if row is None:
+        if row is None:  # unreachable: the guard checked ownership
             return self._timed(ToolResult(tool, False, "not_found"), t0)
         existing = self.conn.execute(
             "SELECT id FROM returns WHERE order_id = ?", (order_id,)
@@ -445,12 +512,13 @@ class Shop:
         if replay:
             return self._timed(replay, t0)
         rid = f"R-{int(hashlib.sha256(order_id.encode()).hexdigest(), 16) % 900000 + 100000}"
-        self.conn.execute(
-            "INSERT INTO returns VALUES (?,?,?,?,?)",
-            (rid, order_id, reason[:200], self.today.isoformat(), "requested"),
-        )
         res = ToolResult(tool, True, "ok", {**data, "return_id": rid})
-        self._record(ctx, key, args, res)
+        with self._tx():
+            self.conn.execute(
+                "INSERT INTO returns VALUES (?,?,?,?,?)",
+                (rid, order_id, reason[:200], self.today.isoformat(), "requested"),
+            )
+            self._record(ctx, key, args, res)
         return self._timed(res, t0)
 
     def transfer_to_human(self, ctx: CallContext, summary: dict[str, Any]) -> ToolResult:

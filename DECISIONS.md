@@ -40,3 +40,6 @@ The live benchmark showed Gemini reading "kore felen" (just do it) as yes. The p
 
 ## D13. Per call spend gate inside every provider chain (8 Dec 2026)
 Paid links are skipped once a call reaches its cap (default 0.05 USD, and never above what is left of the 1 USD daily cap). The call falls through to the offline links or a handoff. Costs are estimates at list prices, labelled as such.
+
+## D14. Writes need the order ID, and failed checks count per phone (9 Dec 2026)
+A phone number and a first name are easy for someone else to know. They still let a caller hear order status, but a cancel, address change or return now needs the caller to say that order's ID during the call (`verify_order`). Wrong verification answers are counted per phone number for 30 minutes across calls, so calling again does not reset the three attempts. Cost: a caller who verified by name is asked for the order ID once before a write, and someone who knows a customer's number can lock that number for 30 minutes; the agent then hands the caller to a person.

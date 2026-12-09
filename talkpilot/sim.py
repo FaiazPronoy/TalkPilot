@@ -54,6 +54,7 @@ def scripts(shop: Shop) -> dict[str, list[str]]:
             "আমার অর্ডারের অ্যাড্রেস ভুল দিয়েছি, চেঞ্জ করতে চাই",
             " ".join(_digit_words(packed["phone"])),
             f"amar nam {packed['name'].split()[0]}",
+            f"order id {packed['order_id']}",
             "Dhanmondi road 7, basha 12/a, Star Kabab er pashe",
             "ji, thik ache",
             "na thak, thanks",

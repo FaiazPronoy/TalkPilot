@@ -13,6 +13,7 @@ A voice helpline for "Nodi Fashion", a synthetic Dhaka clothing shop that sells 
 | Return | `create_return` | yes | Delivered, inside the 7 day window, item not in the no return category |
 | Human | `transfer_to_human` | yes | Always allowed; creates a handoff summary |
 | Verify | `verify_customer` | no | Phone plus last 4 digits of the order ID, or phone plus name on the account |
+| Prove an order | `verify_order` | no | Before any write: the verified caller says that order's ID. Phone plus name alone can only read |
 
 ## Turn contract
 

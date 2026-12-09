@@ -74,6 +74,8 @@ class DialogueManager:
         self.store_transcript = store_transcript
         self.started = time.monotonic()
         self._events: list[ToolEvent] = []
+        # Order IDs the caller said in this call (not ones the agent picked for them).
+        self._spoken_orders: set[str] = set()
 
     # public ---------------------------------------------------------------
 
@@ -190,8 +192,10 @@ class DialogueManager:
         oid = nu.last("order_id")
         if oid:
             st.order_id = str(oid.value)
+            self._spoken_orders.add(st.order_id)
         elif isinstance(p.args.get("order_id"), str) and p.source != "rule":
             st.order_id = p.args["order_id"]
+            self._spoken_orders.add(st.order_id)
         if p.args.get("name"):
             st.name = str(p.args["name"])
         addr = nu.last("address")
@@ -395,7 +399,20 @@ class DialogueManager:
                 f"{R.status_reply(res.data)} {R.ANYTHING_ELSE}", "anything_else", label
             )
 
-        # write tools: dry run, read back, wait for yes
+        # write tools: the caller must have said this order's ID, then dry run, read back,
+        # and wait for yes. A phone number and a first name are enough to read, not to write.
+        if order_id not in self.ctx.proven_orders:
+            if order_id not in self._spoken_orders:
+                st.goal = goal
+                st.order_id = None
+                return self._say(R.ASK_ORDER_FOR_WRITE, "order_id", label)
+            proof = self.shop.prove_order(self.ctx, order_id)
+            self._log(proof, {"order_id": order_id})
+            if not proof.ok:
+                st.order_id = None
+                st.goal = goal
+                return self._say(R.refused(tool, proof.data, proof.code), "order_id", label)
+
         if tool == "update_address":
             if not st.address:
                 st.goal = goal
