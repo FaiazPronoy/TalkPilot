@@ -23,7 +23,7 @@ system with the Banglish layer replaced by ASCII keywords and regular expression
 | Configuration | Task success | Wrong action | Correct tool | Correct args | Unneeded confirmation | Handoff correct |
 |---|---|---|---|---|---|---|
 | With language layer | 100.0% (360/360) | 0.0% (0/360) | 100.0% (209/209) | 100.0% (209/209) | 0.8% (3/360) | 100.0% (360/360) |
-| Without it | 53.6% (193/360) | 0.0% (0/360) | 46.4% (97/209) | 46.4% (97/209) | 12.5% (45/360) | 61.1% (220/360) |
+| Without it | 53.6% (193/360) | 0.0% (0/360) | 46.9% (98/209) | 46.9% (98/209) | 11.7% (42/360) | 61.1% (220/360) |
 
 Read this carefully. The simulator and the rule NLU were written by the same person and share
 vocabulary, so 100% is an upper bound on the policy, not evidence that TalkPilot understands

@@ -1,6 +1,6 @@
 # TalkPilotBench offline run, seed 42
 
-Date 2026-12-08T19:36:54, commit `d5a0fc0106`, Windows-11-10.0.26300-SP0, 8 cores, 11.8 GB RAM, Python 3.12.4.
+Date 2026-12-09T13:26:55, commit `71780c526b`, Windows-11-10.0.26300-SP0, 8 cores, 11.8 GB RAM, Python 3.12.4.
 Providers: {"stt": "replay (transcript of the injected clip)", "llm": "rule NLU", "tts": "mock voice"}. All data is synthetic.
 
 ## Text and task suite
@@ -8,7 +8,7 @@ Providers: {"stt": "replay (transcript of the injected clip)", "llm": "rule NLU"
 | Configuration | Task success | Wrong action | Correct tool | Correct args | Unneeded confirmation | Handoff correct |
 |---|---|---|---|---|---|---|
 | rule_with_language_layer | 100.0% (360/360) | 0.0% (0/360) | 100.0% (209/209) | 100.0% (209/209) | 0.8% (3/360) | 100.0% (360/360) |
-| rule_without_language_layer | 53.6% (193/360) | 0.0% (0/360) | 46.4% (97/209) | 46.4% (97/209) | 12.5% (45/360) | 61.1% (220/360) |
+| rule_without_language_layer | 53.6% (193/360) | 0.0% (0/360) | 46.9% (98/209) | 46.9% (98/209) | 11.7% (42/360) | 61.1% (220/360) |
 
 By category (first configuration):
 
@@ -29,7 +29,7 @@ Audio: tierA_synthetic_tts, 28 clips.
 |---|---|
 | End of turn delay (ms) | p50 700.0 / p95 700.0 (n=28) |
 | False cut-offs with a 500 ms pause | 0.0% (0/28) |
-| Time to first audio, mock providers (ms) | p50 7.8 / p95 9.19 (n=28) |
+| Time to first audio, mock providers (ms) | p50 15.4 / p95 29.87 (n=28) |
 | Barge-in stop time (ms) | p50 300.0 / p95 300.0 (n=28) |
 | Barge-ins missed | 0 |
 | False interruptions: cough | 0.0% (0/20) |
