@@ -4,7 +4,7 @@ title TalkPilot
 cd /d "%~dp0"
 
 echo ==========================================
-echo   TALKPILOT  (talkpilot: a Bangla voice helpline)
+echo   TALKPILOT  (a Banglish voice helpline agent)
 echo ==========================================
 echo.
 

@@ -8,7 +8,9 @@ import sys
 
 import typer
 
-app = typer.Typer(add_completion=False, no_args_is_help=True, help="TalkPilot, a Banglish voice agent.")
+app = typer.Typer(
+    add_completion=False, no_args_is_help=True, help="TalkPilot, a Banglish voice agent."
+)
 
 
 def _utf8() -> None:
