@@ -18,7 +18,7 @@ It verifies the caller, looks up orders, changes addresses, cancels orders, star
 
 | | |
 |---|---|
-| ![Phone: the test customers and the synthetic caller clips](docs/img/call-phone.jpg) | |
+| ![Phone: the call controls, AI disclosure and test customers](docs/img/call-phone.jpg) | |
 
 ---
 
