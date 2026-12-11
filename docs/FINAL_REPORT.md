@@ -1,8 +1,17 @@
 # Final report, 8 Dec 2026
 
-On 9 Dec 2026 the owner approved merging `build/v1` into `main` (a fast-forward, so the history is the same). Not pushed; the repository has no remote.
+Updated 11 Dec 2026. Everything is on `main`, the only branch. Not pushed; the repository has
+no remote.
 
-On 9 Dec the review fixes (D14) and the redesign landed; the redesign is on branch `redesign`, not merged. On 10 Dec, also on `redesign`: only order IDs the caller said verify a caller or unlock a write (D15), browser requests must name a known host (DNS rebinding), and the unused `TALKPILOT_STORE_TRANSCRIPTS` setting was removed.
+- 9 Dec: review fixes (writes need the order ID, D14) and the redesign.
+- 10 Dec: only order IDs the caller said count (D15), browser requests must name a known
+  host, and the project took the name TalkPilot.
+- 11 Dec: the history was rewritten so the earlier working name appears nowhere (commit IDs
+  map in `docs/benchmark.md`). A fresh clone installed, built, served, passed the tests and
+  reproduced the offline benchmark exactly (timings aside). A fake microphone call and a
+  code review found and fixed four bugs: a repeated handoff sentence, a call that kept
+  listening after a handoff, a microphone button offered without live speech to text, and
+  `TALKPILOT_MODE=mock` not keeping a keyed server offline.
 
 ## Incomplete or blocked
 
@@ -19,12 +28,10 @@ On 9 Dec the review fixes (D14) and the redesign landed; the redesign is on bran
 4. **Not all audio was generated.** Gemini TTS quota ran out after 28 of the 66 planned clips.
    The six scripted demo clips (d01 to d06) and the cached agent phrases do not exist, so
    without a key the agent speaks with a placeholder tone.
-5. **No real microphone call was made.** The browser pane has no microphone. The full flow
-   was tested by text and by injecting synthetic clips into the call. Mic capture, playback
-   and the stop path are coded and build, but no real device ran them. Browser side barge-in
-   stop time was not measured.
-6. **No demo GIF.** There are screenshots only. `docs/DEMO_SCRIPT.md` is ready for recording.
-7. **Browser QA used the built-in browser, not Playwright MCP.**
+5. **No real microphone call was made.** A fake audio device in headless Chromium ran the
+   real capture, socket, turn taking and barge-in path once (`evidence/probes/`): the page
+   stopped the agent's audio 281 ms after the caller's speech began. No real microphone,
+   speaker, echo or live provider was part of that run.
 
 ## What works
 
@@ -83,22 +90,22 @@ RUN-TalkPilot.bat                                   (Windows, first run sets eve
 | Item | Status |
 |---|---|
 | No-key simulator completes a full support flow | Done |
-| Live browser voice call works with keys | Partly: live providers run, but no real mic call was made |
+| Live browser voice call works with keys | Partly: live providers run and a fake microphone ran the browser path; no real mic with live STT |
 | Phone, money, date and address parsing tested | Done |
-| Barge-in works and its stop time is measured | Done server side; browser side not measured |
+| Barge-in works and its stop time is measured | Done: 300 ms server side over 28 clips; 281 ms in the browser in one fake microphone run |
 | Verification and confirmation cannot be bypassed | Done, with hostile model tests |
 | Provider failure never leaves silence | Done, tested |
 | TalkPilotBench reproduces from one command | Done |
 | Ablation shows the layer's true value | Done (offline and live) |
 | Wrong action rate reported honestly | Done |
 | UI checked with desktop and phone screenshots | Done |
-| Tests, ruff, mypy, web build, dash check | Done (155 tests on 10 Dec 2026) |
+| Tests, ruff, mypy, web build, dash check | Done (158 tests on 11 Dec 2026) |
 | No unconsented voice data | Done |
 | Nothing pushed, deployed or published | Done |
 
 ## Decisions for the owner
 
-1. Whether to push (merged into `main` on 9 Dec 2026).
+1. Whether to push, and where (no remote yet).
 2. A licence (`LICENSE-PENDING.md`).
 3. Whether to run Tier B with real speakers (consent form ready).
 4. Gemini quota or budget for the live rerun, the missing audio clips and live end to end.

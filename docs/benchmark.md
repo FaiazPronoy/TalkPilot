@@ -97,8 +97,10 @@ Measured with the virtual call driver on the 28 synthetic clips, on audio time.
 | False interruptions: cough, knock, echo leak, background TV | 0/20 each |
 
 The end of turn delay is the configured 700 ms because the detector runs on audio time; the
-number checks that no clip needed the 1300 ms extension wrongly. Browser side stop time
-(`AudioBufferSourceNode.stop`) was not measured.
+number checks that no clip needed the 1300 ms extension wrongly. In the browser, one run with
+a fake microphone (`evidence/probes/fake-mic-2026-12-11.md`) measured 281 ms from speech onset
+in the captured audio to the server's stop event, and under 1 ms from that event to
+`AudioBufferSourceNode.stop`. One run is an observation, not a percentile.
 
 ## 5. Voice (TTS), live
 

@@ -7,10 +7,12 @@ It verifies the caller, looks up orders, changes addresses, cancels orders, star
 |---|---|
 | **Type** | Personal project, solo |
 | **Made by** | Faiaz Abrar Zaman Pronoy |
-| **History** | Built in December 2026: the voice pipeline, Banglish layer, policy and TalkPilotBench on 8 December, then the review fixes and the woven interface on 9 December |
+| **History** | Built in December 2026: the voice pipeline, Banglish layer, policy and TalkPilotBench on 8 December, the review fixes and the woven interface on 9 December, the TalkPilot name on 10 December, and a fake microphone test and fixes on 11 December |
 | **Docs** | [Architecture](docs/architecture.md), [Language layer](docs/language-layer.md), [Latency](docs/latency.md), [Privacy and consent](docs/privacy-and-consent.md), [Benchmark](docs/benchmark.md), [Design decisions](DECISIONS.md) |
 
 ![A text call: the caller cancels an order, the agent verifies, reads the order back and waits for a yes; tool calls and latency per turn on the right](docs/img/call-desktop.jpg)
+
+![Recording of a text call: "kore felen" is not taken as a yes, so the agent asks again; "ha" cancels the order](docs/img/demo-cancel.gif)
 
 | | |
 |---|---|
@@ -154,7 +156,7 @@ All optional, in `.env`.
 ## Tests
 
 ```powershell
-.venv\Scripts\python.exe -m pytest -q          # 155 tests
+.venv\Scripts\python.exe -m pytest -q          # 158 tests
 .venv\Scripts\python.exe scripts\dash_check.py
 cd web; npm run build                            # type check and build
 ```
