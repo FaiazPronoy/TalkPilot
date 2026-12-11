@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { api, type Config } from "./api";
 import { BenchView } from "./BenchView";
 import { CallView } from "./CallView";
+import { Floaters } from "./Robot";
 import { savedTheme, storeTheme, type Theme } from "./theme";
 
 export function Spinner({ label }: { label?: string }) {
@@ -10,13 +11,16 @@ export function Spinner({ label }: { label?: string }) {
 
 export function Mark() {
   return (
-    <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true">
-      <rect width="32" height="32" rx="6" fill="#EEEEE8" />
-      <rect x="0" y="9" width="32" height="5" fill="#A6343C" />
-      <rect x="9" y="0" width="5" height="32" fill="#2C3577" />
-      <rect x="9" y="9" width="5" height="5" fill="#D49A1B" />
-      <rect x="0" y="22" width="32" height="2" fill="#2C3577" opacity="0.5" />
-      <rect x="22" y="0" width="2" height="32" fill="#A6343C" opacity="0.5" />
+    <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true">
+      <path d="M16 6 V 3" stroke="#F2A71B" strokeWidth="2" strokeLinecap="round" />
+      <circle cx="16" cy="3" r="2.2" fill="#F2A71B" />
+      <rect x="4" y="7" width="24" height="20" rx="7" fill="#FFFFFF" />
+      <rect x="7" y="10" width="18" height="14" rx="4.5" fill="#2E43C4" />
+      <circle cx="12.5" cy="16" r="2" fill="#FFFFFF" />
+      <circle cx="19.5" cy="16" r="2" fill="#FFFFFF" />
+      <rect x="13.5" y="19.5" width="5" height="2" rx="1" fill="#FF6B61" />
+      <rect x="1" y="13" width="3.5" height="8" rx="1.75" fill="#FF6B61" />
+      <rect x="27.5" y="13" width="3.5" height="8" rx="1.75" fill="#FF6B61" />
     </svg>
   );
 }
@@ -66,7 +70,7 @@ export function App() {
           </span>
         )}
       </div>
-      <div className="weave" aria-hidden="true" />
+      <Floaters />
       <main>
         {tab === "call" ? (
           <CallView config={config} configError={configError} />

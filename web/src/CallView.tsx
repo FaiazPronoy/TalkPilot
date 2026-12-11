@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { api, type Config, type Demo } from "./api";
 import { Spinner } from "./App";
 import { CallClient, MicDenied, type AgentState, type ServerEvent } from "./call";
+import { Robot, RobotStage, type Mood } from "./Robot";
 
 type Turn = { key: number; role: "agent" | "caller" | "system" | "tool"; text: string; cut?: boolean; meta?: string; failed?: boolean };
 type ToolEv = { tool: string; args: Record<string, unknown>; ok: boolean; code: string; dry_run: boolean; ms: number; turn: number };
@@ -200,6 +201,8 @@ export function CallView({ config, configError }: { config: Config | null; confi
   }
 
   const active = phase === "active";
+  const mood: Mood = active ? agent : phase === "ended" ? "ended" : "greeting";
+  const lastAgentLine = [...turns].reverse().find((t) => t.role === "agent")?.text ?? null;
   // Offline STT only replays the injected clips, so a microphone call needs the live chain.
   const micReady = live && Boolean(config?.live_available);
   const meterPct = Math.max(0, Math.min(100, ((level + 70) / 60) * 100));
@@ -379,7 +382,10 @@ export function CallView({ config, configError }: { config: Config | null; confi
         <div className="turns" aria-live="polite">
           {turns.length === 0 ? (
             <div className="empty">
-              <Waves size={32} />
+              <div className="mini">
+                <Robot mood="greeting" />
+                <span className="hello" lang="bn">জি, বলুন</span>
+              </div>
               <h3>No call yet</h3>
               <p className="small">Start a call. Try saying or typing "amar order ta kothay" or "order cancel korte chai", then give a test phone number and order ID from the list.</p>
             </div>
@@ -423,6 +429,7 @@ export function CallView({ config, configError }: { config: Config | null; confi
       </section>
 
       <div className="stack instruments">
+        <RobotStage mood={mood} lastAgentLine={lastAgentLine} />
         {errors.length > 0 && (
           <div className="notice warn" role="alert">
             <AlertTriangle size={16} />

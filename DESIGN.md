@@ -1,6 +1,6 @@
 # TalkPilot design system
 
-Idea: a gamcha check. A call is woven from two threads, the caller's and the agent's, on undyed cotton. Indigo is the agent, madder red is the caller and the live line, turmeric marks the moment a tool ran. An indigo band with one narrow woven strip under it is the only decoration.
+Idea: a helpline robot. A friendly robot with a headset sits in the corner of the call view and acts out the call: it talks while the agent speaks, its ear cups light while the caller speaks, and it looks up while it thinks. Indigo is the agent, madder (a coral red) is the caller and the live line, turmeric marks the moment a tool ran, all on a cool sky ground with speech bubbles, sound bars and phones drifting up behind the cards.
 
 Mode: Operate. The console is used during a call, so the state of the line, the transcript and what the agent did must read at a glance.
 
@@ -10,27 +10,29 @@ Light is the default; dark follows the system or the switch in the footer, saved
 
 | Token | Light | Dark | Use |
 |---|---|---|---|
-| ground | #EEEEE8 | #14161F | page, undyed cotton |
-| surface | #FAFAF7 | #1B1E29 | cards |
-| sunk | #E4E4DC | #242837 | quiet fills, meter track |
-| ink | #1C1D22 | #ECEDF2 | body text |
-| ink-muted | #4A4B53 | #B7BACB | secondary text |
-| ink-subtle | #63656D | #9699AD | meta |
-| hair | #D6D6CD | #2D3142 | dividers |
-| hair-strong | #BDBDB3 | #41465B | input borders |
-| band | #2C3577 | #1E2552 | the top band |
-| indigo | #2C3577 | #8F9BE0 | agent thread, speaking state |
-| indigo-soft | #E3E5F1 | #232A4C | agent turns, AI disclosure |
-| madder | #A6343C | #C4454E | caller thread, call button, input meter, focus of the composer |
-| madder-soft | #F5E2E3 | #3A2027 | caller speaking state |
-| turmeric | #D49A1B | #E2B04A | tool call checks, active tab, focus ring |
-| turmeric-soft | #F6EBCD | #362D1B | dry run tags, thinking state |
+| ground | #E6ECF8 | #0F1430 | page, sky |
+| surface | #FFFFFF | #171D40 | cards |
+| sunk | #DCE4F3 | #222A55 | quiet fills, meter track, robot stage |
+| ink | #151A2E | #EEF1FF | body text |
+| ink-muted | #454B63 | #BCC3E6 | secondary text |
+| ink-subtle | #5E647C | #9AA2CC | meta |
+| hair | #CBD5EA | #2B3466 | dividers |
+| hair-strong | #AEBAD6 | #414B85 | input borders |
+| band | #1E2A78 | #0B1036 | the top band |
+| indigo | #2E43C4 | #8EA0FF | agent thread, speaking state |
+| indigo-soft | #E2E8FB | #222C66 | agent turns, AI disclosure |
+| madder | #D13B33 | #FF6B61 | caller thread, call button, input meter, focus of the composer |
+| madder-soft | #FCE3E1 | #3D1F2A | caller speaking state |
+| turmeric | #F2A71B | #FFC048 | tool call checks, active tab, focus ring |
+| turmeric-soft | #FDF0D3 | #3A2F16 | dry run tags, thinking state |
 | ok | #2F6B3A | #7CC48A | tool done |
+| on-madder | #FFFFFF | #1A0B0A | text on the call button |
+| bot, bot-face, bot-2, bot-3 | #2E43C4, #F4F7FF, #E0473F, #F2A71B | #4C62E8, #0F1430, #FF6B61, #FFC048 | the robot's body, face screen, headset and lights |
 | danger | #9B1C1C | #F08A85 | tool failed, errors |
 
 Latency segments: end of turn grey, speech to text pale indigo, understanding indigo, tools turmeric, first audio madder.
 
-The palette is kept apart from the owner's other projects (no navy, plum, clay, mint, mango, manila, cobalt, pencil yellow, crimson on black or Linear lavender).
+The palette is kept apart from the owner's other projects (no plum, clay, mint, mango, manila, pencil yellow, crimson on black or Linear lavender). Light text on the band and on cards passes WCAG AA; on the dark call button the label is near black.
 
 ## Type
 
@@ -47,7 +49,10 @@ The palette is kept apart from the owner's other projects (no navy, plum, clay, 
 
 ## Components
 
-- Top band: indigo, 56px, wordmark with the woven mark, tabs with a turmeric underline when active, key status as quiet text with a dot. Under it a 6px strip of madder and turmeric threads.
+- Top band: indigo, 56px, wordmark with the robot head mark, tabs with a turmeric underline when active, key status as quiet text with a dot. No strip under it.
+- Background: 34 small outline shapes (speech bubble, sound bars, phone, wave) in indigo, madder and turmeric at about a third opacity, drifting up and fading. They sit behind the cards, which stay solid.
+- Robot stage: a 168px robot on a sunk half disc at the head of the instruments column, with its speech bubble to its left, so no card ever covers it. Its mood follows the call: greeting (talks, waves, bubbles cycle through four lines) before a call, listening, hearing (ear cups pulse, bubble "শুনছি"), thinking (eyes up, three dots, bubble "এক মিনিট, দেখছি"), speaking (mouth and chest bars move, bubble shows the agent's last line) and ended (waves, "কল শেষ, ধন্যবাদ"). Hidden below 1180px.
+- Empty conversation: a 120px robot over a "জি, বলুন" tag.
 - Line card: AI disclosure in indigo-soft, the state ring (listening ink, caller madder, thinking turmeric, speaking indigo), the input meter, the 56px call button in madder and the end button in ink.
 - Turns: a small thread swatch beside the speaker name (indigo or madder), never a coloured left border. Agent turns sit on indigo-soft, caller turns on surface with a hairline.
 - Tool call in the transcript: a turmeric square and one mono line, "cancel_order dry run, waiting for a yes", where it happened.
@@ -64,7 +69,7 @@ The palette is kept apart from the owner's other projects (no navy, plum, clay, 
 
 ## Motion
 
-Turns rise in over 220ms, state colours change over 150ms, all on `cubic-bezier(0.22, 1, 0.36, 1)`. Reduced motion turns it off and slows the spinner.
+Turns rise in over 220ms, state colours change over 150ms, all on `cubic-bezier(0.22, 1, 0.36, 1)`. The robot bobs (3.2s), blinks (4.5s), talks (0.38s) and pops a new bubble in over 360ms; background shapes drift for 14 to 30s each. Reduced motion stops all of it, shows the first greeting bubble still, and slows the spinner.
 
 ## Voice
 
