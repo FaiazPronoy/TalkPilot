@@ -248,3 +248,13 @@ async def test_model_yes_without_a_yes_word_does_not_write(shop: Shop) -> None:
     assert m.state.asks == "confirm"
     await say(m, "ha")
     assert writes(shop) == ["cancel_order"]
+
+
+def test_handoff_replies_never_repeat_a_sentence() -> None:
+    from talkpilot.dialogue import replies as R
+
+    for prefix in (R.SAFE_FALLBACK, R.TIME_LIMIT, R.verify_failed(0), ""):
+        text = f"{prefix} {R.handoff('H123')}".strip()
+        sentences = [s.strip() for s in text.split("।") if s.strip()]
+        assert len(sentences) == len(set(sentences)), text
+        assert text.count("প্রতিনিধি") == 1, text

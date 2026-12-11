@@ -191,3 +191,19 @@ async def test_empty_transcript_gets_no_reply(shop: Shop, text: str) -> None:
     n = len(call.of("reply"))
     await say(call, text)
     assert len(call.of("reply")) == n
+
+
+async def test_a_call_that_was_handed_off_takes_no_more_turns(shop: Shop) -> None:
+    call = vc(shop, stt=STTChain([Dead(), Dead()]))
+    await call.session.start()
+    await call.until_agent_done()
+    for _ in range(4):  # two failures hand off; two more must not hand off again
+        await call.feed(speechlike(1000, call.rng))
+        await call.quiet(1000)
+        await call.until_agent_done()
+    assert call.dm.state.phase == "handoff"
+    assert [e["tool"] for e in call.of("tool")].count("transfer_to_human") == 1
+    assert len(call.of("handoff")) == 1
+    replies_before = len(call.of("reply"))
+    await call.session.push_text("amar order ta kothay")
+    assert len(call.of("reply")) == replies_before

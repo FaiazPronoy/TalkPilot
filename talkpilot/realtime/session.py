@@ -104,8 +104,15 @@ class CallSession:
         await self.emit({"type": "transcript", "role": "agent", "text": turn.text, "turn": 0})
         await self._speak(turn.text)
 
+    @property
+    def over(self) -> bool:
+        """The call was handed off or ended: no more turns, no more paid STT."""
+        return self.dm.state.phase != "active"
+
     async def push_text(self, text: str) -> None:
         """Typed caller turn (text mode, no STT)."""
+        if self.over:
+            return
         await self._interrupt_if_speaking(text_mode=True)
         await self._respond(text=text, eot=None, t_eot=time.perf_counter(), stt_ms=0.0)
 
@@ -117,6 +124,8 @@ class CallSession:
             await self.push_frame(pcm_to_f32(chunk))
 
     async def push_frame(self, frame: F32) -> None:
+        if self.over:
+            return
         events = self.detector.push(frame, agent_speaking=self.agent_speaking)
         if self.detector.in_speech or any(e.kind == "barge_in" for e in events):
             if not self._buf:
@@ -188,6 +197,8 @@ class CallSession:
     async def _audio_turn(
         self, frames: list[F32], spec: asyncio.Task[str] | None, ev: TurnEvent, t_eot: float
     ) -> None:
+        if self.over:  # the call ended while this turn was being cut
+            return
         pcm = f32_to_pcm(np.concatenate(frames)) if frames else b""
         await self._set("thinking")
         text: str | None = None
@@ -208,7 +219,8 @@ class CallSession:
             await self.emit({"type": "provider_error", "stage": "stt", "error": str(exc)[:160]})
             if self.stt_failures >= 2:
                 turn = self.dm.handoff_now(R.SAFE_FALLBACK, "stt_failure")
-                await self._deliver(turn, TurnTrace(self.turn_no + 1), t_eot)
+                if turn is not None:
+                    await self._deliver(turn, TurnTrace(self.turn_no + 1), t_eot)
             else:
                 await self._speak(R.STT_FALLBACK)
             return
@@ -231,6 +243,8 @@ class CallSession:
         spec_hit: bool = False,
     ) -> None:
         async with self.lock:
+            if self.over:
+                return
             self.turn_no += 1
             trace = TurnTrace(self.turn_no, stt_ms=stt_ms, spec_hit=spec_hit)
             if eot is not None:

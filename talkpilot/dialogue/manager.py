@@ -146,8 +146,12 @@ class DialogueManager:
         turn.ms.update(timings)
         return turn
 
-    def handoff_now(self, prefix: str, reason: str) -> AgentTurn:
-        """Used by the session when providers fail or limits trip outside a turn."""
+    def handoff_now(self, prefix: str, reason: str) -> AgentTurn | None:
+        """Used by the session when providers fail or limits trip outside a turn.
+
+        Returns None when the call is already over, so a call is never handed off twice."""
+        if self.state.phase != "active":
+            return None
         self._events = []
         return self._handoff(prefix, reason=reason)
 

@@ -62,7 +62,7 @@ export function App() {
         {config && (
           <span className="status-text">
             <span className={`dot${config.live_available ? " on" : ""}`} aria-hidden="true" />
-            {config.live_available ? "Gemini key found" : "No key: offline rules"}
+            {config.live_available ? "Gemini key found" : config.mode === "mock" ? "Offline mode" : "No key: offline rules"}
           </span>
         )}
       </div>

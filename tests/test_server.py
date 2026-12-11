@@ -97,3 +97,21 @@ def test_same_origin_rules() -> None:
     assert same_origin("http://talkpilot.localhost:8765", "talkpilot.localhost:8765")
     lan = frozenset({"127.0.0.1", "localhost", "::1", "192.168.0.5"})
     assert same_origin("http://192.168.0.5:8765", "192.168.0.5:8765", lan)
+
+
+def test_mock_mode_stays_offline_with_a_key(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setenv("TALKPILOT_DB", str(tmp_path / "shop.db"))
+    monkeypatch.setenv("TALKPILOT_MODE", "mock")
+    monkeypatch.setenv("GEMINI_API_KEY", "test-key-not-real")
+    from talkpilot.server import create_app
+
+    client = TestClient(create_app())
+    assert client.get("/api/config").json()["live_available"] is False
+    with client.websocket_connect("/ws/call") as ws:
+        ws.send_json({"type": "start", "live": True})
+        hello = drain(ws, "hello")[-1]
+        assert hello["live"] is False
+        assert hello["providers"]["stt"] == "replay"
+        ws.send_json({"type": "end"})

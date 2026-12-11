@@ -43,7 +43,7 @@ class Settings:
     def redacted(self) -> dict[str, object]:
         return {
             "mode": self.mode,
-            "live_available": bool(self.gemini_key),
+            "live_available": self.has_live,  # TALKPILOT_MODE=mock keeps a keyed server offline
             "today": self.today.isoformat(),
         }
 

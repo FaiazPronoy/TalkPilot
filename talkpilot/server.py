@@ -181,7 +181,7 @@ def create_app() -> FastAPI:
             await ws.close(code=1003)
             return
         held = 0.0
-        if first.get("live") and s.gemini_key is not None:
+        if first.get("live") and s.has_live:
             held = spend.reserve()
         want_live = held > 0
         store_tx = bool(first.get("store_transcript"))

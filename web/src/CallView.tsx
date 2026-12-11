@@ -116,6 +116,7 @@ export function CallView({ config, configError }: { config: Config | null; confi
         break;
       case "ended":
         setSummary(ev.summary);
+        client.current?.finish();
         break;
       case "provider_error":
         setErrors((xs) => [...xs, `${ev.stage}: ${ev.error}`]);
@@ -151,6 +152,10 @@ export function CallView({ config, configError }: { config: Config | null; confi
     client.current = c;
     try {
       const hello = await c.open({ live, storeTranscript: store, mic: mode === "mic" });
+      if (mode === "mic" && !hello.live) {
+        c.close("live speech is not available now");
+        throw new Error("Live speech is not available now (the daily budget may be used up). Use a text call.");
+      }
       setProviders(hello.providers);
       setPhase("active");
       setAgent("listening");
@@ -195,6 +200,8 @@ export function CallView({ config, configError }: { config: Config | null; confi
   }
 
   const active = phase === "active";
+  // Offline STT only replays the injected clips, so a microphone call needs the live chain.
+  const micReady = live && Boolean(config?.live_available);
   const meterPct = Math.max(0, Math.min(100, ((level + 70) / 60) * 100));
   // One fixed scale for every turn: 2 s, or the next half second above the slowest turn.
   const maxTotal = Math.max(2000, Math.ceil(Math.max(0, ...traces.map((t) => t.eot_delay_ms + t.total_ms)) / 500) * 500);
@@ -263,10 +270,22 @@ export function CallView({ config, configError }: { config: Config | null; confi
 
             {!active ? (
               <div className="stack" style={{ gap: 10 }}>
-                <button className="btn primary big" onClick={() => start("mic")} disabled={phase === "connecting"}>
+                <button
+                  className="btn primary big"
+                  onClick={() => start("mic")}
+                  disabled={phase === "connecting" || !micReady}
+                  aria-describedby={micReady ? undefined : "mic-needs-live"}
+                >
                   {pendingMode === "mic" ? <Spinner label="Connecting" /> : <Mic size={18} />}
                   Call with microphone
                 </button>
+                {!micReady && (
+                  <p id="mic-needs-live" className="subtle small" style={{ margin: 0 }}>
+                    {config?.live_available
+                      ? "Speech to text is live only: tick the live box below to call with the microphone."
+                      : "Speech to text needs live Gemini (a key and TALKPILOT_MODE live). Without it, use a text call and the clips."}
+                  </p>
+                )}
                 <button className="btn" onClick={() => start("text")} disabled={phase === "connecting"} style={{ minHeight: 44 }}>
                   {pendingMode === "text" ? <Spinner label="Connecting" /> : <Send size={16} />}
                   Text call and clips
@@ -276,7 +295,7 @@ export function CallView({ config, configError }: { config: Config | null; confi
                   <span>
                     Use live Gemini voice and understanding
                     <span className="subtle small" style={{ display: "block" }}>
-                      {config?.live_available ? "Costs a little per turn; capped per call." : "Needs GEMINI_API_KEY in .env."}
+                      {config?.live_available ? "Costs a little per turn; capped per call." : config?.mode === "mock" ? "Off: TALKPILOT_MODE is mock." : "Needs GEMINI_API_KEY in .env."}
                     </span>
                   </span>
                 </label>

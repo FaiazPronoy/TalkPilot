@@ -23,6 +23,7 @@ export class CallClient {
   private replyStart = new Map<number, number>();
   private replyQueued = new Map<number, number>();
   private current = 0;
+  private stoppedUpTo = 0; // replies cut by barge-in: late chunks of these are dropped
   private timer: number | null = null;
   private ended = false;
 
@@ -93,7 +94,7 @@ export class CallClient {
     }
     const view = new DataView(data);
     const id = view.getUint32(0, true);
-    if (id < this.current) return; // a stopped reply
+    if (id < this.current || id <= this.stoppedUpTo) return; // an older or stopped reply
     this.current = id;
     this.enqueue(id, new Int16Array(data.slice(8)));
   }
@@ -118,6 +119,7 @@ export class CallClient {
   }
 
   private stopReply(id: number) {
+    this.stoppedUpTo = Math.max(this.stoppedUpTo, id);
     for (const s of this.sources.get(id) ?? []) {
       try {
         s.stop();
@@ -144,6 +146,17 @@ export class CallClient {
 
   sendClip(id: string) {
     this.ws?.send(JSON.stringify({ type: "sim_clip", clip: id }));
+  }
+
+  /** The server ended the call (handoff or goodbye): stop the microphone at once, let the
+   *  last reply finish playing, then close. */
+  finish() {
+    if (this.ended) return;
+    this.node?.disconnect();
+    this.node = null;
+    this.mic?.getTracks().forEach((t) => t.stop());
+    const left = this.play ? Math.max(0, this.nextAt - this.play.currentTime) : 0;
+    window.setTimeout(() => this.close(), left * 1000 + 300);
   }
 
   /** Ask the server to end the call, wait briefly for its summary, then close. */

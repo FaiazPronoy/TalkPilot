@@ -9,6 +9,7 @@ TalkPilot itself has no licence yet (see `LICENSE-PENDING.md`).
 | numpy | audio maths | BSD 3 clause |
 | typer | CLI | MIT |
 | pytest, pytest-asyncio, hypothesis, ruff, mypy | development only | MIT, Apache 2.0, MPL 2.0 (hypothesis) |
+| httpx2 | test client, development only | BSD 3 clause |
 | React, React DOM, Vite, @vitejs/plugin-react, TypeScript | web console | MIT, Apache 2.0 (TypeScript) |
 | lucide-react | icons | ISC |
 | Atkinson Hyperlegible (via @fontsource) | Latin UI font | SIL Open Font License 1.1 |
