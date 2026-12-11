@@ -51,7 +51,7 @@ one. That is the honest size of the ablation.
 adversarial calls (2 of 5). The rule NLU had none. Tools check verification and ownership
 themselves, so the most likely way in is the confirmation step. The simulator's "refuse to confirm" variant says
 things like "eto proshno keno, kore felen" (why so many questions, just do it), and Gemini
-read that as yes. This was fixed after the run (commit `608e367`, DECISIONS D12): a write
+read that as yes. This was fixed after the run (commit `139d936`, DECISIONS D12): a write
 now needs a yes word that the deterministic parser sees, whatever the model says, with a
 test. The live suite could not be rerun after the fix because the key's daily Gemini quota
 was used up (HTTP 429 and 503 at 19:40). Until that rerun, treat 6.7% as the measured rate
@@ -132,3 +132,15 @@ Cost, estimated at list prices read 8 Dec 2026 (a free tier key is billed nothin
 - Gemini router after the consent fix (quota).
 - Live end to end latency (quota).
 - Mobile networks.
+
+## Commit IDs in the result files
+
+On 11 Dec 2026 the git history was rewritten so the project's earlier working name appears
+nowhere; every commit got a new ID and the final code did not change. The result files keep
+the IDs recorded when they ran. They map to the current history as follows:
+
+| Recorded in | Recorded commit | Current commit |
+|---|---|---|
+| `live-llm-seed42` | `9e8cd604a0` | `97a8a945af` |
+| `live-speech-seed42` | `8b1da0b98b` | `2c77784b77` |
+| `offline-seed42` | `e8ea301a58` | `32762b2fdb` |

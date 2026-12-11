@@ -8,7 +8,7 @@ On 9 Dec the review fixes (D14) and the redesign landed; the redesign is on bran
 
 1. **The live router was not re-measured after the consent fix.** The live run measured a 6.7%
    (2/30) wrong action rate for gemini-3.5-flash-lite with the layer. The cause was the model
-   reading "kore felen" (just do it) as yes. It is fixed and tested (D12, commit `608e367`).
+   reading "kore felen" (just do it) as yes. It is fixed and tested (D12, commit `139d936`).
    The rerun failed because the Gemini key's daily quota was used up (HTTP 429 and 503).
    Command for the rerun:
    `talkpilot bench --suite live --parts llm --limit 30 --pace 3 --out evidence/bench/live-llm-seed42.json`
