@@ -186,11 +186,12 @@ web/             call console and benchmark dashboard
 - WebSocket transport, not WebRTC peer connections: fine on broadband, untested on mobile
   data. No telephony (SIP or PSTN) integration.
 - Turn taking is energy VAD with a text hint, not a learned end of turn model.
-- Tier B (consented real voices) is prepared and not collected.
+- Tier B (consented real voices) was prepared and then dropped by the owner; no real voice was collected.
 
 ---
 
 ## Licence
 
-No licence has been chosen yet. See [LICENSE-PENDING.md](LICENSE-PENDING.md). All rights
-reserved until then.
+All rights reserved. You may read the code and run it on your own computer; copying, reuse,
+hosting or handing it in as your own work needs written permission. See [LICENSE](LICENSE).
+Fonts, libraries and APIs by others keep their own terms, listed in [docs/licences.md](docs/licences.md).

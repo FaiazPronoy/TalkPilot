@@ -106,7 +106,7 @@ RUN-TalkPilot.bat                                   (Windows, first run sets eve
 ## Decisions for the owner
 
 1. Whether to push, and where (no remote yet).
-2. A licence (`LICENSE-PENDING.md`).
-3. Whether to run Tier B with real speakers (consent form ready).
+2. Licence: settled on 17 Dec 2026, all rights reserved (`LICENSE`), same as the owner's other public projects.
+3. Tier B with real speakers: dropped by the owner on 17 Dec 2026. The consent form and tools stay in the repo, unused; no voice was collected.
 4. Gemini quota or budget for the live rerun, the missing audio clips and live end to end.
    The alternative is a paid key, or a streaming STT vendor to fix the 3 s STT latency.

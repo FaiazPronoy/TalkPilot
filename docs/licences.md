@@ -1,6 +1,6 @@
 # Licences of third party parts
 
-TalkPilot itself has no licence yet (see `LICENSE-PENDING.md`).
+TalkPilot itself is all rights reserved (see `LICENSE`).
 
 | Part | Use | Licence or terms |
 |---|---|---|

@@ -18,13 +18,13 @@ Free text from the model could state a wrong price or claim success. Agent repli
 It is the only key available. Using the owner's existing Gemini key was covered by the owner's blanket permission for this run (8 Dec 2026). Adapters for others are interfaces only until keys exist. The comparison compares Gemini models, and says so.
 
 ## D6. Synthetic speech only (8 Dec 2026)
-Tier A audio is Gemini TTS output, labelled synthetic in every file and table. Tier B tooling (consent form, recorder, metadata, withdrawal) exists but no recording happened, because that needs the owner's approval and real consent.
+Tier A audio is Gemini TTS output, labelled synthetic in every file and table. Tier B tooling (consent form, recorder, metadata, withdrawal) exists but no recording happened. On 17 Dec 2026 the owner dropped Tier B.
 
 ## D7. Agent speech in Bangla script with English loanwords spelled in Bangla (8 Dec 2026)
 "অর্ডার", "ক্যানসেল", "ডেলিভারি". This is how Dhaka agents speak and what Bangla TTS voices read best. Caller side handles all three scripts.
 
-## D8. No licence chosen (8 Dec 2026)
-The prompt reserves this for the owner. `LICENSE-PENDING.md` says so.
+## D8. Licence (8 Dec 2026, settled 17 Dec 2026)
+The prompt reserves this for the owner. On 17 Dec 2026 the owner chose the same all rights reserved licence as their other public projects (`LICENSE`): read and run, nothing more without written permission.
 
 ## D9. Synthetic phone numbers use the 011 prefix (8 Dec 2026)
 011 was Citycell's prefix; the operator shut down in 2016, so generated numbers cannot ring a real subscriber. The parsers accept every 01[1-9] prefix.
