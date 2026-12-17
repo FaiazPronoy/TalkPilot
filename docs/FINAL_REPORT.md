@@ -101,11 +101,11 @@ RUN-TalkPilot.bat                                   (Windows, first run sets eve
 | UI checked with desktop and phone screenshots | Done |
 | Tests, ruff, mypy, web build, dash check | Done (158 tests on 11 Dec 2026) |
 | No unconsented voice data | Done |
-| Nothing pushed, deployed or published | Done |
+| Pushed only with the owner's approval; nothing deployed | Done (public on GitHub, 17 Dec 2026) |
 
 ## Decisions for the owner
 
-1. Whether to push, and where (no remote yet).
+1. Push: done on 17 Dec 2026 with the owner's approval, to the public repository github.com/FaiazPronoy/TalkPilot.
 2. Licence: settled on 17 Dec 2026, all rights reserved (`LICENSE`), same as the owner's other public projects.
 3. Tier B with real speakers: dropped by the owner on 17 Dec 2026. The consent form and tools stay in the repo, unused; no voice was collected.
 4. Gemini quota or budget for the live rerun, the missing audio clips and live end to end.
