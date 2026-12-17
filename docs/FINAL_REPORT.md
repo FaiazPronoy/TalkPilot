@@ -25,9 +25,12 @@ no remote.
 3. **STT comparison filled in (17 Dec 2026).** All 28 clips in every condition for both
    flash-lite models. The fallback 3.1-flash-lite matched or beat the primary on entities and
    was faster; 28 synthetic clips are not enough to swap them.
-4. **Not all audio was generated.** Gemini TTS quota ran out after 28 of the 66 planned clips.
-   The six scripted demo clips (d01 to d06) and the cached agent phrases do not exist, so
-   without a key the agent speaks with a placeholder tone.
+4. **Not all audio was generated.** Gemini TTS quota ran out after 28 of the 66 planned clips
+   on 8 Dec, and after 47 on 17 Dec (all three TTS models returned HTTP 429 or no audio).
+   The six scripted demo clips (d01 to d06) and the cached agent phrases do not exist yet, so
+   without a key the agent speaks with a placeholder tone. `talkpilot audio` fills only the
+   gaps, so a later run with fresh quota finishes them. The speech benchmark above used the
+   first 28 clips; the 19 new ones are not in it yet.
 5. **No real microphone call was made.** A fake audio device in headless Chromium ran the
    real capture, socket, turn taking and barge-in path once (`evidence/probes/`): the page
    stopped the agent's audio 281 ms after the caller's speech began. No real microphone,
