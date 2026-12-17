@@ -70,7 +70,7 @@ and a code-enforced policy between speech and actions.
 | Speech and understanding | Google Gemini for speech to text, routing and text to speech, or offline rules and placeholder audio |
 | Audio | an AudioWorklet in the browser at 16 kHz, energy VAD and a turn detector on the server |
 | Shop data | SQLite with synthetic customers and orders |
-| Web console | React 18, TypeScript, Vite, lucide icons; Atkinson Hyperlegible, Tiro Bangla and Martian Mono |
+| Web console | React 18, TypeScript, Vite, lucide icons; Atkinson Hyperlegible, Kalpurush (Bangla, by Tanbin Islam Siyam) and Martian Mono |
 | Tests | pytest, pytest-asyncio, Hypothesis, ruff, mypy |
 
 ## How it works

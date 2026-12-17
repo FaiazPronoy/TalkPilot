@@ -37,7 +37,7 @@ The palette is kept apart from the owner's other projects (no plum, clay, mint, 
 ## Type
 
 - Interface: Atkinson Hyperlegible 400 and 700, chosen for legibility at a glance during a call.
-- Bangla: Tiro Bangla 400, used for customer names and agent replies.
+- Bangla: Kalpurush 400 by the Bangladeshi designer Tanbin Islam Siyam (SIL OFL 1.1), used for customer names, agent replies and the robot's bubbles. Shipped as WOFF2 for Bangla code points only, scaled 108% to sit level with Atkinson.
 - IDs, phone numbers, tool names, timings: Martian Mono 400 and 500, tabular.
 - Scale (px): 11 tags, 12 meta, 13 small, 15 body, 16 transcript (line height 1.65), 17 state name, 18 wordmark.
 

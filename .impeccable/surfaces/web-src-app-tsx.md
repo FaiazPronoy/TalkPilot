@@ -12,7 +12,7 @@ Audience: shop staff reviewing calls and reviewers testing the agent. Task: run 
 
 THESIS: A call is woven from two threads, the caller and the agent, and every action is a check where they cross. Refuses the hosted voice-agent default of dark slate chat bubbles with a green live dot and metric cards.
 
-OWN-WORLD: Undyed cotton ground (#EEEEE8 light, #14161F dark), indigo (#2C3577) as the shell band and the agent's thread, madder (#A6343C) for the caller's thread, the live line and the call button, turmeric (#D49A1B) only for tool calls. A narrow woven check strip under the top band is the one textile surface. Atkinson Hyperlegible for the Latin UI, Tiro Bangla for Bangla, Martian Mono for ids, phones and milliseconds.
+OWN-WORLD: A helpline robot with a headset at the head of the instruments column, its face following the call. Sky ground (#E6ECF8 light, #0F1430 dark), indigo band #1E2A78, indigo #2E43C4 for the agent, coral madder #D13B33 for the caller, the live line and the call button, turmeric #F2A71B only for tool calls; speech bubbles, sound bars and phones drift up behind the cards. No strip under the band. Atkinson Hyperlegible for the Latin UI, Kalpurush (Bangladeshi, OFL) for Bangla, Martian Mono for ids, phones and milliseconds.
 
 STORY: The tester starts a call, sees each caller line marked with the madder thread and each agent line with indigo, sees a turmeric check appear when a tool runs, and reads the latency of every stage on one fixed scale. The AI disclosure stays visible.
 

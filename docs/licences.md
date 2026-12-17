@@ -13,7 +13,7 @@ TalkPilot itself is all rights reserved (see `LICENSE`).
 | React, React DOM, Vite, @vitejs/plugin-react, TypeScript | web console | MIT, Apache 2.0 (TypeScript) |
 | lucide-react | icons | ISC |
 | Atkinson Hyperlegible (via @fontsource) | Latin UI font | SIL Open Font License 1.1 |
-| Tiro Bangla (via @fontsource) | Bangla text | SIL Open Font License 1.1 |
+| Kalpurush 0.258 by Tanbin Islam Siyam, from github.com/potasiyam/Kalpurush, converted to WOFF2 unchanged (`web/src/fonts/kalpurush/`) | Bangla text | SIL Open Font License 1.1 per the repository LICENSE (the font file's own metadata still says 1.0); Reserved Font Name "Kalpurush"; licence text in `web/src/fonts/kalpurush/OFL.txt` |
 | Martian Mono (via @fontsource) | numbers, IDs and timings | SIL Open Font License 1.1 |
 | Gemini API (STT, routing, TTS) | live mode and Tier A audio | Google Gemini API Terms of Service and Additional Terms; usage on the owner's key |
 | Gemini TTS prebuilt voices (Kore, Puck, Charon, Leda) | Tier A synthetic caller audio | Generated output under the Gemini API terms; no real person's voice was cloned |
