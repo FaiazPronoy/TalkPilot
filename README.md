@@ -108,7 +108,8 @@ and seed. Full tables and caveats: [docs/benchmark.md](docs/benchmark.md).
 |---|---|
 | End of turn delay | 700 ms (1300 ms when the words look unfinished) |
 | Barge-in stop | 300 ms, 0 missed, 0 false interruptions in 80 noise trials |
-| STT latency, 3.5-flash-lite | p50 2.9 s (the bottleneck) |
+| STT latency per clip, 3.1 and 3.5-flash-lite | p50 2.3 to 3.7 s (the bottleneck) |
+| Caller stops to agent speaks, live | p50 about 7.4 s (9 turns, 17 Dec), too slow for a phone call |
 | TTS first audio, 3.8-flash-lite-tts | p50 705 ms |
 | Estimated cost per solved call | about 0.0095 USD at list prices |
 

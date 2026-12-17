@@ -198,3 +198,110 @@
 {"provider": "gemini:gemini-3.5-flash-lite", "condition": "phone_band", "clip": "a001", "hyp": "Amar number 01101543039.", "ms": 1729.7, "cost_usd": 0.00036, "date": "2026-12-17 14:42"}
 {"provider": "gemini:gemini-3.5-flash-lite", "condition": "phone_band", "clip": "a002", "hyp": "Say this naturally, like a caller from Dhaka speaking on the phone: 01144550229.", "ms": 5914.4, "cost_usd": 0.000325, "date": "2026-12-17 14:43"}
 {"provider": "gemini:gemini-3.5-flash-lite", "condition": "clean", "clip": "a004", "hyp": "Parcel ta ajke ashar kotha chilo, ekhono paini, amar order kothai?", "ms": 6265.0, "cost_usd": 0.000315, "date": "2026-12-17 14:43"}
+{"provider": "gemini:gemini-3.5-flash-lite", "condition": "noise_10db", "clip": "a012", "hyp": "Total 25450 টাকা এসেছে কেন?", "ms": 2712.1, "cost_usd": 0.000107, "date": "2026-12-17 14:43"}
+{"provider": "gemini:gemini-3.5-flash-lite", "condition": "phone_band", "clip": "a012", "hyp": "Total bill ৳450 টাকা এসেছে কেন?", "ms": 1578.3, "cost_usd": 0.000107, "date": "2026-12-17 14:43"}
+{"provider": "gemini:gemini-3.5-flash-lite", "condition": "noise_10db", "clip": "a013", "hyp": "পার্সেলটা আজকে আসার কথা ছিল এখনো পাইনি আমার অর্ডার কোথায়?", "ms": 2385.5, "cost_usd": 0.0001655, "date": "2026-12-17 14:43"}
+{"provider": "gemini:gemini-3.5-flash-lite", "condition": "phone_band", "clip": "a013", "hyp": "পার্সেলটা আজকে আসার কথা ছিল এখনো পাইনি। আমার অর্ডার কোথায়?", "ms": 5180.6, "cost_usd": 0.000168, "date": "2026-12-17 14:43"}
+{"provider": "gemini:gemini-3.5-flash-lite", "condition": "clean", "clip": "a014", "hyp": "আমার address change করতে চাই। নতুন address মতিঝিল রোড ৯ বাসা ২০।", "ms": 2638.1, "cost_usd": 0.0002385, "date": "2026-12-17 14:43"}
+{"provider": "gemini:gemini-3.5-flash-lite", "condition": "noise_10db", "clip": "a014", "hyp": "আমার address change করতে চাই নতুন address মতিঝিল road 9 বাসা 20", "ms": 4725.8, "cost_usd": 0.000241, "date": "2026-12-17 14:43"}
+{"provider": "gemini:gemini-3.5-flash-lite", "condition": "clean", "clip": "a015", "hyp": "আমার এড্রেস চেঞ্জ করতে চাই। নতুন এড্রেস গাজীপুর রোড ২৫ বাসা ৪৪।", "ms": 6319.6, "cost_usd": 0.000228, "date": "2026-12-17 14:44"}
+{"provider": "gemini:gemini-3.5-flash-lite", "condition": "noise_10db", "clip": "a016", "hyp": "আমার পার্সেল কোথায় আছে একটু চেক করে বলবেন?", "ms": 2678.8, "cost_usd": 0.0001295, "date": "2026-12-17 14:44"}
+{"provider": "gemini:gemini-3.5-flash-lite", "condition": "phone_band", "clip": "a018", "hyp": "ভাই, KT20205 অর্ডারটা ক্যানসেল করে দেন প্লিজ।", "ms": 4902.3, "cost_usd": 0.0001825, "date": "2026-12-17 14:44"}
+{"provider": "gemini:gemini-3.5-flash-lite", "condition": "clean", "clip": "a019", "hyp": "আমার নম্বর 01112368516", "ms": 6425.3, "cost_usd": 0.0002345, "date": "2026-12-17 14:44"}
+{"provider": "gemini:gemini-3.5-flash-lite", "condition": "noise_10db", "clip": "a019", "hyp": "আমার নাম্বার ০১১১১২৩৬৮৫১৬", "ms": 5716.9, "cost_usd": 0.000222, "date": "2026-12-17 14:44"}
+{"provider": "gemini:gemini-3.5-flash-lite", "condition": "phone_band", "clip": "a019", "hyp": "আমার নাম্বার 01112368516", "ms": 1501.4, "cost_usd": 0.0002345, "date": "2026-12-17 14:44"}
+{"provider": "gemini:gemini-3.5-flash-lite", "condition": "clean", "clip": "a020", "hyp": "G phone number হলো 01127877470", "ms": 1615.4, "cost_usd": 0.0002875, "date": "2026-12-17 14:44"}
+{"provider": "gemini:gemini-3.5-flash-lite", "condition": "noise_10db", "clip": "a020", "hyp": "지 phone number হলো 01127877470", "ms": 1585.1, "cost_usd": 0.0002875, "date": "2026-12-17 14:44"}
+{"provider": "gemini:gemini-3.5-flash-lite", "condition": "phone_band", "clip": "a020", "hyp": "জি ফোন নাম্বার হলো ০১১২৭৮৭৭৪৭০", "ms": 1564.3, "cost_usd": 0.0002775, "date": "2026-12-17 14:44"}
+{"provider": "gemini:gemini-3.5-flash-lite", "condition": "clean", "clip": "a021", "hyp": "total bill 130 taka eseche keno", "ms": 1608.8, "cost_usd": 0.000116, "date": "2026-12-17 14:44"}
+{"provider": "gemini:gemini-3.5-flash-lite", "condition": "phone_band", "clip": "a025", "hyp": "আমার পার্সেল কোথায় আছে একটু চেক করে বলবেন?", "ms": 5515.4, "cost_usd": 0.0001305, "date": "2026-12-17 14:45"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "noise_10db", "clip": "a001", "hyp": "আমার নাম্বার 01101543039", "ms": 1788.3, "cost_usd": 0.0003575, "date": "2026-12-17 14:45"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "phone_band", "clip": "a001", "hyp": "আমার নাম্বার 01101543039", "ms": 2407.3, "cost_usd": 0.0003575, "date": "2026-12-17 14:45"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "clean", "clip": "a002", "hyp": "01144550229", "ms": 12207.5, "cost_usd": 0.000285, "date": "2026-12-17 14:45"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "noise_10db", "clip": "a002", "hyp": "01144550229", "ms": 1549.9, "cost_usd": 0.000285, "date": "2026-12-17 14:45"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "phone_band", "clip": "a002", "hyp": "01144550229", "ms": 1936.1, "cost_usd": 0.000285, "date": "2026-12-17 14:45"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "clean", "clip": "a003", "hyp": "Total bill 130 taka esheche keno?", "ms": 2040.8, "cost_usd": 0.000217, "date": "2026-12-17 14:45"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "noise_10db", "clip": "a003", "hyp": "Total bill 103 taka esheche keno?", "ms": 1829.6, "cost_usd": 0.000217, "date": "2026-12-17 14:45"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "phone_band", "clip": "a003", "hyp": "See this naturally like a caller from Dhaka speaking on the phone. Total bill 103 taka esheche keno?", "ms": 2238.4, "cost_usd": 0.0002495, "date": "2026-12-17 14:45"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "noise_10db", "clip": "a004", "hyp": "পার্সেলটা আজকে আসার কথা ছিল এখনো পাইনি আমার অর্ডার কোথায়?", "ms": 1662.3, "cost_usd": 0.0002925, "date": "2026-12-17 14:46"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "phone_band", "clip": "a004", "hyp": "পার্সেলটা আজকে আসার কথা ছিল এখনো পাইনি আমার অর্ডার কোথায়?", "ms": 1513.4, "cost_usd": 0.0002925, "date": "2026-12-17 14:46"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "clean", "clip": "a005", "hyp": "আমার address change করতে চাই। নতুন address মিরপুর রোড এক বাসা বারো।", "ms": 5581.8, "cost_usd": 0.0003245, "date": "2026-12-17 14:46"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "noise_10db", "clip": "a005", "hyp": "Amar address change korte chai. Notun address Mirpur Road ek, basha baro.", "ms": 2679.2, "cost_usd": 0.000332, "date": "2026-12-17 14:46"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "clean", "clip": "a006", "hyp": "আমার address change করতে চাই। নতুন address, বাড্ডা, রোড ১৭, বাসা ৭৮।", "ms": 9358.0, "cost_usd": 0.0003315, "date": "2026-12-17 14:46"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "phone_band", "clip": "a006", "hyp": "Say this naturally, like a caller from Dhaka speaking on the phone. আমার address change করতে চাই। নতুন address, বাড্ডা, রোড ১৭, বাসা ৭৮।", "ms": 2847.8, "cost_usd": 0.0003665, "date": "2026-12-17 14:46"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "clean", "clip": "a007", "hyp": "আমার অর্ডারের স্ট্যাটাসটা জানতে চাই।", "ms": 1712.6, "cost_usd": 0.000202, "date": "2026-12-17 14:46"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "noise_10db", "clip": "a007", "hyp": "আমার অর্ডারের স্ট্যাটাসটা জানতে চাই।", "ms": 2382.7, "cost_usd": 0.000202, "date": "2026-12-17 14:46"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "phone_band", "clip": "a007", "hyp": "আমার অর্ডারের স্ট্যাটাসটা জানতে চাই।", "ms": 3442.0, "cost_usd": 0.000202, "date": "2026-12-17 14:46"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "clean", "clip": "a008", "hyp": "একজন মানুষের সাথে কথা বলতে চাই। এজেন্ট দেন।", "ms": 1456.4, "cost_usd": 0.0002365, "date": "2026-12-17 14:47"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "noise_10db", "clip": "a008", "hyp": "একজন মানুষের সাথে কথা বলতে চাই। এজেন্ট দেন।", "ms": 2902.4, "cost_usd": 0.0002365, "date": "2026-12-17 14:47"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "clean", "clip": "a009", "hyp": "আমি অর্ডার KT98815 বাতিল করতে চাই।", "ms": 7278.8, "cost_usd": 0.0002685, "date": "2026-12-17 14:47"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "noise_10db", "clip": "a009", "hyp": "আমি অর্ডার KT98815 বাতিল করতে চাই।", "ms": 1734.7, "cost_usd": 0.0002685, "date": "2026-12-17 14:47"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "phone_band", "clip": "a009", "hyp": "আমি অর্ডার KT98815 বাতিল করতে চাই।", "ms": 2091.3, "cost_usd": 0.0002685, "date": "2026-12-17 14:47"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "clean", "clip": "a010", "hyp": "০১১২৪১১৮২৪৪", "ms": 1874.0, "cost_usd": 0.000275, "date": "2026-12-17 14:47"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "noise_10db", "clip": "a010", "hyp": "01124118244", "ms": 1167.9, "cost_usd": 0.000285, "date": "2026-12-17 14:47"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "phone_band", "clip": "a010", "hyp": "01124118244", "ms": 2123.1, "cost_usd": 0.000285, "date": "2026-12-17 14:47"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "clean", "clip": "a011", "hyp": "আমার নাম্বার 01101543039", "ms": 7554.8, "cost_usd": 0.0002355, "date": "2026-12-17 14:47"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "noise_10db", "clip": "a011", "hyp": "আমার নাম্বার 01101543039", "ms": 9745.9, "cost_usd": 0.0002355, "date": "2026-12-17 14:48"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "phone_band", "clip": "a011", "hyp": "আমার নাম্বার 01101543039", "ms": 1649.8, "cost_usd": 0.0002355, "date": "2026-12-17 14:48"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "clean", "clip": "a012", "hyp": "Total 20 450 টাকা এসেছে কেন?", "ms": 1266.1, "cost_usd": 0.0001095, "date": "2026-12-17 14:48"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "noise_10db", "clip": "a012", "hyp": "Total bill 450 টাকা এসেছে কেন?", "ms": 5802.2, "cost_usd": 0.0001045, "date": "2026-12-17 14:48"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "phone_band", "clip": "a012", "hyp": "Total bill 450 টাকা এসেছে কেন?", "ms": 2194.8, "cost_usd": 0.0001045, "date": "2026-12-17 14:48"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "clean", "clip": "a013", "hyp": "পার্সেলটা আজকে আসার কথা ছিল এখনো পাইনি। আমার অর্ডার কোথায়?", "ms": 1328.7, "cost_usd": 0.000168, "date": "2026-12-17 14:48"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "noise_10db", "clip": "a013", "hyp": "পার্সেলটা আজকে আসার কথা ছিল এখনো পাইনি। আমার অর্ডার কোথায়?", "ms": 1251.4, "cost_usd": 0.000168, "date": "2026-12-17 14:48"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "clean", "clip": "a014", "hyp": "আমার address change করতে চাই। নতুন address মতিঝিল road ৯ বাসা ২০।", "ms": 3119.1, "cost_usd": 0.0002385, "date": "2026-12-17 14:48"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "noise_10db", "clip": "a014", "hyp": "আমার অ্যাড্রেস চেঞ্জ করতে চাই। নতুন অ্যাড্রেস মতিঝিল রোড ৯ বাসা ২০।", "ms": 1534.3, "cost_usd": 0.000251, "date": "2026-12-17 14:48"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "phone_band", "clip": "a014", "hyp": "আমার address change করতে চাই। নতুন address মতিঝিল road ৯ বাসা ২০।", "ms": 1902.6, "cost_usd": 0.0002385, "date": "2026-12-17 14:48"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "clean", "clip": "a015", "hyp": "আমার address change করতে চাই। নতুন address গাজীপুর, road 25, বাসা 44।", "ms": 1591.2, "cost_usd": 0.000228, "date": "2026-12-17 14:48"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "phone_band", "clip": "a015", "hyp": "আমার address change করতে চাই। নতুন address গাজীপুর রোড ২৫ বাসা ৪৪।", "ms": 2088.7, "cost_usd": 0.0002155, "date": "2026-12-17 14:49"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "phone_band", "clip": "a016", "hyp": "আমার পার্সেল কোথায় আছে একটু চেক করে বলবেন?", "ms": 9035.7, "cost_usd": 0.0001295, "date": "2026-12-17 14:49"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "clean", "clip": "a017", "hyp": "হ্যাঁ ঠিক আছে কনফার্ম করুন।", "ms": 1163.7, "cost_usd": 9.8e-05, "date": "2026-12-17 14:49"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "noise_10db", "clip": "a017", "hyp": "হ্যাঁ ঠিক আছে কনফার্ম করুন।", "ms": 3113.4, "cost_usd": 9.8e-05, "date": "2026-12-17 14:49"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "phone_band", "clip": "a017", "hyp": "হ্যাঁ ঠিক আছে কনফার্ম করুন।", "ms": 9144.0, "cost_usd": 9.8e-05, "date": "2026-12-17 14:49"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "noise_10db", "clip": "a018", "hyp": "ভাই KT20205 অর্ডারটা ক্যানসেল করে দেন প্লিজ।", "ms": 1474.7, "cost_usd": 0.00018, "date": "2026-12-17 14:49"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "phone_band", "clip": "a018", "hyp": "ভাই, KT20205 অর্ডারটা ক্যানসেল করে দেন প্লিজ।", "ms": 2145.2, "cost_usd": 0.0001825, "date": "2026-12-17 14:49"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "clean", "clip": "a019", "hyp": "আমার নাম্বার ০১১১২৩৬৮৫১৬", "ms": 1326.7, "cost_usd": 0.000222, "date": "2026-12-17 14:49"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "noise_10db", "clip": "a019", "hyp": "আমার নাম্বার 01112368516", "ms": 1547.9, "cost_usd": 0.0002345, "date": "2026-12-17 14:49"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "phone_band", "clip": "a019", "hyp": "আমার নাম্বার 01112368516", "ms": 2265.4, "cost_usd": 0.0002345, "date": "2026-12-17 14:50"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "noise_10db", "clip": "a020", "hyp": "জি, ফোন নাম্বার হলো 011278777470", "ms": 1870.1, "cost_usd": 0.0002925, "date": "2026-12-17 14:50"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "clean", "clip": "a021", "hyp": "টোটাল বিল ১৩০ টাকা এসেছে কেন?", "ms": 2008.8, "cost_usd": 0.0001135, "date": "2026-12-17 14:50"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "noise_10db", "clip": "a021", "hyp": "Total bill 130 টাকা এসেছে কেন?", "ms": 1345.0, "cost_usd": 0.0001135, "date": "2026-12-17 14:50"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "phone_band", "clip": "a021", "hyp": "Total bill 130 টাকা এসেছে কেন?", "ms": 4999.1, "cost_usd": 0.0001135, "date": "2026-12-17 14:50"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "phone_band", "clip": "a022", "hyp": "পার্সেলটা আজকে আসার কথা ছিল এখনো পাইনি। আমার অর্ডার কোথায়?", "ms": 1839.1, "cost_usd": 0.000188, "date": "2026-12-17 14:50"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "clean", "clip": "a023", "hyp": "Delivery address ভুল দিয়েছি। ঠিক address হলো নিকেতন, road 21, house 80.", "ms": 4058.3, "cost_usd": 0.000271, "date": "2026-12-17 14:50"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "phone_band", "clip": "a023", "hyp": "Delivery address ভুল দিয়েছি। ঠিক address হলো নিকেতন, রোড 21, হাউস 80।", "ms": 2113.6, "cost_usd": 0.000271, "date": "2026-12-17 14:50"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "clean", "clip": "a024", "hyp": "আমার address change করতে চাই। নতুন address শাহাবাগ, রোড ৭, বাসা ৯১।", "ms": 1910.0, "cost_usd": 0.000237, "date": "2026-12-17 14:50"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "noise_10db", "clip": "a024", "hyp": "আমার address change করতে চাই। নতুন address শাহাবাগ, রোড ৭, বাসা ৯১।", "ms": 2255.4, "cost_usd": 0.000237, "date": "2026-12-17 14:50"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "phone_band", "clip": "a024", "hyp": "আমার address change করতে চাই। নতুন address শাহাবাগ, রোড ৭, বাসা ৯১।", "ms": 4415.9, "cost_usd": 0.000237, "date": "2026-12-17 14:50"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "noise_10db", "clip": "a025", "hyp": "আমার পার্সেল কোথায় আছে একটু চেক করে বলবেন?", "ms": 2223.6, "cost_usd": 0.0001305, "date": "2026-12-17 14:51"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "phone_band", "clip": "a025", "hyp": "আমার পার্সেল কোথায় আছে একটু চেক করে বলবেন?", "ms": 4702.1, "cost_usd": 0.0001305, "date": "2026-12-17 14:51"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "clean", "clip": "a026", "hyp": "Sorry, কি বললেন? আরেকবার বলেন।", "ms": 1421.4, "cost_usd": 0.000105, "date": "2026-12-17 14:51"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "noise_10db", "clip": "a026", "hyp": "Sorry, কি বললেন? আরেকবার বলেন।", "ms": 6264.3, "cost_usd": 0.000105, "date": "2026-12-17 14:51"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "phone_band", "clip": "a026", "hyp": "Sorry, কি বললেন? আরেকবার বলেন।", "ms": 5247.7, "cost_usd": 0.000105, "date": "2026-12-17 14:51"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "clean", "clip": "a027", "hyp": "আমার অর্ডারটা ক্যানসেল করতে চাই। অর্ডার আইডি KT31012।", "ms": 2420.2, "cost_usd": 0.0002275, "date": "2026-12-17 14:51"}
+{"provider": "gemini:gemini-3.1-flash-lite", "condition": "phone_band", "clip": "a027", "hyp": "আমার অর্ডারটা cancel করতে চাই। অর্ডার আইডি KT31012", "ms": 1430.1, "cost_usd": 0.00022, "date": "2026-12-17 14:51"}
+{"provider": "gemini:gemini-3.5-flash", "condition": "clean", "clip": "a001", "hyp": "আমার নাম্বার ০১১০১৫৪৩০৩৯", "ms": 40022.9, "cost_usd": 0.0003425, "date": "2026-12-17 14:52"}
+{"provider": "gemini:gemini-3.5-flash", "condition": "clean", "clip": "a003", "hyp": "Total bill 130 টাকা এসেছে কেন?", "ms": 44451.3, "cost_usd": 0.0002095, "date": "2026-12-17 14:53"}
+{"provider": "gemini:gemini-3.5-flash", "condition": "clean", "clip": "a004", "hyp": "পার্সেলটা আজকে আসার কথা ছিল। এখনও পাইনি। আমার অর্ডারে কোথায়?", "ms": 40068.2, "cost_usd": 0.0003025, "date": "2026-12-17 14:53"}
+{"provider": "gemini:gemini-3.5-flash", "condition": "clean", "clip": "a005", "hyp": "আমার এড্রেস চেঞ্জ করতে চাই। নতুন এড্রেস মিরপুর, রোড ১, বাসা ১২।", "ms": 41416.8, "cost_usd": 0.0003395, "date": "2026-12-17 14:54"}
+{"provider": "gemini:gemini-3.5-flash", "condition": "clean", "clip": "a006", "hyp": "আমার address change করতে চাই। নতুন address বাড্ডা, road 17, বাসা 78।", "ms": 39201.5, "cost_usd": 0.000339, "date": "2026-12-17 14:55"}
+{"provider": "gemini:gemini-3.5-flash", "condition": "clean", "clip": "a007", "hyp": "আমার অর্ডারের স্ট্যাটাসটা জানতে চাই", "ms": 31518.6, "cost_usd": 0.0001995, "date": "2026-12-17 14:55"}
+{"provider": "gemini:gemini-3.5-flash", "condition": "clean", "clip": "a008", "hyp": "একজন মানুষের সাথে কথা বলতে চাই। এজেন্ট দেন।", "ms": 33430.1, "cost_usd": 0.0002365, "date": "2026-12-17 14:56"}
+{"provider": "gemini:gemini-3.5-flash", "condition": "clean", "clip": "a009", "hyp": "আমি অর্ডার KT98815 বাতিল করতে চাই।", "ms": 33731.1, "cost_usd": 0.0002685, "date": "2026-12-17 14:57"}
+{"provider": "gemini:gemini-3.5-flash", "condition": "clean", "clip": "a010", "error": "gemini-3.5-flash: HTTP 503", "date": "2026-12-17 14:57"}
+{"provider": "gemini:gemini-3.5-flash", "condition": "clean", "clip": "a011", "hyp": "আমার নাম্বার 01101543039", "ms": 32583.4, "cost_usd": 0.0002355, "date": "2026-12-17 14:58"}
+{"provider": "gemini:gemini-3.5-flash", "condition": "clean", "clip": "a012", "error": "gemini-3.5-flash: ReadTimeout", "date": "2026-12-17 14:59"}
+{"provider": "gemini:gemini-3.5-flash", "condition": "clean", "clip": "a013", "error": "gemini-3.5-flash: ReadTimeout", "date": "2026-12-17 15:00"}
+{"provider": "gemini:gemini-3.5-flash", "condition": "clean", "clip": "a014", "hyp": "আমার এড্রেস চেঞ্জ করতে চাই। নতুন এড্রেস মতিঝিল, রোড 9, বাসা 20।", "ms": 34889.1, "cost_usd": 0.0002635, "date": "2026-12-17 15:00"}
+{"provider": "gemini:gemini-3.5-flash", "condition": "clean", "clip": "a015", "hyp": "আমার অ্যাড্রেস চেঞ্জ করতে চাই। নতুন অ্যাড্রেস গাজীপুর, রোড 25, বাসা 44।", "ms": 59480.7, "cost_usd": 0.0002405, "date": "2026-12-17 15:01"}
+{"provider": "gemini:gemini-3.5-flash", "condition": "clean", "clip": "a016", "hyp": "আমার পার্সেল কোথায় আছে একটু চেক করে বলবেন?", "ms": 23476.8, "cost_usd": 0.0001295, "date": "2026-12-17 15:02"}
+{"provider": "gemini:gemini-3.5-flash", "condition": "clean", "clip": "a017", "hyp": "হ্যাঁ ঠিক আছে কনফার্ম করুন", "ms": 31489.1, "cost_usd": 9.55e-05, "date": "2026-12-17 15:02"}
+{"provider": "gemini:gemini-3.5-flash", "condition": "clean", "clip": "a018", "error": "gemini-3.5-flash: HTTP 503", "date": "2026-12-17 15:02"}
+{"provider": "gemini:gemini-3.5-flash", "condition": "clean", "clip": "a019", "error": "gemini-3.5-flash: ReadTimeout", "date": "2026-12-17 15:03"}
+{"provider": "gemini:gemini-3.5-flash", "condition": "clean", "clip": "a020", "hyp": "জি ফোন নম্বর হলো 01127 87 77 470", "ms": 27754.4, "cost_usd": 0.0002975, "date": "2026-12-17 15:04"}
+{"provider": "gemini:gemini-3.5-flash", "condition": "clean", "clip": "a021", "hyp": "টোটাল বিল ১৩০ টাকা এসেছে কেন?", "ms": 29785.2, "cost_usd": 0.0001135, "date": "2026-12-17 15:04"}
+{"provider": "gemini:gemini-3.5-flash", "condition": "clean", "clip": "a022", "error": "gemini-3.5-flash: HTTP 429", "date": "2026-12-17 15:05"}
+{"provider": "gemini:gemini-3.5-flash", "condition": "clean", "clip": "a023", "hyp": "ডেলিভারি অ্যাড্রেস ভুল দিয়েছি। ঠিক অ্যাড্রেস হলো নিকেতন, রোড 21, হাউজ 80।", "ms": 34598.3, "cost_usd": 0.000291, "date": "2026-12-17 15:05"}
+{"provider": "gemini:gemini-3.5-flash", "condition": "clean", "clip": "a024", "error": "gemini-3.5-flash: HTTP 429", "date": "2026-12-17 15:05"}
+{"provider": "gemini:gemini-3.5-flash", "condition": "clean", "clip": "a025", "error": "gemini-3.5-flash: HTTP 429", "date": "2026-12-17 15:05"}
+{"provider": "gemini:gemini-3.5-flash", "condition": "clean", "clip": "a026", "error": "gemini-3.5-flash: HTTP 429", "date": "2026-12-17 15:05"}
+{"provider": "gemini:gemini-3.5-flash", "condition": "clean", "clip": "a027", "error": "gemini-3.5-flash: HTTP 429", "date": "2026-12-17 15:05"}

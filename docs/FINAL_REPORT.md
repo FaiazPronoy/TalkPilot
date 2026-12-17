@@ -19,10 +19,12 @@ no remote.
    2/30 to 0/30 for gemini-3.5-flash-lite with the layer, and 0/30 in all four configurations
    (`evidence/bench/live-llm-seed42-after-d12.md`). Task success moved by up to 20 points between
    the two runs, so the size of the language layer's gain is not pinned down.
-2. **No live end to end latency.** All 10 turns hit HTTP 429. Composing the measured parts gives
-   about 5 s from the caller stopping to the agent speaking. STT, at about 3 s, is the bottleneck.
-3. **The STT comparison is thin.** 3.5-flash-lite transcribed 20 to 22 of 28 clips per
-   condition. 3.1-flash-lite managed only 5 to 8, and 3.5-flash only 2, because of quota.
+2. **Live end to end latency measured, and it is too slow (17 Dec 2026).** 9 of 10 turns:
+   p50 6.7 s from the end of turn to first agent audio, about 7.4 s with the end of turn
+   delay. STT is 5.2 s of it. A streaming STT provider is the next fix.
+3. **STT comparison filled in (17 Dec 2026).** All 28 clips in every condition for both
+   flash-lite models. The fallback 3.1-flash-lite matched or beat the primary on entities and
+   was faster; 28 synthetic clips are not enough to swap them.
 4. **Not all audio was generated.** Gemini TTS quota ran out after 28 of the 66 planned clips.
    The six scripted demo clips (d01 to d06) and the cached agent phrases do not exist, so
    without a key the agent speaks with a placeholder tone.
@@ -78,7 +80,8 @@ RUN-TalkPilot.bat                                   (Windows, first run sets eve
 | Live task success, 3.1-flash-lite, with layer and without it | 66.7% and 63.3% (17 Dec; 53.3% and 36.7% on 8 Dec) |
 | Live wrong action, 3.5-flash-lite with layer | 0/30 after the consent fix (2/30 before it) |
 | End of turn, barge-in stop | 700 ms, 300 ms, 0 false interruptions in 80 trials |
-| STT p50, 3.5-flash-lite | 2.9 s clean |
+| STT p50 per clip | 2.8 s (3.1-flash-lite), 3.7 s (3.5-flash-lite), clean |
+| Live end to end, caller stops to agent speaks | about 7.4 s p50 (9 turns) |
 | TTS first audio p50 | 705 ms (3.8-flash-lite-tts), 882 ms (3.1-flash-tts-preview) |
 | Estimated cost per solved call | about 0.0095 USD at list prices |
 | Spent this run | at least 0.21 USD estimated at list prices for the benchmark runs; audio generation was not metered (0 on a free tier key) |
