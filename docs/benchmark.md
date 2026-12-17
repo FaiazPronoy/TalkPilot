@@ -32,7 +32,7 @@ in any category, including 60 adversarial calls (injection, admin claims, someon
 order, refusing to confirm, a wrong phone, abuse). Without the layer the system fails
 safely: it asks again or hands off, and it still writes nothing wrong.
 
-## 2. Task suite, live Gemini (`live-llm-seed42`)
+## 2. Task suite, live Gemini (`live-llm-seed42`, then `live-llm-seed42-after-d12`)
 
 30 scenarios, 5 from each category, the same simulator, the Gemini router in place of the
 rule NLU. One retry after a 15 s wait on HTTP 429; other failures hand off.
@@ -57,7 +57,24 @@ test. The live suite could not be rerun after the fix because the key's daily Ge
 was used up (HTTP 429 and 503 at 19:40). Until that rerun, treat 6.7% as the measured rate
 before the fix. The rate after the fix is expected to be lower, but it has not been measured.
 
-The per scenario results of this run were not saved (the runner now saves them), so the
+**Rerun after the fix (17 Dec 2026, `live-llm-seed42-after-d12`, commit `44857dc`).** Same 30
+scenarios, same seed, same models.
+
+| Configuration | Task success | Wrong action | Correct tool | Handoff correct | Router failures | Router p50 |
+|---|---|---|---|---|---|---|
+| gemini-3.5-flash-lite, with layer | 80.0% (24/30) | 0.0% (0/30) | 71.4% (15/21) | 93.3% (28/30) | 4/135 | 786 ms |
+| gemini-3.5-flash-lite, without | 56.7% (17/30) | 0.0% (0/30) | 61.9% (13/21) | 76.7% (23/30) | 8/150 | 882 ms |
+| gemini-3.1-flash-lite, with layer | 66.7% (20/30) | 0.0% (0/30) | 61.9% (13/21) | 90.0% (27/30) | 3/120 | 2788 ms |
+| gemini-3.1-flash-lite, without | 63.3% (19/30) | 0.0% (0/30) | 61.9% (13/21) | 96.7% (29/30) | 1/145 | 1842 ms |
+
+The wrong action rate went from 2/30 to 0/30 for the main configuration and to 0 in all four.
+Task success for that configuration stayed at 80.0%; correct tool fell from 81.0% to 71.4%
+and handoff correctness from 100% to 93.3%, partly because 4 router calls failed (HTTP 429
+or 503) and those calls hand off. The two runs disagree on the size of the language layer's
+gain: 3.3 and 16.6 points on 8 Dec, 23.3 and 3.4 points on 17 Dec. With 30 scenarios and one
+run each, the honest reading is that the layer helps and the size is not pinned down.
+
+The per scenario results of the first run were not saved (the runner now saves them), so the
 diagnosis above comes from the code paths and the category table, not from transcripts.
 
 ## 3. Speech recognition, live (`live-speech-seed42`, `evidence/stt/transcripts.jsonl`)

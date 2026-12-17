@@ -15,12 +15,10 @@ no remote.
 
 ## Incomplete or blocked
 
-1. **The live router was not re-measured after the consent fix.** The live run measured a 6.7%
-   (2/30) wrong action rate for gemini-3.5-flash-lite with the layer. The cause was the model
-   reading "kore felen" (just do it) as yes. It is fixed and tested (D12, commit `139d936`).
-   The rerun failed because the Gemini key's daily quota was used up (HTTP 429 and 503).
-   Command for the rerun:
-   `talkpilot bench --suite live --parts llm --limit 30 --pace 3 --out evidence/bench/live-llm-seed42.json`
+1. **Live router re-measured after the consent fix (done 17 Dec 2026).** Wrong action went from
+   2/30 to 0/30 for gemini-3.5-flash-lite with the layer, and 0/30 in all four configurations
+   (`evidence/bench/live-llm-seed42-after-d12.md`). Task success moved by up to 20 points between
+   the two runs, so the size of the language layer's gain is not pinned down.
 2. **No live end to end latency.** All 10 turns hit HTTP 429. Composing the measured parts gives
    about 5 s from the caller stopping to the agent speaking. STT, at about 3 s, is the bottleneck.
 3. **The STT comparison is thin.** 3.5-flash-lite transcribed 20 to 22 of 28 clips per
@@ -76,9 +74,9 @@ RUN-TalkPilot.bat                                   (Windows, first run sets eve
 |---|---|
 | Offline task success, with layer and without it | 100.0% and 53.6% (360 scenarios, rule NLU) |
 | Offline wrong action | 0/360 in both |
-| Live task success, 3.5-flash-lite, with layer and without it | 80.0% and 76.7% (30 scenarios) |
-| Live task success, 3.1-flash-lite, with layer and without it | 53.3% and 36.7% |
-| Live wrong action, 3.5-flash-lite with layer | 6.7% before the consent fix |
+| Live task success, 3.5-flash-lite, with layer and without it | 80.0% and 56.7% (17 Dec rerun, 30 scenarios; 80.0% and 76.7% on 8 Dec) |
+| Live task success, 3.1-flash-lite, with layer and without it | 66.7% and 63.3% (17 Dec; 53.3% and 36.7% on 8 Dec) |
+| Live wrong action, 3.5-flash-lite with layer | 0/30 after the consent fix (2/30 before it) |
 | End of turn, barge-in stop | 700 ms, 300 ms, 0 false interruptions in 80 trials |
 | STT p50, 3.5-flash-lite | 2.9 s clean |
 | TTS first audio p50 | 705 ms (3.8-flash-lite-tts), 882 ms (3.1-flash-tts-preview) |

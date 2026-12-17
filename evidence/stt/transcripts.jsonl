@@ -194,3 +194,7 @@
 {"provider": "gemini:gemini-3.5-flash", "condition": "clean", "clip": "a025", "error": "gemini-3.5-flash: HTTP 429", "date": "2026-12-08 19:34"}
 {"provider": "gemini:gemini-3.5-flash", "condition": "clean", "clip": "a026", "error": "gemini-3.5-flash: HTTP 429", "date": "2026-12-08 19:34"}
 {"provider": "gemini:gemini-3.5-flash", "condition": "clean", "clip": "a027", "error": "gemini-3.5-flash: HTTP 429", "date": "2026-12-08 19:34"}
+{"provider": "gemini:gemini-3.5-flash-lite", "condition": "clean", "clip": "a001", "hyp": "আমার নম্বর ০১১০১ ৫৪৩০৩৯", "ms": 7624.8, "cost_usd": 0.000345, "date": "2026-12-17 14:42"}
+{"provider": "gemini:gemini-3.5-flash-lite", "condition": "phone_band", "clip": "a001", "hyp": "Amar number 01101543039.", "ms": 1729.7, "cost_usd": 0.00036, "date": "2026-12-17 14:42"}
+{"provider": "gemini:gemini-3.5-flash-lite", "condition": "phone_band", "clip": "a002", "hyp": "Say this naturally, like a caller from Dhaka speaking on the phone: 01144550229.", "ms": 5914.4, "cost_usd": 0.000325, "date": "2026-12-17 14:43"}
+{"provider": "gemini:gemini-3.5-flash-lite", "condition": "clean", "clip": "a004", "hyp": "Parcel ta ajke ashar kotha chilo, ekhono paini, amar order kothai?", "ms": 6265.0, "cost_usd": 0.000315, "date": "2026-12-17 14:43"}

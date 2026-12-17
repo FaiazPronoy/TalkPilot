@@ -97,12 +97,12 @@ and seed. Full tables and caveats: [docs/benchmark.md](docs/benchmark.md).
 | With the Banglish layer | 100.0% | 0.0% |
 | Without it (ablation) | 53.6% | 0.0% |
 
-| Live Gemini router, 30 scenarios | Task success | Wrong action |
+| Live Gemini router, 30 scenarios, 17 Dec run | Task success | Wrong action |
 |---|---|---|
-| gemini-3.5-flash-lite, with layer | 80.0% | 6.7% (2/30, before the consent fix) |
-| gemini-3.5-flash-lite, without | 76.7% | 3.3% |
-| gemini-3.1-flash-lite, with layer | 53.3% | 3.3% |
-| gemini-3.1-flash-lite, without | 36.7% | 0.0% |
+| gemini-3.5-flash-lite, with layer | 80.0% | 0.0% (0/30) |
+| gemini-3.5-flash-lite, without | 56.7% | 0.0% |
+| gemini-3.1-flash-lite, with layer | 66.7% | 0.0% |
+| gemini-3.1-flash-lite, without | 63.3% | 0.0% |
 
 | Real time (synthetic clips) | Result |
 |---|---|
@@ -112,9 +112,11 @@ and seed. Full tables and caveats: [docs/benchmark.md](docs/benchmark.md).
 | TTS first audio, 3.8-flash-lite-tts | p50 705 ms |
 | Estimated cost per solved call | about 0.0095 USD at list prices |
 
-The 6.7% wrong action rate was traced to the model reading "kore felen" (just do it) as a
-yes. Writes now need an explicit yes word that the parser sees (DECISIONS D12). The live
-rerun after this fix is still pending because the key's daily quota ran out.
+The first live run (8 Dec) had a 6.7% (2/30) wrong action rate, traced to the model reading
+"kore felen" (just do it) as a yes. Writes now need an explicit yes word that the parser
+sees (DECISIONS D12). The rerun on 17 Dec after that fix had no wrong action in any of the
+120 runs. One run of 30 scenarios per configuration is small: task success moved by up to
+20 points between the two runs, so read the gaps between rows as rough.
 
 ## Run it
 
