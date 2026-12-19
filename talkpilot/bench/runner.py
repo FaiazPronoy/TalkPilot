@@ -10,6 +10,7 @@ import json
 import os
 import platform
 import subprocess
+import sys
 import time
 from collections.abc import Callable
 from datetime import datetime
@@ -35,6 +36,34 @@ from talkpilot.sim import demo_shop
 OUT_DIR = EVIDENCE / "bench"
 
 
+def _ram_gb() -> float | None:
+    """Total RAM in GB for the result file, or None if the platform will not say."""
+    try:
+        if sys.platform == "win32":
+            import ctypes
+
+            class MEM(ctypes.Structure):
+                _fields_ = [
+                    ("l", ctypes.c_ulong),
+                    ("load", ctypes.c_ulong),
+                    ("total", ctypes.c_ulonglong),
+                    ("avail", ctypes.c_ulonglong),
+                    ("a", ctypes.c_ulonglong),
+                    ("b", ctypes.c_ulonglong),
+                    ("c", ctypes.c_ulonglong),
+                    ("d", ctypes.c_ulonglong),
+                    ("e", ctypes.c_ulonglong),
+                ]
+
+            m = MEM()
+            m.l = ctypes.sizeof(MEM)
+            ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(m))
+            return round(int(m.total) / 2**30, 1)
+        return round(os.sysconf("SC_PAGE_SIZE") * os.sysconf("SC_PHYS_PAGES") / 2**30, 1)
+    except (AttributeError, OSError, ValueError):
+        return None
+
+
 def meta(suite: str, seed: int, providers: dict[str, Any]) -> dict[str, Any]:
     def git(*args: str) -> str:
         try:
@@ -48,28 +77,7 @@ def meta(suite: str, seed: int, providers: dict[str, Any]) -> dict[str, Any]:
         except (OSError, subprocess.CalledProcessError):
             return "unknown"
 
-    try:
-        import ctypes
-
-        class MEM(ctypes.Structure):
-            _fields_ = [
-                ("l", ctypes.c_ulong),
-                ("load", ctypes.c_ulong),
-                ("total", ctypes.c_ulonglong),
-                ("avail", ctypes.c_ulonglong),
-                ("a", ctypes.c_ulonglong),
-                ("b", ctypes.c_ulonglong),
-                ("c", ctypes.c_ulonglong),
-                ("d", ctypes.c_ulonglong),
-                ("e", ctypes.c_ulonglong),
-            ]
-
-        m = MEM()
-        m.l = ctypes.sizeof(MEM)
-        ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(m))
-        ram = round(m.total / 2**30, 1)
-    except (AttributeError, OSError):
-        ram = None
+    ram = _ram_gb()
     return {
         "suite": suite,
         "seed": seed,
